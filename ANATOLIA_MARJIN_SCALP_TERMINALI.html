@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>🦅 ANATOLIA 1071 V.8 - MARJIN SCALP TERMINALI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        terminal: {
+                            bg: '#070b14',
+                            card: '#0f172a',
+                            cardHover: '#162036',
+                            border: '#1e293b',
+                            buy: '#10b981',
+                            buyBright: '#00e676',
+                            buyBg: 'rgba(16, 185, 129, 0.14)',
+                            sell: '#ef4444',
+                            sellBright: '#ff1744',
+                            sellBg: 'rgba(239, 68, 68, 0.14)',
+                            warn: '#f59e0b',
+                            warnBg: 'rgba(245, 158, 11, 0.14)',
+                            cyan: '#06b6d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070b14;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070b14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #28354d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4e6d;
+        }
+        @keyframes pulseGlowBuy {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.45); }
+            50% { box-shadow: 0 0 14px 2px rgba(0, 230, 118, 0.25); }
+        }
+        @keyframes pulseGlowSell {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 23, 68, 0.45); }
+            50% { box-shadow: 0 0 14px 2px rgba(255, 23, 68, 0.25); }
+        }
+        .glow-buy { animation: pulseGlowBuy 2.4s infinite; }
+        .glow-sell { animation: pulseGlowSell 2.4s infinite; }
+        @keyframes tickerMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerMarquee 32s linear infinite;
+        }
+        .ticker-wrapper:hover .ticker-track {
+            animation-play-state: paused;
+        }
+        @keyframes megaVolFlashBuy {
+            0%, 100% {
+                background-color: rgba(16, 185, 129, 0.22);
+                border-color: rgba(0, 230, 118, 0.85);
+                box-shadow: 0 0 14px rgba(0, 230, 118, 0.45);
+                transform: scale(1);
+            }
+            50% {
+                background-color: rgba(0, 230, 118, 0.42);
+                border-color: #ffffff;
+                box-shadow: 0 0 22px rgba(0, 230, 118, 0.85);
+                transform: scale(1.02);
+            }
+        }
+        @keyframes megaVolFlashSell {
+            0%, 100% {
+                background-color: rgba(239, 68, 68, 0.22);
+                border-color: rgba(255, 23, 68, 0.85);
+                box-shadow: 0 0 14px rgba(255, 23, 68, 0.45);
+                transform: scale(1);
+            }
+            50% {
+                background-color: rgba(255, 23, 68, 0.42);
+                border-color: #ffffff;
+                box-shadow: 0 0 22px rgba(255, 23, 68, 0.85);
+                transform: scale(1.02);
+            }
+        }
+        .mega-vol-flash-buy { animation: megaVolFlashBuy 1s infinite ease-in-out; }
+        .mega-vol-flash-sell { animation: megaVolFlashSell 1s infinite ease-in-out; }
+        input[type="range"] { accent-color: #06b6d4; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+    </style>
+
+<!-- ===== MOBİL / ANA EKRAN (PWA) YAMASI ===== -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scalp 1071">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<script>
+(function(){
+  try {
+    var m = {name:"Scalp 1071", short_name:"Scalp 1071", display:"standalone", orientation:"portrait",
+      background_color:"#070b14", theme_color:"#070b14", start_url: location.href.split('#')[0],
+      icons:[{src:"data:image/png;base64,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", sizes:"512x512", type:"image/png", purpose:"any"}]};
+    var l = document.createElement('link'); l.rel='manifest';
+    l.href = URL.createObjectURL(new Blob([JSON.stringify(m)], {type:'application/manifest+json'}));
+    document.head.appendChild(l);
+  } catch(e) {}
+})();
+</script>
+
+<style id="mobile-patch">
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background:#070b14; overscroll-behavior-y: none; }
+  body { min-height: 100vh; min-height: 100dvh; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+         padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+         padding-bottom: env(safe-area-inset-bottom); }
+  header.sticky { padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem) !important; }
+  button, a, select, summary, [onclick], tr[data-id] { touch-action: manipulation; }
+  input, select, textarea { -webkit-appearance: none; appearance: none; border-radius: 0.5rem; }
+  input[type=checkbox] { -webkit-appearance: checkbox; appearance: auto; }
+  input[type=color] { -webkit-appearance: auto; appearance: auto; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2394a3b8'/%3E%3C/svg%3E");
+           background-repeat: no-repeat; background-position: right .6rem center; padding-right: 1.6rem !important; }
+  @media (max-width: 767px) {
+    input[type=text], input[type=search], input[type=number], select, textarea { font-size: 16px !important; } /* iOS zoom-on-focus engelle */
+    input[type=range] { height: 28px; }
+    .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+    main { padding-left: .75rem !important; padding-right: .75rem !important; }
+  }
+  #detailModal { padding-top: calc(env(safe-area-inset-top, 0px) + .75rem); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + .75rem); overscroll-behavior: contain; }
+  @media (display-mode: standalone) { body { user-select: none; -webkit-user-select: none; } input { user-select: text; -webkit-user-select: text; } }
+</style>
+
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Top Navigation & Live Queue Progress Header -->
+    <header class="sticky top-0 z-30 bg-[#070b14]/95 backdrop-blur-md border-b border-terminal-border">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white">🦅 ANATOLIA 1071 V.8 - MARJIN SCALP TERMINALI</h1>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">ANATOLIA V.8</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-400">Sadece Binance Vadeli & Bybit Vadeli Marjin Evreni | Anlik $ Hacim Akisi + EMA 8/21 Modu + Mum Formasyonu + Hacim Profili + STRONG AL/SAT</p>
+                </div>
+            </div>
+
+            <!-- Live Controls & Actions -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- RSI Taramasi Quick Filter Button -->
+                <button id="btnTopRsiScan" onclick="toggleTopRsiScan()" class="px-3 py-2 rounded-lg bg-terminal-card border border-purple-500/40 text-purple-300 hover:bg-purple-500/15 transition flex items-center gap-1.5 text-xs font-extrabold" title="Dip RSI ve Tepe RSI olan marjin coinleri listele">
+                    <span>RSI TARAMASI</span>
+                    <span id="topRsiScanCount" class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-purple-500/20 text-purple-200">0</span>
+                </button>
+
+                <!-- Quote Filter Toggle (USDT Only vs ALL Margin Quotes) -->
+                <div class="flex items-center bg-terminal-card border border-terminal-border rounded-lg p-1 text-xs">
+                    <button id="btnQuoteUsdt" onclick="setQuoteMode('USDT')" class="px-2.5 py-1 font-semibold rounded-md bg-cyan-600 text-white transition" title="Tum USDT marjin paritelerini tara">
+                        USDT MARJIN
+                    </button>
+                    <button id="btnQuoteAll" onclick="setQuoteMode('ALL')" class="px-2.5 py-1 font-semibold rounded-md text-slate-400 hover:text-white ml-1 transition" title="USDT, USDC, FDUSD, BTC dahil tum marjin pariteleri tara">
+                        TUM PARITELER
+                    </button>
+                </div>
+
+                <!-- Auto-Refresh Toggle -->
+                <button id="btnAutoRefresh" onclick="toggleAutoRefresh()" class="px-2.5 py-2 rounded-lg bg-terminal-card border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 transition flex items-center gap-1.5 text-xs font-semibold" title="Kuyruk tamamlandiginda otomatik yeniden tarama">
+                    <span id="autoRefreshDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="autoRefreshLabel">Oto-Tarama: Acik</span>
+                </button>
+
+                <!-- Sound Alert Toggle -->
+                <button id="btnSoundToggle" onclick="toggleSound()" class="p-2 rounded-lg bg-terminal-card border border-terminal-border text-slate-300 hover:text-white hover:border-slate-600 transition flex items-center gap-1.5 text-xs font-medium" title="Yeni GUCLU AL / GUCLU SAT sinyallerinde sesli uyari">
+                    <svg id="iconSoundOn" class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                    </svg>
+                    <svg id="iconSoundOff" class="w-4 h-4 text-slate-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+                    </svg>
+                    <span class="hidden md:inline" id="soundLabel">Ses Acik</span>
+                </button>
+
+                <!-- Export CSV Button -->
+                <button onclick="exportToCsv()" class="px-3 py-2 rounded-lg bg-terminal-card border border-terminal-border hover:border-cyan-500/50 text-slate-200 hover:text-cyan-300 text-xs font-semibold transition flex items-center gap-1.5" title="Tum tarama sonuclarini CSV olarak indir">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    CSV Indir
+                </button>
+
+                <!-- Manual Scan Trigger -->
+                <button onclick="startFullUniverseScan(true)" id="btnScanNow" class="px-3.5 py-2 bg-cyan-600 hover:bg-cyan-500 active:scale-95 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 shadow-md shadow-cyan-600/20">
+                    <svg id="scanSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Bastan Tara
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Worker Pool Progress Bar -->
+        <div class="bg-[#0b1120] border-t border-terminal-border/80 px-4 sm:px-6 py-2">
+            <div class="max-w-[1800px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-3 font-mono">
+                    <span id="queueStatusText" class="font-bold text-cyan-400">Taranan: 0 / 0 Coin</span>
+                    <span class="text-slate-600">|</span>
+                    <span id="queueSpeedText" class="text-slate-300">Hiz: 0.0 coin/sn</span>
+                    <span class="text-slate-600">|</span>
+                    <span id="apiHealthSummary" class="text-emerald-400">API: Baglaniyor...</span>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-80">
+                    <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="queueProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-200" style="width: 0%"></div>
+                    </div>
+                    <span id="queueProgressPct" class="font-mono text-[11px] font-bold text-slate-300 w-10 text-right tabular-nums">%0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-[1800px] w-full mx-auto px-4 sm:px-6 py-4 space-y-4">
+
+        <!-- Inline Non-Blocking Live Signal Ticker Strip (Never Covers Screen or Menu) -->
+        <section id="signalTickerSection" class="bg-terminal-card border border-cyan-500/30 rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-lg shadow-cyan-950/20">
+            <div class="flex items-center gap-2.5 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-cyan-300">Canli Sinyal Akisi:</span>
+            </div>
+            <div id="inlineSignalStrip" class="ticker-wrapper flex-1 overflow-hidden py-1 text-xs sm:text-sm font-mono relative">
+                <span class="text-slate-500 text-xs">Yeni GUCLU AL / GUCLU SAT ve yuksek hacim patlamasi sinyalleri burada akiskan serit olarak listelenir...</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="clearSignalLog()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Akis seridini temizle">
+                    Temizle
+                </button>
+                <button onclick="toggleSignalStrip()" id="btnToggleStrip" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Seridi gizle veya goster">
+                    Gizle
+                </button>
+            </div>
+        </section>
+
+        <!-- 5 KPI Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <!-- Card 1: Total Margin Coins Discovered -->
+            <div class="bg-terminal-card border border-terminal-border rounded-xl p-4 flex items-center justify-between hover:border-slate-700 transition">
+                <div class="min-w-0 pr-2">
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Kesfedilen Marjin Coin</p>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <h2 id="kpiTotalCoins" class="text-2xl font-extrabold font-mono text-white tabular-nums">0</h2>
+                        <span id="kpiScannedDoneBadge" class="text-[11px] font-mono text-cyan-400">(0 analiz edildi)</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-0.5 truncate" id="kpiExchangeSplit">0 Binance / 0 Bybit</p>
+                </div>
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Card 2: Strong Buy / Buy Signals -->
+            <div onclick="quickFilterSignal('BUY')" class="cursor-pointer bg-terminal-card border border-terminal-border rounded-xl p-4 flex items-center justify-between hover:border-emerald-500/50 transition group">
+                <div>
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider group-hover:text-emerald-400 transition">GUCLU AL / AL Sinyali</p>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <h2 id="kpiBuySignals" class="text-2xl font-extrabold font-mono text-terminal-buyBright tabular-nums">0</h2>
+                    </div>
+                    <p id="kpiStrongBuySub" class="text-[11px] font-semibold text-emerald-400/90 mt-0.5">0 Guclu AL</p>
+                </div>
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-terminal-buyBg border border-emerald-500/25 flex items-center justify-center text-terminal-buyBright">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Card 3: Strong Sell / Sell Signals -->
+            <div onclick="quickFilterSignal('SELL')" class="cursor-pointer bg-terminal-card border border-terminal-border rounded-xl p-4 flex items-center justify-between hover:border-rose-500/50 transition group">
+                <div>
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider group-hover:text-rose-400 transition">GUCLU SAT / SAT Sinyali</p>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <h2 id="kpiSellSignals" class="text-2xl font-extrabold font-mono text-terminal-sellBright tabular-nums">0</h2>
+                    </div>
+                    <p id="kpiStrongSellSub" class="text-[11px] font-semibold text-rose-400/90 mt-0.5">0 Guclu SAT</p>
+                </div>
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-terminal-sellBg border border-rose-500/25 flex items-center justify-center text-terminal-sellBright">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Card 4: Highest Dollar Volume Surge Coin -->
+            <div onclick="quickFilterTopVolume()" class="cursor-pointer bg-terminal-card border border-terminal-border rounded-xl p-4 flex items-center justify-between hover:border-amber-500/50 transition group">
+                <div class="min-w-0 pr-2">
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider group-hover:text-amber-400 transition">En Yuksek $ Hacim Patlamasi</p>
+                    <div class="mt-1 truncate">
+                        <h2 id="kpiTopVolCoin" class="text-sm sm:text-base font-extrabold font-mono text-amber-400 truncate">--</h2>
+                    </div>
+                    <p id="kpiTopVolSub" class="text-[11px] font-mono text-slate-300 mt-0.5 truncate">Normalden +%0</p>
+                </div>
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-terminal-warnBg border border-amber-500/25 flex items-center justify-center text-terminal-warn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Card 5: Anatolia Active Signals -->
+            <div onclick="quickFilterSignal('SIHIRLI')" class="cursor-pointer bg-terminal-card border border-terminal-border rounded-xl p-4 flex items-center justify-between hover:border-cyan-500/50 transition group">
+                <div>
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider group-hover:text-cyan-400 transition">Anatolia Sinyali</p>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <h2 id="kpiSihirliCount" class="text-2xl font-extrabold font-mono text-cyan-400 tabular-nums">0</h2>
+                    </div>
+                    <p id="kpiSihirliSub" class="text-[11px] text-cyan-300/80 mt-0.5 truncate">BUY / ONAYLANMIS / STRONG</p>
+                </div>
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter & Algorithm Control Bar -->
+        <section class="bg-terminal-card border border-terminal-border rounded-xl p-4 space-y-3.5">
+            <!-- Row 1: Market Type Pills + Timeframe -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Exchange & Market Type Pills (Sadece Marjin Vadeli) -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Marjin Piyasa:</span>
+                    <button onclick="setMarketFilter('ALL')" id="mkt_ALL" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-cyan-600 text-white transition">
+                        Tum Marjin (<span id="cnt_ALL">0</span>)
+                    </button>
+                    <button onclick="setMarketFilter('BINANCE_FUTURES')" id="mkt_BINANCE_FUTURES" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#090d16] border border-terminal-border text-slate-300 hover:text-white transition">
+                        Binance Vadeli Marjin (<span id="cnt_BINANCE_FUTURES">0</span>)
+                    </button>
+                    <button onclick="setMarketFilter('BYBIT_LINEAR')" id="mkt_BYBIT_LINEAR" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#090d16] border border-terminal-border text-slate-300 hover:text-white transition">
+                        Bybit Vadeli Marjin (<span id="cnt_BYBIT_LINEAR">0</span>)
+                    </button>
+                </div>
+
+                <!-- Timeframe Selector (1m, 5m, 15m, 1h, 4h) -->
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Periyot:</span>
+                    <div class="flex items-center bg-[#090d16] p-1 rounded-lg border border-terminal-border">
+                        <button onclick="setTimeframe('1m')" id="tf_1m" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-md text-slate-400 hover:text-white transition">1m</button>
+                        <button onclick="setTimeframe('5m')" id="tf_5m" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-md text-slate-400 hover:text-white transition">5m</button>
+                        <button onclick="setTimeframe('15m')" id="tf_15m" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-md bg-cyan-600 text-white transition">15m</button>
+                        <button onclick="setTimeframe('1h')" id="tf_1h" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-md text-slate-400 hover:text-white transition">1h</button>
+                        <button onclick="setTimeframe('4h')" id="tf_4h" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-md text-slate-400 hover:text-white transition">4h</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Search, Signal Filter, RSI & Volume Thresholds -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 items-end pt-2 border-t border-terminal-border/60">
+                <!-- Search Input (3 cols) -->
+                <div class="lg:col-span-3">
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Coin Sembolu Ara</label>
+                    <div class="relative">
+                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Orn: BTC, AVAX, PEPE, SUI..." class="w-full bg-[#090d16] border border-terminal-border focus:border-cyan-500 rounded-lg pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition font-mono">
+                        <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Signal Filter (3 cols) -->
+                <div class="lg:col-span-3">
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Sinyal & Hacim Filtresi</label>
+                    <select id="signalFilter" onchange="applyFilters()" class="w-full bg-[#090d16] border border-terminal-border focus:border-cyan-500 rounded-lg px-3 py-2 text-xs font-semibold text-white outline-none transition">
+                        <option value="ALL">Tumu (Tum Marjin Coinler)</option>
+                        <option value="RSI_EXTREME">RSI Taramasi (Dip RSI & Tepe RSI)</option>
+                        <option value="BUY">Sadece AL / GUCLU AL</option>
+                        <option value="SELL">Sadece SAT / GUCLU SAT</option>
+                        <option value="DI_CROSS">ONAYLANMIS Anatolia Sinyali Olanlar</option>
+                        <option value="SIHIRLI">Anatolia Sinyali Olanlar (BUY/SELL/STRONG)</option>
+                        <option value="VOL_100">Hacim Patlamasi (+%100 ve uzeri)</option>
+                    </select>
+                </div>
+
+                <!-- RSI Thresholds (3 cols) -->
+                <div class="lg:col-span-3 bg-[#090d16]/90 border border-terminal-border rounded-lg px-3 py-2">
+                    <div class="flex justify-between text-[11px] mb-1 font-mono">
+                        <span class="text-slate-400 font-sans">RSI Alt/Ust:</span>
+                        <span>
+                            <strong id="rsiLowVal" class="text-terminal-buyBright">30</strong>
+                            <span class="text-slate-500"> / </span>
+                            <strong id="rsiHighVal" class="text-terminal-sellBright">70</strong>
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="range" id="rsiLowSlider" min="15" max="45" value="30" oninput="updateThresholds()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer" title="Dusuk RSI Esigi">
+                        <input type="range" id="rsiHighSlider" min="55" max="85" value="70" oninput="updateThresholds()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer" title="Yuksek RSI Esigi">
+                    </div>
+                </div>
+
+                <!-- Min Normalden Fazla Hacim % (3 cols) -->
+                <div class="lg:col-span-3 bg-[#090d16]/90 border border-terminal-border rounded-lg px-3 py-2">
+                    <div class="flex justify-between items-center text-[11px] mb-1">
+                        <span class="text-slate-400">Min. Hacim Patlamasi:</span>
+                        <div class="flex items-center gap-1.5">
+                            <span id="volSpikeVal" class="font-mono font-bold text-terminal-warn">+50%</span>
+                            <label class="inline-flex items-center gap-1 text-[10px] text-slate-400 cursor-pointer ml-1">
+                                <input type="checkbox" id="filterByMinVol" onchange="applyFilters()" class="rounded bg-slate-800 border-slate-600 text-cyan-500">
+                                <span>Uygula</span>
+                            </label>
+                        </div>
+                    </div>
+                    <input type="range" id="volSpikeSlider" min="10" max="300" step="10" value="50" oninput="updateThresholds()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Scanner Data Table -->
+        <section class="bg-terminal-card border border-terminal-border rounded-xl overflow-hidden shadow-2xl">
+            <div class="px-4 py-3 border-b border-terminal-border flex flex-wrap items-center justify-between gap-2 bg-[#0b1120]">
+                <div class="flex items-center gap-2.5">
+                    <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wide">Canli Marjin & Anatolia Tarama Tablosu</h3>
+                    <span id="filteredCountBadge" class="px-2.5 py-0.5 text-xs font-mono font-semibold bg-slate-800 text-cyan-300 rounded-full border border-slate-700">0 Coin</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+                    <span>Sayfa Boyutu:</span>
+                    <select id="pageSizeSelect" onchange="changePageSize()" class="bg-[#090d16] border border-terminal-border rounded px-2 py-0.5 text-xs font-mono text-white outline-none">
+                        <option value="50" selected>50 Satir</option>
+                        <option value="100">100 Satir</option>
+                        <option value="250">250 Satir</option>
+                        <option value="9999">Tumu</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-terminal-border bg-[#090e1a] text-[11px] font-bold uppercase tracking-wider text-slate-400 select-none">
+                            <th onclick="sortTable('marketType')" class="py-3.5 px-4 cursor-pointer hover:text-white transition">
+                                Borsa & Piyasa <span id="sort_marketType" class="ml-1 text-cyan-400"></span>
+                            </th>
+                            <th onclick="sortTable('symbol')" class="py-3.5 px-3 cursor-pointer hover:text-white transition">
+                                Coin Paritesi <span id="sort_symbol" class="ml-1 text-cyan-400"></span>
+                            </th>
+                            <th onclick="sortTable('price')" class="py-3.5 px-3 text-right cursor-pointer hover:text-white transition">
+                                Anlik Fiyat <span id="sort_price" class="ml-1 text-cyan-400"></span>
+                            </th>
+                            <th onclick="sortTable('change24h')" class="py-3.5 px-3 text-right cursor-pointer hover:text-white transition">
+                                24s % <span id="sort_change24h" class="ml-1 text-cyan-400"></span>
+                            </th>
+                            <th onclick="sortTable('rsi')" class="py-3.5 px-3 cursor-pointer hover:text-white transition">
+                                RSI (14) <span id="sort_rsi" class="ml-1 text-cyan-400"></span>
+                            </th>
+                            <th onclick="sortTable('currentUsdVol')" class="py-3.5 px-4 cursor-pointer hover:text-white transition">
+                                HACIM DEGISIMI ($) & YON (ALIS / SATIS) <span id="sort_currentUsdVol" class="ml-1 text-cyan-400">▼</span>
+                            </th>
+                            <th onclick="sortTable('sihirliPriority')" class="py-3.5 px-3 cursor-pointer hover:text-white transition">
+                                Anatolia Sinyali & Formasyon <span id="sort_sihirliPriority" class="ml-1 text-cyan-400"></span>
+                            </th>
+                            <th onclick="sortTable('signalScore')" class="py-3.5 px-4 text-center cursor-pointer hover:text-white transition">
+                                Genel Tavsiye <span id="sort_signalScore" class="ml-1 text-cyan-400"></span>
+                            </th>
+                            <th class="py-3.5 px-4 text-right">Islem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scannerTableBody" class="divide-y divide-terminal-border/60 text-sm">
+                        <!-- Dynamic rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div id="paginationBar" class="px-4 py-3 border-t border-terminal-border bg-[#090e1a] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div id="paginationInfo" class="text-slate-400 font-mono">Gosterilen: 0 - 0 / 0</div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="prevPage()" id="btnPrevPage" class="px-3 py-1.5 rounded-lg bg-terminal-card border border-terminal-border text-slate-300 hover:text-white disabled:opacity-40 transition">Onceki</button>
+                    <span id="pageIndicator" class="px-3 py-1.5 font-mono font-bold text-cyan-300">Sayfa 1 / 1</span>
+                    <button onclick="nextPage()" id="btnNextPage" class="px-3 py-1.5 rounded-lg bg-terminal-card border border-terminal-border text-slate-300 hover:text-white disabled:opacity-40 transition">Sonraki</button>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden py-12 px-4 text-center">
+                <p class="text-slate-400 text-sm font-medium">Secili filtrelere uygun marjin coin bulunamadi.</p>
+                <button onclick="resetAllFilters()" class="mt-3 px-4 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold rounded-lg transition">
+                    Filtreleri Sifirla
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Disclaimer -->
+    <footer class="border-t border-terminal-border bg-[#05080f] py-4 px-4 sm:px-6 mt-8">
+        <div class="max-w-[1800px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p class="font-medium text-slate-400">
+                Yatirim tavsiyesi degildir. 🦅 ANATOLIA 1071 V.8 - MARJIN SCALP TERMINALI anlik veri ve teknik tarama aracidir.
+            </p>
+            <p class="font-mono text-[11px]">
+                Anatolia V.8: EMA8/21 + Mum Formasyonu + DI+/DI- Filtresi + Hacim Profili (POC/VAH/VAL) + Trend Gucu + God Mode X + 🧲 Mıknatıs (Duvar + Likidasyon)
+            </p>
+        </div>
+    </footer>
+
+    <!-- Coin Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-terminal-card border border-terminal-border rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl my-auto">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-terminal-border flex items-center justify-between bg-[#0b1120]">
+                <div class="flex items-center gap-3">
+                    <div id="modalCoinIcon" class="w-11 h-11 rounded-xl bg-cyan-600/20 border border-cyan-500/30 flex items-center justify-center font-mono font-extrabold text-cyan-300 text-base">
+                        BTC
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 id="modalTitle" class="text-lg font-extrabold text-white font-mono">BTCUSDT</h3>
+                            <span id="modalExchangeBadge" class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">BINANCE SPOT MARJIN</span>
+                            <span id="modalTimeframeTag" class="text-[11px] font-mono text-cyan-300 bg-cyan-500/15 border border-cyan-500/30 px-2 py-0.5 rounded">15m</span>
+                        </div>
+                        <p class="text-xs text-slate-400">ANATOLIA 1071 V.8 + Net USD Hacim Akis Raporu</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 space-y-4">
+                <!-- Top Combined Signal & Exact USD Volume Flow Banner -->
+                <div id="modalSignalBanner" class="p-4 rounded-xl border flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider opacity-80">Genel Tavsiye:</span>
+                            <span id="modalSignalText" class="text-xl font-extrabold tracking-tight">GUCLU AL</span>
+                            <span id="modalConfidenceBadge" class="px-2 py-0.5 text-xs font-mono font-bold rounded bg-black/30">Guven: %92</span>
+                        </div>
+                        <p id="modalVolumeHeadline" class="text-sm sm:text-base font-mono font-extrabold tracking-tight"></p>
+                        <p id="modalSignalReason" class="text-xs opacity-90"></p>
+                    </div>
+                    <div class="md:text-right font-mono shrink-0 bg-black/25 px-3.5 py-2.5 rounded-lg border border-white/10">
+                        <div class="text-[11px] opacity-75">Anlik Fiyat</div>
+                        <div id="modalPrice" class="text-xl font-extrabold text-white">$0.00</div>
+                        <div id="modalRsiBadge" class="text-xs mt-0.5 font-bold">RSI(14): 0.0</div>
+                    </div>
+                </div>
+
+                <!-- USD Volume Breakdown Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
+                    <div class="bg-[#070b14] border border-terminal-border rounded-xl p-3">
+                        <span class="text-[11px] text-slate-400 font-sans">Mevcut Mum Hacmi ($)</span>
+                        <div id="modalCurrentUsdVol" class="text-base sm:text-lg font-extrabold mt-1 text-white">$0</div>
+                    </div>
+                    <div class="bg-[#070b14] border border-terminal-border rounded-xl p-3">
+                        <span class="text-[11px] text-slate-400 font-sans">Normal 20-Mum Ortalama ($)</span>
+                        <div id="modalAvgUsdVol" class="text-base sm:text-lg font-extrabold mt-1 text-slate-300">$0</div>
+                    </div>
+                    <div class="bg-[#070b14] border border-terminal-border rounded-xl p-3">
+                        <span class="text-[11px] text-slate-400 font-sans">Normalden Fark ($ ve %)</span>
+                        <div id="modalDeltaUsdVol" class="text-base sm:text-lg font-extrabold mt-1 text-terminal-warn">+$0 (+%0)</div>
+                    </div>
+                </div>
+
+                <!-- Anatolia Technical Breakdown + 6 Grid Levels -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Left: Interactive Candlestick + Grid + Diagonal Trend Chart (7 cols) -->
+                    <div class="lg:col-span-7 bg-[#070b14] border border-terminal-border rounded-xl p-3.5 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-200">Mum Grafigi + Anatolia STOP / ENTRY / TP Seviyeleri</span>
+                            <div class="flex items-center gap-2 text-[10px] font-mono">
+                                <span class="text-cyan-400">— EMA8</span>
+                                <span class="text-orange-400">— EMA21</span>
+                                <span class="text-amber-400">▬ Mıknatıs</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-64 relative flex-1">
+                            <canvas id="modalChartCanvas" class="w-full h-full block"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Right: Anatolia Status & 6 Grid Levels (5 cols) -->
+                    <div class="lg:col-span-5 bg-[#070b14] border border-terminal-border rounded-xl p-3.5 space-y-3 text-xs">
+                        <div class="font-bold text-cyan-300 uppercase tracking-wider text-[11px] border-b border-terminal-border pb-1.5">
+                            Anatolia Teknik Durum
+                        </div>
+                        <div class="space-y-1.5 font-mono text-[11px]">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400 font-sans">Onaylanmis Sinyal:</span>
+                                <span id="modalDiCross" class="font-bold text-white">YOK</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400 font-sans">Aktif Sinyal:</span>
+                                <span id="modalSihirliMain" class="font-bold text-white">BEKLEMEDE</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400 font-sans">Trend Gucu Karari:</span>
+                                <span id="modalSihirliDiv" class="font-bold text-slate-300">YOK</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400 font-sans">EMA 8/21 Modu:</span>
+                                <span id="modalSihirliTrend" class="font-bold text-slate-300">YATAY</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400 font-sans">God Mode X Egilim:</span>
+                                <span id="modalSihirliGridHit" class="font-bold text-slate-300">DISINDA</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400 font-sans">DI+/DI- Filtresi:</span>
+                                <span id="modalDiFilter" class="font-bold text-slate-300">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400 font-sans">Hacim Filtresi:</span>
+                                <span id="modalVolOk" class="font-bold text-slate-300">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400 font-sans">Chop / WAIT:</span>
+                                <span id="modalWait" class="font-bold text-slate-300">-</span>
+                            </div>
+                        </div>
+
+                        <div class="font-bold text-slate-300 uppercase tracking-wider text-[11px] border-b border-terminal-border pb-1 pt-1">
+                            Anatolia Seviyeleri (STOP / ENTRY / TP1-TP4 / POC / VAH / VAL)
+                        </div>
+                        <div id="modalGridLevelsList" class="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🧲 Miknatis Bolgeleri (Mod A: Duvar + Likidasyon) -->
+                <div class="bg-[#070b14] border border-amber-500/30 rounded-xl p-3.5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-terminal-border pb-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">🧲 Mıknatıs Bölgeleri · <span id="modalMagTf">15m</span> (Mod A: Duvar + Likidasyon)</span>
+                        <span id="modalMagMeta" class="text-[10px] font-mono text-slate-500">Lookback 300 · 60 satir · 10x/25x/50x/100x · Duvar ≥2x & Likidasyon ≥2x</span>
+                    </div>
+                    <div id="modalMagCards" class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-[11px]"></div>
+                    <p class="text-[10px] text-slate-500">Duvar = hacim profili satiri, Likidasyon = her mumun kapanisindan tahmini 10x/25x/50x/100x likidasyon fiyati (fiyat sonradan degdiyse kapanmis sayilir). Emir defteri / gercek likidasyon verisi degildir.</p>
+                </div>
+
+                <!-- ⏱ Coklu TF Miknatis Tarama + TF Sinyal Durum Tablosu -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-7 bg-[#070b14] border border-terminal-border rounded-xl p-3.5">
+                        <div class="flex items-center justify-between border-b border-terminal-border pb-1.5 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">🧲 Çoklu TF Mıknatıs Tarama (Olta Yerleri)</span>
+                            <span id="modalMtfStatus" class="text-[10px] font-mono text-slate-500"></span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-[11px] font-mono">
+                                <thead>
+                                    <tr class="text-slate-400 text-left">
+                                        <th class="py-1 pr-2 font-semibold">TF</th>
+                                        <th class="py-1 px-2 font-semibold text-center">▲ Üst Olta Bölgesi</th>
+                                        <th class="py-1 pl-2 font-semibold text-center">▼ Alt Olta Bölgesi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="modalMtfMagBody" class="divide-y divide-slate-800/70"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#070b14] border border-terminal-border rounded-xl p-3.5">
+                        <div class="border-b border-terminal-border pb-1.5 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">TF Sinyal Durum Tablosu</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-[11px] font-mono">
+                                <thead id="modalMtfSigHead"></thead>
+                                <tbody id="modalMtfSigBody" class="divide-y divide-slate-800/70"></tbody>
+                            </table>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-2"><span class="text-emerald-400">●</span> AL &nbsp; <span class="text-rose-400">●</span> SAT · MACD/Sinyal, RSI/SMA9, ADX/20, DI kesisimleri</p>
+                    </div>
+                </div>
+
+                <!-- Action Links & Close -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <p class="text-[11px] text-slate-500">Yatirim tavsiyesi degildir. Kaldiracli marjin islemler yuksek risk icerir.</p>
+                    <div class="flex items-center gap-2">
+                        <a id="modalTradeLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5">
+                            Borsada Islemi Ac
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                        <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg transition">
+                            Kapat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 🦅 ANATOLIA 1071 V.8 - MARJIN SCALP TERMINALI
+         * Tum Spot Marjin + Vadeli Marjin Evreni Kesif & Kuyruk Tarayici Motoru
+         * ============================================================================
+         */
+
+        const state = {
+            coins: [],
+            coinsMap: new Map(),
+            filteredCoins: [],
+            signalLogs: [],
+            stripVisible: true,
+            quoteMode: 'USDT',       // 'USDT' | 'ALL'
+            marketFilter: 'ALL',     // 'ALL' | 'BINANCE_FUTURES' | 'BYBIT_LINEAR'
+            timeframe: '15m',
+            rsiLow: 30,
+            rsiHigh: 70,
+            minVolSpike: 50,
+            sortCol: 'currentUsdVol',
+            sortAsc: false,
+            currentPage: 1,
+            pageSize: 50,
+            soundEnabled: true,
+            autoRefresh: true,
+            scanGeneration: 0,
+            scannedCount: 0,
+            scanStartTime: 0,
+            isScanning: false,
+            renderScheduled: false,
+            previousStrongSignals: new Set(),
+            selectedCoinId: null,
+            mtfCache: new Map(),      // coinId -> { ts, rows, keyLevels }
+            mtfLoading: new Set(),
+            apiStatus: {
+                bFut: 'Bekliyor',
+                byLin: 'Bekliyor'
+            }
+        };
+
+        // Fallback margin coins (Sadece Vadeli Marjin)
+        const FALLBACK_UNIVERSE = [
+            { base: 'BTC', quote: 'USDT', symbol: 'BTCUSDT', exchange: 'BINANCE', marketType: 'BINANCE_FUTURES', marketLabel: 'BINANCE MARJIN' },
+            { base: 'ETH', quote: 'USDT', symbol: 'ETHUSDT', exchange: 'BINANCE', marketType: 'BINANCE_FUTURES', marketLabel: 'BINANCE MARJIN' },
+            { base: 'SOL', quote: 'USDT', symbol: 'SOLUSDT', exchange: 'BINANCE', marketType: 'BINANCE_FUTURES', marketLabel: 'BINANCE MARJIN' },
+            { base: 'XRP', quote: 'USDT', symbol: 'XRPUSDT', exchange: 'BINANCE', marketType: 'BINANCE_FUTURES', marketLabel: 'BINANCE MARJIN' },
+            { base: 'AVAX', quote: 'USDT', symbol: 'AVAXUSDT', exchange: 'BINANCE', marketType: 'BINANCE_FUTURES', marketLabel: 'BINANCE MARJIN' },
+            { base: 'DOGE', quote: 'USDT', symbol: 'DOGEUSDT', exchange: 'BINANCE', marketType: 'BINANCE_FUTURES', marketLabel: 'BINANCE MARJIN' },
+            { base: 'SUI', quote: 'USDT', symbol: 'SUIUSDT', exchange: 'BINANCE', marketType: 'BINANCE_FUTURES', marketLabel: 'BINANCE MARJIN' },
+            { base: 'PEPE', quote: 'USDT', symbol: '1000PEPEUSDT', exchange: 'BINANCE', marketType: 'BINANCE_FUTURES', marketLabel: 'BINANCE MARJIN' },
+            { base: 'BTC', quote: 'USDT', symbol: 'BTCUSDT', exchange: 'BYBIT', marketType: 'BYBIT_LINEAR', marketLabel: 'BYBIT MARJIN' },
+            { base: 'ETH', quote: 'USDT', symbol: 'ETHUSDT', exchange: 'BYBIT', marketType: 'BYBIT_LINEAR', marketLabel: 'BYBIT MARJIN' },
+            { base: 'SOL', quote: 'USDT', symbol: 'SOLUSDT', exchange: 'BYBIT', marketType: 'BYBIT_LINEAR', marketLabel: 'BYBIT MARJIN' },
+            { base: 'TON', quote: 'USDT', symbol: 'TONUSDT', exchange: 'BYBIT', marketType: 'BYBIT_LINEAR', marketLabel: 'BYBIT MARJIN' },
+            { base: 'APT', quote: 'USDT', symbol: 'APTUSDT', exchange: 'BYBIT', marketType: 'BYBIT_LINEAR', marketLabel: 'BYBIT MARJIN' },
+            { base: 'WIF', quote: 'USDT', symbol: 'WIFUSDT', exchange: 'BYBIT', marketType: 'BYBIT_LINEAR', marketLabel: 'BYBIT MARJIN' }
+        ];
+
+        // ============================================================================
+        // 5. FULL UNIVERSE DISCOVERY (SADECE BINANCE & BYBIT VADELI MARJIN COINLERI)
+        // ============================================================================
+        async function discoverAllMarginCoins() {
+            const discovered = [];
+            const validQuotes = state.quoteMode === 'USDT'
+                ? new Set(['USDT'])
+                : new Set(['USDT', 'USDC', 'FDUSD', 'BTC']);
+
+            const fetchJson = async (url) => {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 9000);
+                try {
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return await res.json();
+                } catch (e) {
+                    clearTimeout(timer);
+                    throw e;
+                }
+            };
+
+            const tasks = [
+                // 1. Binance USDT-M / Coin-M Futures (Perpetual Margin)
+                fetchJson('https://fapi.binance.com/fapi/v1/exchangeInfo').then(data => {
+                    state.apiStatus.bFut = 'Aktif';
+                    (data.symbols || []).forEach(s => {
+                        if (s.status === 'TRADING' && s.contractType === 'PERPETUAL' && validQuotes.has(s.quoteAsset)) {
+                            discovered.push({
+                                id: `BINANCE_FUTURES_${s.symbol}`,
+                                base: s.baseAsset,
+                                quote: s.quoteAsset,
+                                symbol: s.symbol,
+                                exchange: 'BINANCE',
+                                marketType: 'BINANCE_FUTURES',
+                                marketLabel: 'BINANCE MARJIN'
+                            });
+                        }
+                    });
+                }).catch(() => { state.apiStatus.bFut = 'Yedek'; }),
+
+                // 2. Bybit Linear Perpetual Futures (Margin)
+                fetchJson('https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000').then(data => {
+                    state.apiStatus.byLin = 'Aktif';
+                    const list = (data.result && data.result.list) ? data.result.list : [];
+                    list.forEach(s => {
+                        if (s.status === 'Trading' && s.contractType === 'LinearPerpetual' && validQuotes.has(s.quoteCoin)) {
+                            discovered.push({
+                                id: `BYBIT_LINEAR_${s.symbol}`,
+                                base: s.baseCoin,
+                                quote: s.quoteCoin,
+                                symbol: s.symbol,
+                                exchange: 'BYBIT',
+                                marketType: 'BYBIT_LINEAR',
+                                marketLabel: 'BYBIT MARJIN'
+                            });
+                        }
+                    });
+                }).catch(() => { state.apiStatus.byLin = 'Yedek'; })
+            ];
+
+            await Promise.allSettled(tasks);
+
+            if (discovered.length === 0) {
+                return FALLBACK_UNIVERSE.map(item => ({
+                    ...item,
+                    id: `${item.marketType}_${item.symbol}`
+                }));
+            }
+
+            discovered.sort((a, b) => a.base.localeCompare(b.base));
+            return discovered;
+        }
+
+        // ============================================================================
+        // 6. BULK 24H TICKER PRE-HYDRATION + WORKER POOL KLINE SCANNER
+        // ============================================================================
+        async function hydrateBulk24hTickers() {
+            const fetchSafe = async (url) => {
+                try {
+                    const res = await fetch(url);
+                    return res.ok ? await res.json() : null;
+                } catch (e) { return null; }
+            };
+
+            const [bFutT, byLinT] = await Promise.all([
+                fetchSafe('https://fapi.binance.com/fapi/v1/ticker/24hr'),
+                fetchSafe('https://api.bybit.com/v5/market/tickers?category=linear')
+            ]);
+
+            if (Array.isArray(bFutT)) {
+                bFutT.forEach(t => {
+                    const c = state.coinsMap.get(`BINANCE_FUTURES_${t.symbol}`);
+                    if (c) {
+                        c.price = parseFloat(t.lastPrice) || c.price;
+                        c.change24h = parseFloat(t.priceChangePercent) || 0;
+                        c.quoteVol24h = parseFloat(t.quoteVolume) || 0;
+                    }
+                });
+            }
+            if (byLinT && byLinT.result && Array.isArray(byLinT.result.list)) {
+                byLinT.result.list.forEach(t => {
+                    const c = state.coinsMap.get(`BYBIT_LINEAR_${t.symbol}`);
+                    if (c) {
+                        c.price = parseFloat(t.lastPrice) || c.price;
+                        c.change24h = (parseFloat(t.price24hPcnt) || 0) * 100;
+                        c.quoteVol24h = parseFloat(t.turnover24h) || 0;
+                    }
+                });
+            }
+
+            // Sort queue so highest 24h volume coins are scanned first
+            state.coins.sort((a, b) => (b.quoteVol24h || 0) - (a.quoteVol24h || 0));
+        }
+
+        function mapBybitInterval(tf) {
+            const map = { '1m': '1', '5m': '5', '15m': '15', '1h': '60', '4h': '240', '1d': 'D' };
+            return map[tf] || '15';
+        }
+
+        // 499 mum: Miknatis lookback (300) + EMA200 icin yeterli gecmis (Binance agirligi 2)
+        async function fetchCoinKlines(coin, tf = state.timeframe, limit = 499) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 9000);
+
+            try {
+                if (coin.marketType === 'BINANCE_FUTURES') {
+                    const url = `https://fapi.binance.com/fapi/v1/klines?symbol=${coin.symbol}&interval=${tf}&limit=${limit}`;
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const raw = await res.json();
+                    return raw.map(k => ({
+                        openTime: k[0],
+                        open: parseFloat(k[1]),
+                        high: parseFloat(k[2]),
+                        low: parseFloat(k[3]),
+                        close: parseFloat(k[4]),
+                        volume: parseFloat(k[5]),
+                        quoteVolume: parseFloat(k[7]),
+                        takerBuyQuoteVol: parseFloat(k[10])
+                    }));
+                } else {
+                    const interval = mapBybitInterval(tf);
+                    const url = `https://api.bybit.com/v5/market/kline?category=linear&symbol=${coin.symbol}&interval=${interval}&limit=${limit}`;
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    const list = (data.result && data.result.list) ? data.result.list : [];
+                    return list.slice().reverse().map(k => {
+                        const baseVol = parseFloat(k[5]) || 0;
+                        const closeP = parseFloat(k[4]) || 0;
+                        const turnoverUsd = parseFloat(k[6]) || 0;
+                        const computedUsd = baseVol * closeP;
+                        // Bybit k[6] turnover bazen baz birim veya eksik donebildigi icin baseVol * closeP ile dogrulanir
+                        const realUsdVol = (turnoverUsd > 0 && Math.abs(turnoverUsd - computedUsd) / Math.max(computedUsd, 1) < 0.25)
+                            ? turnoverUsd
+                            : computedUsd;
+                        return {
+                            openTime: parseInt(k[0]),
+                            open: parseFloat(k[1]),
+                            high: parseFloat(k[2]),
+                            low: parseFloat(k[3]),
+                            close: closeP,
+                            volume: baseVol,
+                            quoteVolume: realUsdVol,
+                            takerBuyQuoteVol: 0
+                        };
+                    });
+                }
+            } catch (err) {
+                clearTimeout(timer);
+                return null;
+            }
+        }
+
+        function processAnalyzedCoin(coin, klines, isRealKline = true) {
+            if (!klines || klines.length < 35) return;
+            const last = klines[klines.length - 1];
+            coin.price = last.close;
+            coin.klines = klines;
+            coin.analyzed = true;
+
+            const sihirli = analyzeAnatolia(klines, state.timeframe);
+            const volMetrics = computeDollarVolumeMetrics(klines, coin.base);
+            const rec = evaluateCombinedRecommendation(coin, sihirli, volMetrics);
+
+            coin.rsi = sihirli.rsi;
+            coin.sihirli = sihirli;
+            coin.sihirliPriority = sihirli.sihirliPriority;
+            coin.volMetrics = volMetrics;
+            coin.currentUsdVol = volMetrics.currentUsdVol;
+            coin.volSpikePct = volMetrics.volSpikePct;
+            coin.rec = rec;
+            coin.signalScore = rec.score;
+
+            if (isRealKline && (rec.code === 'STRONG_BUY' || rec.code === 'STRONG_SELL' || volMetrics.volSpikePct >= 200)) {
+                if (!state.previousStrongSignals.has(coin.id)) {
+                    state.previousStrongSignals.add(coin.id);
+                    const isBuy = rec.code === 'STRONG_BUY' || (rec.code !== 'STRONG_SELL' && volMetrics.isBuyFlow);
+                    playAlertBeep(isBuy ? 'BUY' : 'SELL');
+                    addInlineSignalLog(coin, rec, volMetrics);
+                }
+            }
+        }
+
+        // ============================================================================
+        // 7. CONCURRENT WORKER POOL EXECUTION
+        // ============================================================================
+        async function startFullUniverseScan(rediscover = false) {
+            const gen = ++state.scanGeneration;
+            state.isScanning = true;
+            state.scannedCount = 0;
+            state.scanStartTime = performance.now();
+
+            const spinner = document.getElementById('scanSpinner');
+            if (spinner) spinner.classList.add('animate-spin');
+
+            if (rediscover || state.coins.length === 0) {
+                document.getElementById('queueStatusText').textContent = 'Tum Binance & Bybit marjin coinleri kesfediliyor...';
+                const rawList = await discoverAllMarginCoins();
+                if (gen !== state.scanGeneration) return;
+
+                state.coinsMap.clear();
+                state.coins = rawList.map(item => {
+                    const coinObj = {
+                        ...item,
+                        price: 0,
+                        change24h: 0,
+                        quoteVol24h: 0,
+                        rsi: 50,
+                        analyzed: false,
+                        klines: [],
+                        sihirli: {
+                            rsi: 50,
+                            gridLevels: [],
+                            gridHit: false,
+                            divergence: 'YOK',
+                            mainSignal: 'BEKLEMEDE',
+                            trendBreakout: 'YATAY',
+                            badges: [],
+                            sihirliPriority: 0,
+                            scoreDelta: 0,
+                            levels: [],
+                            magnet: null
+                        },
+                        sihirliPriority: 0,
+                        currentUsdVol: 0,
+                        volMetrics: {
+                            currentUsdVol: 0,
+                            avgUsdVol: 0,
+                            deltaUsd: 0,
+                            volSpikePct: 0,
+                            isBuyFlow: true,
+                            flowLabel: 'ALIS',
+                            formattedHeadline: `${item.base} +$0 ALIS`,
+                            normalCompareText: 'Normalden +%0.0'
+                        },
+                        volSpikePct: 0,
+                        rec: { code: 'NEUTRAL', label: 'TARANIYOR', score: 0, confidence: 50, reason: 'Kuyrukta bekleniyor...' },
+                        signalScore: 0
+                    };
+                    state.coinsMap.set(coinObj.id, coinObj);
+                    return coinObj;
+                });
+
+                updateMarketCounts();
+                await hydrateBulk24hTickers();
+                if (gen !== state.scanGeneration) return;
+                applyFilters();
+            }
+
+            updateProgressUI();
+
+            // 14 Concurrent Workers scanning all discovered margin pairs
+            const CONCURRENCY = 14;
+            let cursor = 0;
+            const total = state.coins.length;
+
+            const worker = async () => {
+                while (cursor < total) {
+                    if (gen !== state.scanGeneration) return;
+                    const idx = cursor++;
+                    const coin = state.coins[idx];
+                    if (!coin) break;
+
+                    const klines = await fetchCoinKlines(coin);
+                    if (gen !== state.scanGeneration) return;
+
+                    processAnalyzedCoin(coin, klines, true);
+                    state.scannedCount++;
+                    scheduleUIRefresh();
+                }
+            };
+
+            const workers = [];
+            for (let w = 0; w < Math.min(CONCURRENCY, total); w++) {
+                workers.push(worker());
+            }
+
+            await Promise.all(workers);
+            if (gen !== state.scanGeneration) return;
+
+            state.isScanning = false;
+            if (spinner) spinner.classList.remove('animate-spin');
+            updateProgressUI();
+            applyFilters();
+
+            // Refresh open modal if user is viewing a coin
+            if (state.selectedCoinId) {
+                const activeCoin = state.coinsMap.get(state.selectedCoinId);
+                if (activeCoin) populateModalData(activeCoin);
+            }
+
+            // Continuous background loop when auto-refresh is active
+            if (state.autoRefresh) {
+                setTimeout(() => {
+                    if (gen === state.scanGeneration && state.autoRefresh) {
+                        startFullUniverseScan(false);
+                    }
+                }, 4000);
+            }
+        }
+
+        function scheduleUIRefresh() {
+            if (state.renderScheduled) return;
+            state.renderScheduled = true;
+            requestAnimationFrame(() => {
+                state.renderScheduled = false;
+                updateProgressUI();
+                applyFilters(false);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = state.coins.length;
+            const done = state.scannedCount;
+            const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+            const elapsedSec = Math.max(0.2, (performance.now() - state.scanStartTime) / 1000);
+            const speed = (done / elapsedSec).toFixed(1);
+
+            document.getElementById('queueStatusText').textContent = `Taranan: ${done} / ${total} Marjin Coin`;
+            document.getElementById('queueSpeedText').textContent = `Hiz: ${speed} coin/sn`;
+            document.getElementById('queueProgressBar').style.width = `${pct}%`;
+            document.getElementById('queueProgressPct').textContent = `%${pct}`;
+
+            const s = state.apiStatus;
+            document.getElementById('apiHealthSummary').textContent =
+                `Binance Marjin (Futures): ${s.bFut} | Bybit Marjin (Linear): ${s.byLin}`;
+        }
+
+        // ============================================================================
+        // 8. FILTERING, SORTING, PAGINATION & TABLE RENDERING
+        // ============================================================================
+        function updateMarketCounts() {
+            const counts = {
+                ALL: state.coins.length,
+                BINANCE_FUTURES: 0,
+                BYBIT_LINEAR: 0
+            };
+            state.coins.forEach(c => {
+                if (counts[c.marketType] !== undefined) counts[c.marketType]++;
+            });
+            Object.keys(counts).forEach(k => {
+                const el = document.getElementById(`cnt_${k}`);
+                if (el) el.textContent = counts[k];
+            });
+        }
+
+        function setQuoteMode(mode) {
+            if (state.quoteMode === mode) return;
+            state.quoteMode = mode;
+            const btnUsdt = document.getElementById('btnQuoteUsdt');
+            const btnAll = document.getElementById('btnQuoteAll');
+            if (mode === 'USDT') {
+                btnUsdt.className = 'px-2.5 py-1 font-semibold rounded-md bg-cyan-600 text-white transition';
+                btnAll.className = 'px-2.5 py-1 font-semibold rounded-md text-slate-400 hover:text-white ml-1 transition';
+            } else {
+                btnAll.className = 'px-2.5 py-1 font-semibold rounded-md bg-cyan-600 text-white ml-1 transition';
+                btnUsdt.className = 'px-2.5 py-1 font-semibold rounded-md text-slate-400 hover:text-white transition';
+            }
+            startFullUniverseScan(true);
+        }
+
+        function setMarketFilter(mkt) {
+            state.marketFilter = mkt;
+            ['ALL', 'BINANCE_FUTURES', 'BYBIT_LINEAR'].forEach(key => {
+                const btn = document.getElementById(`mkt_${key}`);
+                if (!btn) return;
+                if (key === mkt) {
+                    btn.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-cyan-600 text-white transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#090d16] border border-terminal-border text-slate-300 hover:text-white transition';
+                }
+            });
+            applyFilters(true);
+        }
+
+        function setTimeframe(tf) {
+            if (state.timeframe === tf) return;
+            state.timeframe = tf;
+            ['1m', '5m', '15m', '1h', '4h'].forEach(item => {
+                const btn = document.getElementById(`tf_${item}`);
+                if (!btn) return;
+                if (item === tf) {
+                    btn.className = 'px-2.5 py-1 text-xs font-mono font-semibold rounded-md bg-cyan-600 text-white transition';
+                } else {
+                    btn.className = 'px-2.5 py-1 text-xs font-mono font-semibold rounded-md text-slate-400 hover:text-white transition';
+                }
+            });
+            state.previousStrongSignals.clear();
+            startFullUniverseScan(false);
+        }
+
+        function toggleAutoRefresh() {
+            state.autoRefresh = !state.autoRefresh;
+            const btn = document.getElementById('btnAutoRefresh');
+            const dot = document.getElementById('autoRefreshDot');
+            const lbl = document.getElementById('autoRefreshLabel');
+            if (state.autoRefresh) {
+                btn.className = 'px-2.5 py-2 rounded-lg bg-terminal-card border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 transition flex items-center gap-1.5 text-xs font-semibold';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                lbl.textContent = 'Oto-Tarama: Acik';
+                if (!state.isScanning) startFullUniverseScan(false);
+            } else {
+                btn.className = 'px-2.5 py-2 rounded-lg bg-terminal-card border border-terminal-border text-slate-400 hover:text-white transition flex items-center gap-1.5 text-xs font-semibold';
+                dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+                lbl.textContent = 'Oto-Tarama: Kapali';
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
+            document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
+            document.getElementById('soundLabel').textContent = state.soundEnabled ? 'Ses Acik' : 'Ses Kapali';
+        }
+
+        function updateThresholds() {
+            state.rsiLow = parseInt(document.getElementById('rsiLowSlider').value, 10);
+            state.rsiHigh = parseInt(document.getElementById('rsiHighSlider').value, 10);
+            state.minVolSpike = parseInt(document.getElementById('volSpikeSlider').value, 10);
+
+            document.getElementById('rsiLowVal').textContent = state.rsiLow;
+            document.getElementById('rsiHighVal').textContent = state.rsiHigh;
+            document.getElementById('volSpikeVal').textContent = `+${state.minVolSpike}%`;
+
+            // Re-evaluate analyzed coins immediately with new thresholds
+            state.coins.forEach(c => {
+                if (c.analyzed) {
+                    const rec = evaluateCombinedRecommendation(c, c.sihirli, c.volMetrics);
+                    c.rec = rec;
+                    c.signalScore = rec.score;
+                }
+            });
+            applyFilters(false);
+        }
+
+        function quickFilterSignal(type) {
+            document.getElementById('signalFilter').value = type;
+            applyFilters(true);
+        }
+
+        function isRsiExtremeCoin(c) {
+            if (!c.analyzed) return false;
+            const rsiVal = c.rsi || 50;
+            const hasRsiBadge = c.sihirli && Array.isArray(c.sihirli.badges) && c.sihirli.badges.some(b =>
+                b.text.startsWith('RSI ASIRI') || b.text.startsWith('RSI TEPE') || b.text.startsWith('RSI DIP')
+            );
+            return rsiVal <= state.rsiLow || rsiVal >= state.rsiHigh || hasRsiBadge;
+        }
+
+        function toggleTopRsiScan() {
+            const sel = document.getElementById('signalFilter');
+            if (sel.value === 'RSI_EXTREME') {
+                sel.value = 'ALL';
+            } else {
+                sel.value = 'RSI_EXTREME';
+            }
+            applyFilters(true);
+        }
+
+        function quickFilterTopVolume() {
+            document.getElementById('signalFilter').value = 'ALL';
+            state.sortCol = 'currentUsdVol';
+            state.sortAsc = false;
+            updateSortArrows();
+            applyFilters(true);
+        }
+
+        function resetAllFilters() {
+            state.marketFilter = 'ALL';
+            setMarketFilter('ALL');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('signalFilter').value = 'ALL';
+            document.getElementById('filterByMinVol').checked = false;
+            applyFilters(true);
+        }
+
+        function sortTable(col) {
+            if (state.sortCol === col) {
+                state.sortAsc = !state.sortAsc;
+            } else {
+                state.sortCol = col;
+                state.sortAsc = (col === 'symbol' || col === 'marketType');
+            }
+            updateSortArrows();
+            applyFilters(true);
+        }
+
+        function updateSortArrows() {
+            ['marketType', 'symbol', 'price', 'change24h', 'rsi', 'currentUsdVol', 'sihirliPriority', 'signalScore'].forEach(k => {
+                const el = document.getElementById(`sort_${k}`);
+                if (el) el.textContent = (state.sortCol === k) ? (state.sortAsc ? '▲' : '▼') : '';
+            });
+        }
+
+        function applyFilters(resetPage = true) {
+            if (resetPage) state.currentPage = 1;
+
+            const query = document.getElementById('searchInput').value.trim().toUpperCase();
+            const sigFilter = document.getElementById('signalFilter').value;
+            const enforceMinVol = document.getElementById('filterByMinVol').checked;
+
+            const btnTopRsi = document.getElementById('btnTopRsiScan');
+            if (btnTopRsi) {
+                if (sigFilter === 'RSI_EXTREME') {
+                    btnTopRsi.className = 'px-3 py-2 rounded-lg bg-purple-600 border border-purple-400 text-white transition flex items-center gap-1.5 text-xs font-extrabold shadow-md shadow-purple-600/25';
+                } else {
+                    btnTopRsi.className = 'px-3 py-2 rounded-lg bg-terminal-card border border-purple-500/40 text-purple-300 hover:bg-purple-500/15 transition flex items-center gap-1.5 text-xs font-extrabold';
+                }
+            }
+
+            state.filteredCoins = state.coins.filter(c => {
+                if (state.marketFilter !== 'ALL' && c.marketType !== state.marketFilter) return false;
+                if (query && !c.symbol.includes(query) && !c.base.includes(query)) return false;
+
+                if (sigFilter === 'RSI_EXTREME' && !isRsiExtremeCoin(c)) return false;
+                if (sigFilter === 'BUY' && c.rec.code !== 'BUY' && c.rec.code !== 'STRONG_BUY') return false;
+                if (sigFilter === 'SELL' && c.rec.code !== 'SELL' && c.rec.code !== 'STRONG_SELL') return false;
+                if (sigFilter === 'DI_CROSS' && (!c.sihirli || !c.sihirli.diCrossSignal || c.sihirli.diCrossSignal === 'YOK')) return false;
+                if (sigFilter === 'SIHIRLI' && (!c.sihirli || c.sihirli.sihirliPriority < 50)) return false;
+                if (sigFilter === 'VOL_100' && c.volSpikePct < 100) return false;
+
+                if (enforceMinVol && c.volSpikePct < state.minVolSpike) return false;
+                return true;
+            });
+
+            // Sort filtered list
+            const col = state.sortCol;
+            const dir = state.sortAsc ? 1 : -1;
+            state.filteredCoins.sort((a, b) => {
+                let va = a[col];
+                let vb = b[col];
+                if (typeof va === 'string') return va.localeCompare(vb) * dir;
+                return ((va || 0) - (vb || 0)) * dir;
+            });
+
+            updateKpiCards();
+            renderTable();
+        }
+
+        function updateKpiCards() {
+            const total = state.coins.length;
+            const binanceCount = state.coins.filter(c => c.exchange === 'BINANCE').length;
+            const bybitCount = state.coins.filter(c => c.exchange === 'BYBIT').length;
+
+            let strongBuy = 0;
+            let buyTotal = 0;
+            let strongSell = 0;
+            let sellTotal = 0;
+            let sihirliCount = 0;
+            let rsiExtremeCount = 0;
+            let topVolCoin = null;
+
+            state.coins.forEach(c => {
+                if (!c.analyzed) return;
+                if (isRsiExtremeCoin(c)) rsiExtremeCount++;
+                if (c.rec.code === 'STRONG_BUY') { strongBuy++; buyTotal++; }
+                else if (c.rec.code === 'BUY') { buyTotal++; }
+                else if (c.rec.code === 'STRONG_SELL') { strongSell++; sellTotal++; }
+                else if (c.rec.code === 'SELL') { sellTotal++; }
+
+                if (c.sihirli && c.sihirli.sihirliPriority >= 50) sihirliCount++;
+
+                if (!topVolCoin || c.volSpikePct > topVolCoin.volSpikePct) {
+                    topVolCoin = c;
+                }
+            });
+
+            const topRsiBadge = document.getElementById('topRsiScanCount');
+            if (topRsiBadge) topRsiBadge.textContent = rsiExtremeCount;
+
+            document.getElementById('kpiTotalCoins').textContent = total;
+            document.getElementById('kpiScannedDoneBadge').textContent = `(${state.scannedCount} analiz edildi)`;
+            document.getElementById('kpiExchangeSplit').textContent = `${binanceCount} Binance / ${bybitCount} Bybit`;
+
+            document.getElementById('kpiBuySignals').textContent = buyTotal;
+            document.getElementById('kpiStrongBuySub').textContent = `${strongBuy} Guclu AL`;
+
+            document.getElementById('kpiSellSignals').textContent = sellTotal;
+            document.getElementById('kpiStrongSellSub').textContent = `${strongSell} Guclu SAT`;
+
+            document.getElementById('kpiSihirliCount').textContent = sihirliCount;
+
+            if (topVolCoin && topVolCoin.volMetrics) {
+                document.getElementById('kpiTopVolCoin').textContent = topVolCoin.volMetrics.formattedHeadline;
+                document.getElementById('kpiTopVolSub').textContent = `${topVolCoin.volMetrics.normalCompareText} (${topVolCoin.marketLabel})`;
+            }
+        }
+
+        function changePageSize() {
+            state.pageSize = parseInt(document.getElementById('pageSizeSelect').value, 10);
+            state.currentPage = 1;
+            renderTable();
+        }
+
+        function prevPage() {
+            if (state.currentPage > 1) {
+                state.currentPage--;
+                renderTable();
+            }
+        }
+
+        function nextPage() {
+            const maxPage = Math.max(1, Math.ceil(state.filteredCoins.length / state.pageSize));
+            if (state.currentPage < maxPage) {
+                state.currentPage++;
+                renderTable();
+            }
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('scannerTableBody');
+            const emptyState = document.getElementById('emptyState');
+            const totalFiltered = state.filteredCoins.length;
+
+            document.getElementById('filteredCountBadge').textContent = `${totalFiltered} Coin`;
+
+            if (totalFiltered === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                document.getElementById('paginationInfo').textContent = 'Gosterilen: 0 - 0 / 0';
+                document.getElementById('pageIndicator').textContent = 'Sayfa 1 / 1';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const maxPage = Math.max(1, Math.ceil(totalFiltered / state.pageSize));
+            if (state.currentPage > maxPage) state.currentPage = maxPage;
+
+            const startIdx = (state.currentPage - 1) * state.pageSize;
+            const endIdx = Math.min(totalFiltered, startIdx + state.pageSize);
+            const slice = state.filteredCoins.slice(startIdx, endIdx);
+
+            document.getElementById('paginationInfo').textContent = `Gosterilen: ${startIdx + 1} - ${endIdx} / ${totalFiltered}`;
+            document.getElementById('pageIndicator').textContent = `Sayfa ${state.currentPage} / ${maxPage}`;
+            document.getElementById('btnPrevPage').disabled = state.currentPage <= 1;
+            document.getElementById('btnNextPage').disabled = state.currentPage >= maxPage;
+
+            tbody.innerHTML = slice.map(c => {
+                const isBinance = c.exchange === 'BINANCE';
+                const mktBadgeCls = isBinance
+                    ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                    : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+
+                const chgCls = c.change24h >= 0 ? 'text-terminal-buyBright' : 'text-terminal-sellBright';
+                const chgSign = c.change24h >= 0 ? '+' : '';
+
+                // RSI visual bar & color
+                const rsiVal = c.rsi || 50;
+                let rsiColor = 'text-slate-200';
+                let rsiBarColor = 'bg-cyan-500';
+                if (rsiVal <= state.rsiLow) { rsiColor = 'text-terminal-buyBright font-extrabold'; rsiBarColor = 'bg-terminal-buyBright'; }
+                else if (rsiVal >= state.rsiHigh) { rsiColor = 'text-terminal-sellBright font-extrabold'; rsiBarColor = 'bg-terminal-sellBright'; }
+
+                // Dollar Volume Flow Formatting (X COIN +$X ALIS/SATIS + Normalden +%X)
+                const vm = c.volMetrics;
+                const volHeadCls = vm.isBuyFlow ? 'text-terminal-buyBright' : 'text-terminal-sellBright';
+                const volNormalCls = vm.volSpikePct >= state.minVolSpike ? 'text-terminal-warn font-bold' : 'text-slate-400';
+
+                // Anatolia Badges
+                const badgesHtml = (c.sihirli && c.sihirli.badges && c.sihirli.badges.length > 0)
+                    ? c.sihirli.badges.map(b => {
+                        const bCls = b.type === 'BUY'
+                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                            : (b.type === 'SELL'
+                                ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                                : 'bg-slate-800 text-slate-300 border-slate-700');
+                        return `<span class="inline-block px-1.5 py-0.5 text-[10px] font-mono font-bold rounded border ${bCls} mr-1 mb-0.5">${b.text}</span>`;
+                    }).join('')
+                    : '<span class="text-[11px] text-slate-600 font-mono">--</span>';
+
+                // Recommendation Pill
+                let recCls = 'bg-slate-800 text-slate-300 border-slate-700';
+                if (c.rec.code === 'STRONG_BUY') recCls = 'bg-emerald-500/25 text-terminal-buyBright border-emerald-400/60 glow-buy font-extrabold';
+                else if (c.rec.code === 'BUY') recCls = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 font-bold';
+                else if (c.rec.code === 'STRONG_SELL') recCls = 'bg-rose-500/25 text-terminal-sellBright border-rose-400/60 glow-sell font-extrabold';
+                else if (c.rec.code === 'SELL') recCls = 'bg-rose-500/15 text-rose-300 border-rose-500/40 font-bold';
+
+                return `
+                    <tr onclick="openCoinModal('${c.id}')" class="hover:bg-terminal-cardHover/80 transition cursor-pointer group">
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded border ${mktBadgeCls}">
+                                ${c.marketLabel}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono">
+                            <div class="font-extrabold text-white group-hover:text-cyan-300 transition">${c.symbol}</div>
+                            <div class="text-[10px] text-slate-500">${c.base} / ${c.quote}</div>
+                        </td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap font-mono font-semibold text-white tabular-nums">
+                            ${formatPrice(c.price)}
+                        </td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap font-mono font-bold ${chgCls} tabular-nums">
+                            ${chgSign}${c.change24h.toFixed(2)}%
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono">
+                            <div class="flex items-center gap-2">
+                                <span class="w-10 text-xs ${rsiColor} tabular-nums">${rsiVal.toFixed(1)}</span>
+                                <div class="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full ${rsiBarColor}" style="width: ${Math.min(100, Math.max(0, rsiVal))}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap font-mono">
+                            <div class="text-xs font-extrabold ${volHeadCls}">${vm.formattedHeadline}</div>
+                            <div class="text-[11px] ${volNormalCls}">${vm.normalCompareText}</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-[230px]">
+                            <div class="flex flex-wrap">${badgesHtml}</div>
+                        </td>
+                        <td class="py-3 px-4 text-center whitespace-nowrap">
+                            <span class="inline-block px-3 py-1 text-xs font-mono rounded-lg border ${recCls}">
+                                ${c.rec.label}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <button onclick="event.stopPropagation(); openCoinModal('${c.id}')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-cyan-600 text-slate-200 hover:text-white transition">
+                                Analiz
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ============================================================================
+        // 9. COIN DETAIL MODAL & CANVAS CANDLESTICK + 6 GRID + TREND RENDERER
+        // ============================================================================
+        function openCoinModal(coinId) {
+            const coin = state.coinsMap.get(coinId);
+            if (!coin) return;
+
+            state.selectedCoinId = coinId;
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            populateModalData(coin);
+        }
+
+        function closeModal() {
+            state.selectedCoinId = null;
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function populateModalData(coin) {
+            document.getElementById('modalCoinIcon').textContent = coin.base.slice(0, 4);
+            document.getElementById('modalTitle').textContent = coin.symbol;
+            document.getElementById('modalExchangeBadge').textContent = coin.marketLabel;
+            document.getElementById('modalTimeframeTag').textContent = state.timeframe;
+
+            const banner = document.getElementById('modalSignalBanner');
+            const isBuy = coin.rec.code === 'STRONG_BUY' || coin.rec.code === 'BUY';
+            const isSell = coin.rec.code === 'STRONG_SELL' || coin.rec.code === 'SELL';
+
+            if (isBuy) {
+                banner.className = 'p-4 rounded-xl border bg-emerald-500/15 border-emerald-500/40 text-emerald-100 flex flex-col md:flex-row md:items-center justify-between gap-4';
+            } else if (isSell) {
+                banner.className = 'p-4 rounded-xl border bg-rose-500/15 border-rose-500/40 text-rose-100 flex flex-col md:flex-row md:items-center justify-between gap-4';
+            } else {
+                banner.className = 'p-4 rounded-xl border bg-slate-800/70 border-slate-700 text-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4';
+            }
+
+            document.getElementById('modalSignalText').textContent = coin.rec.label;
+            document.getElementById('modalConfidenceBadge').textContent = `Guven: %${coin.rec.confidence}`;
+            document.getElementById('modalVolumeHeadline').textContent = `${coin.volMetrics.formattedHeadline} (${coin.volMetrics.normalCompareText})`;
+            document.getElementById('modalSignalReason').textContent = coin.rec.reason;
+            document.getElementById('modalPrice').textContent = formatPrice(coin.price);
+            document.getElementById('modalRsiBadge').textContent = `RSI(14): ${coin.rsi.toFixed(2)}`;
+
+            const vm = coin.volMetrics;
+            document.getElementById('modalCurrentUsdVol').textContent = formatExactUsd(vm.currentUsdVol);
+            document.getElementById('modalAvgUsdVol').textContent = formatExactUsd(vm.avgUsdVol);
+            const deltaSign = vm.deltaUsd >= 0 ? '+' : '-';
+            document.getElementById('modalDeltaUsdVol').textContent = `${deltaSign}${formatExactUsd(vm.deltaUsd)} (${vm.normalCompareText})`;
+
+            const sih = coin.sihirli;
+            document.getElementById('modalDiCross').textContent = sih.diCrossSignal || 'YOK';
+            document.getElementById('modalSihirliMain').textContent = sih.mainSignal || 'BEKLEMEDE';
+            document.getElementById('modalSihirliDiv').textContent = sih.divergence || 'YOK';
+            document.getElementById('modalSihirliTrend').textContent = sih.trendBreakout || 'YATAY';
+            document.getElementById('modalSihirliGridHit').textContent = sih.biasText || '-';
+            document.getElementById('modalDiFilter').textContent = sih.diFilterText || '-';
+            document.getElementById('modalVolOk').textContent = sih.volOkText || '-';
+            document.getElementById('modalWait').textContent = sih.waitText || '-';
+
+            const gridContainer = document.getElementById('modalGridLevelsList');
+            if (sih.levels && sih.levels.length > 0) {
+                gridContainer.innerHTML = sih.levels.map((L_) => `
+                    <div class="bg-[#0f172a] border border-slate-800 rounded px-2 py-1 flex justify-between">
+                        <span style="color:${levelColor(L_.n, coin)}">${L_.n}:</span>
+                        <span class="text-white font-bold">${formatPrice(L_.v)}</span>
+                    </div>
+                `).join('');
+            } else {
+                gridContainer.innerHTML = '<div class="text-slate-500 col-span-2">Veri bekleniyor...</div>';
+            }
+
+            // Direct Exchange Trade Link (Sadece Marjin Vadeli)
+            const tradeLink = document.getElementById('modalTradeLink');
+            if (coin.marketType === 'BINANCE_FUTURES') {
+                tradeLink.href = `https://www.binance.com/tr/futures/${coin.symbol}`;
+            } else {
+                tradeLink.href = `https://www.bybit.com/trade/usdt/${coin.symbol}`;
+            }
+
+            // 🧲 Miknatis (mevcut TF) — gunluk seviyeler geldiyse confluence ile yeniden hesaplanir
+            document.getElementById('modalMagTf').textContent = state.timeframe;
+            const cached = state.mtfCache.get(coin.id);
+            renderMagnetCards(coin, cached ? cached.keyLevels : null);
+            renderMtfTables(coin);
+            loadMtfData(coin);
+
+            drawModalChart(coin);
+        }
+
+        // ============================================================================
+        // 🧲 MIKNATIS PANELI + COKLU TF TARAMA (modal)
+        // ============================================================================
+        function fmtMagUsd(v) {
+            if (!fin(v)) return '$0';
+            if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+            if (v >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+            return '$' + (v / 1e3).toFixed(2) + 'K';
+        }
+
+        function levelColor(name, coin) {
+            const isSellTrade = coin && coin.sihirli && coin.sihirli.levels && coin.sihirli.levels.length > 2 &&
+                coin.sihirli.levels[0].v > coin.sihirli.levels[1].v;
+            if (name.includes('STOP')) return '#ff1744';
+            if (name === 'ENTRY') return '#fb923c';
+            if (name.startsWith('TP')) return isSellTrade ? '#f87171' : '#00e676';
+            if (name === 'POC') return '#facc15';
+            if (name === 'VAH') return '#2dd4bf';
+            if (name === 'VAL') return '#c084fc';
+            return '#94a3b8';
+        }
+
+        // Mevcut TF miknatisi: tarama sirasinda confluence'siz, gunluk veri gelince confluence ile
+        function currentMagnet(coin, keyLevels) {
+            const sih = coin.sihirli || {};
+            if (!keyLevels || !coin.klines || coin.klines.length < 2) return sih.magnet || null;
+            const lv = keyLevels.slice();
+            if (sih.vp && fin(sih.vp.poc)) lv.push({ v: sih.vp.poc, n: 'Hacim Profili POC' });
+            return computeMagnet(coin.klines, coin.klines.length - 1, sih.atrNow, lv);
+        }
+
+        function renderMagnetCards(coin, keyLevels) {
+            const box = document.getElementById('modalMagCards');
+            if (!coin.analyzed) { box.innerHTML = '<div class="text-slate-500 col-span-2">Coin henuz taranmadi, veri bekleniyor...</div>'; return; }
+            const mag = currentMagnet(coin, keyLevels);
+            if (!mag) { box.innerHTML = '<div class="text-slate-500 col-span-2">Mıknatıs icin yeterli mum yok (en az 300 bar gerekli).</div>'; return; }
+            const totalSrc = keyLevels ? keyLevels.length + 1 : 11;
+            const card = (z, side) => {
+                const title = side === 1 ? '▲ ÜST MIKNATIS' : '▼ ALT MIKNATIS';
+                if (!z) {
+                    return `<div class="bg-[#0f172a] border border-slate-800 rounded-lg p-3">
+                        <div class="text-amber-400/70 font-bold font-sans text-[11px]">${title}</div>
+                        <div class="text-slate-500 mt-1.5 font-sans">Bu yonde Mod A sartini saglayan bolge yok (duvar ≥2x ve likidasyon ≥2x ayni fiyatta degil).</div>
+                    </div>`;
+                }
+                const distCls = z.distPct >= 0 ? 'text-emerald-300' : 'text-rose-300';
+                const confHtml = keyLevels
+                    ? (z.conf.length
+                        ? z.conf.map(c => `<div class="flex justify-between gap-2"><span class="text-white">${formatPrice(c.v)}</span><span class="text-slate-400 font-sans truncate">→ ${c.n}</span></div>`).join('')
+                        : '<div class="text-slate-500 font-sans">Yakin seviye yok</div>')
+                    : '<div class="text-slate-500 font-sans">Seviyeler yukleniyor...</div>';
+                return `<div class="bg-amber-500/[0.07] border-2 border-amber-500/60 rounded-lg p-3 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-amber-400 font-extrabold font-sans text-[11px]">${title}</span>
+                        ${z.inZone ? '<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black">◉ FIYAT BOLGEDE</span>' : ''}
+                    </div>
+                    <div class="text-sm sm:text-base font-extrabold text-white">${formatPrice(z.lo)} - ${formatPrice(z.hi)}</div>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black">Mıknatıs ${fmtMagUsd(z.usd)}</span>
+                        <span class="${distCls} font-bold">${z.distPct >= 0 ? '+' : ''}${z.distPct.toFixed(2)}% uzakta</span>
+                    </div>
+                    <div class="text-slate-300">Duvar x${z.wallX.toFixed(1)} &nbsp;|&nbsp; Likidasyon x${z.liqX.toFixed(1)}</div>
+                    <div class="border-t border-amber-500/20 pt-1.5">
+                        <div class="text-[10px] font-bold text-amber-300/90 mb-0.5">CONFLUENCE ${keyLevels ? z.conf.length : '-'}/${totalSrc} KAYNAK</div>
+                        <div class="space-y-0.5 text-[10px]">${confHtml}</div>
+                    </div>
+                </div>`;
+            };
+            box.innerHTML = card(mag.up, 1) + card(mag.dn, -1);
+        }
+
+        async function loadMtfData(coin) {
+            const c = state.mtfCache.get(coin.id);
+            if ((c && performance.now() - c.ts < 60000) || state.mtfLoading.has(coin.id)) return;
+            state.mtfLoading.add(coin.id);
+            document.getElementById('modalMtfStatus').textContent = 'Yukleniyor...';
+            try {
+                const res = await Promise.all(MTF_LIST.map(tf => fetchCoinKlines(coin, tf, 499)));
+                const rows = MTF_LIST.map((tf, k) => {
+                    const kl = res[k];
+                    if (!kl || kl.length < 50) return { tf, err: true };
+                    const C = kl.map(x => x.close), H = kl.map(x => x.high), L = kl.map(x => x.low);
+                    const atr = pRma(pTr(H, L, C, true), AN_CFG.atrLen);
+                    const idx = kl.length - 1;
+                    const st = pineStates(C, H, L);
+                    return {
+                        tf, price: C[idx],
+                        mag: computeMagnet(kl, idx, atr[idx], null),
+                        states: { MACD: st.sM[idx], RSI: st.sR[idx], ADX: st.sA[idx], 'DI-': st.sDM[idx], 'DI+': st.sDP[idx] }
+                    };
+                });
+                const keyLevels = computeKeyLevels(res[MTF_LIST.indexOf('1d')]);
+                state.mtfCache.set(coin.id, { ts: performance.now(), rows, keyLevels });
+            } finally {
+                state.mtfLoading.delete(coin.id);
+            }
+            if (state.selectedCoinId === coin.id) {
+                const fresh = state.mtfCache.get(coin.id);
+                renderMagnetCards(coin, fresh ? fresh.keyLevels : null);
+                renderMtfTables(coin);
+                drawModalChart(coin);
+            }
+        }
+
+        function renderMtfTables(coin) {
+            const cache = state.mtfCache.get(coin.id);
+            const magBody = document.getElementById('modalMtfMagBody');
+            const sigHead = document.getElementById('modalMtfSigHead');
+            const sigBody = document.getElementById('modalMtfSigBody');
+            const status = document.getElementById('modalMtfStatus');
+            sigHead.innerHTML = `<tr class="text-slate-400"><th class="py-1 pr-2 text-left font-semibold">Gosterge</th>${MTF_LIST.map(tf => `<th class="py-1 px-1 text-center font-semibold">${TF_LABEL[tf]}</th>`).join('')}</tr>`;
+            if (!cache) {
+                magBody.innerHTML = MTF_LIST.map(tf => `<tr><td class="py-1.5 pr-2 text-slate-400">${TF_LABEL[tf]}</td><td class="text-center text-slate-600" colspan="2">...</td></tr>`).join('');
+                sigBody.innerHTML = ['MACD', 'RSI', 'ADX', 'DI-', 'DI+'].map(r => `<tr><td class="py-1.5 pr-2 text-slate-400">${r}</td>${MTF_LIST.map(() => '<td class="text-center text-slate-600">·</td>').join('')}</tr>`).join('');
+                return;
+            }
+            const ageS = Math.round((performance.now() - cache.ts) / 1000);
+            status.textContent = `Guncelleme: ${ageS} sn once`;
+            const zTxt = (z, price) => {
+                if (!z) return '<span class="text-slate-600">—</span>';
+                const inZ = price >= z.lo && price <= z.hi;
+                return `<span class="text-amber-400 font-bold">${inZ ? '◉ ' : ''}${formatPrice(z.lo)} - ${formatPrice(z.hi)}</span> <span class="text-amber-200/80">${fmtMagUsd(z.usd)}</span>`;
+            };
+            magBody.innerHTML = cache.rows.map(r => `
+                <tr>
+                    <td class="py-1.5 pr-2 text-slate-300 whitespace-nowrap">${TF_LABEL[r.tf]}${r.tf === state.timeframe ? ' <span class="text-cyan-400">•</span>' : ''}</td>
+                    <td class="py-1.5 px-2 text-center whitespace-nowrap">${r.err ? '<span class="text-slate-600">veri yok</span>' : zTxt(r.mag && r.mag.up, r.price)}</td>
+                    <td class="py-1.5 pl-2 text-center whitespace-nowrap">${r.err ? '<span class="text-slate-600">veri yok</span>' : zTxt(r.mag && r.mag.dn, r.price)}</td>
+                </tr>`).join('');
+            sigBody.innerHTML = ['MACD', 'RSI', 'ADX', 'DI-', 'DI+'].map(name => `
+                <tr>
+                    <td class="py-1.5 pr-2 text-slate-400">${name}</td>
+                    ${cache.rows.map(r => {
+                        if (r.err) return '<td class="text-center text-slate-600">·</td>';
+                        const v = r.states[name];
+                        return `<td class="text-center text-base leading-none ${v === 1 ? 'text-emerald-400' : 'text-rose-500'}" title="${v === 1 ? 'AL' : 'SAT'}">●</td>`;
+                    }).join('')}
+                </tr>`).join('');
+        }
+
+        function drawModalChart(coin) {
+            const canvas = document.getElementById('modalChartCanvas');
+            if (!canvas) return;
+            const parent = canvas.parentElement;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = parent.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            const W = rect.width;
+            const H = rect.height;
+
+            ctx.clearRect(0, 0, W, H);
+            const klines = (coin.klines || []).slice(-60);
+            if (klines.length < 2) return;
+            const sih = coin.sihirli || {};
+            const levels = (sih.levels || []).filter(l => fin(l.v));
+
+            // Mıknatıs (gunluk seviyeler yuklendiyse confluence'li hali)
+            const cache = state.mtfCache.get(coin.id);
+            const mag = currentMagnet(coin, cache ? cache.keyLevels : null);
+            const zones = mag ? [mag.up && { ...mag.up, side: 1 }, mag.dn && { ...mag.dn, side: -1 }].filter(Boolean) : [];
+
+            let minP = Math.min(...klines.map(k => k.low));
+            let maxP = Math.max(...klines.map(k => k.high));
+            const cMin = minP, cMax = maxP, span0 = maxP - minP;
+            levels.forEach(l => { minP = Math.min(minP, l.v); maxP = Math.max(maxP, l.v); });
+            // Miknatis bolgesi mumlara yakinsa grafige dahil et, degilse kenarda ok ile goster
+            zones.forEach(z => {
+                z.visible = z.hi >= cMin - span0 * 0.5 && z.lo <= cMax + span0 * 0.5;
+                if (z.visible) { minP = Math.min(minP, z.lo); maxP = Math.max(maxP, z.hi); }
+            });
+            const pad = (maxP - minP) * 0.08 || 0.0001;
+            minP -= pad;
+            maxP += pad;
+
+            const LABEL_W = 92;
+            const x0 = 8, x1 = W - LABEL_W;
+            const toY = (price) => H - 14 - ((price - minP) / (maxP - minP)) * (H - 28);
+            const stepX = (x1 - x0) / klines.length;
+            ctx.font = '10px "JetBrains Mono", monospace';
+            ctx.textBaseline = 'middle';
+
+            // 1. Mıknatıs bantlari
+            zones.forEach(z => {
+                const label = `🧲 ${fmtMagUsd(z.usd)}`;
+                if (z.visible) {
+                    const yT = toY(z.hi), yB = toY(z.lo);
+                    const h = Math.max(3, yB - yT);
+                    ctx.fillStyle = 'rgba(245, 176, 0, 0.16)';
+                    ctx.fillRect(x0, yT, x1 - x0, h);
+                    ctx.strokeStyle = 'rgba(245, 176, 0, 0.95)';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(x0, yT, x1 - x0, h);
+                    ctx.fillStyle = '#f5b000';
+                    const tw = ctx.measureText(label).width + 8;
+                    ctx.fillRect(x0 + 4, yT - 7, tw, 13);
+                    ctx.fillStyle = '#0b0f19';
+                    ctx.fillText(label, x0 + 8, yT - 0.5);
+                } else {
+                    const txt = `${z.side === 1 ? '▲' : '▼'} Mıknatıs ${formatPrice(z.lo)}-${formatPrice(z.hi)} ${fmtMagUsd(z.usd)} (${z.distPct >= 0 ? '+' : ''}${z.distPct.toFixed(1)}%)`;
+                    const y = z.side === 1 ? 9 : H - 7;
+                    const tw = ctx.measureText(txt).width + 10;
+                    ctx.fillStyle = 'rgba(245, 176, 0, 0.92)';
+                    ctx.fillRect(x0, y - 7, tw, 14);
+                    ctx.fillStyle = '#0b0f19';
+                    ctx.fillText(txt, x0 + 5, y);
+                }
+            });
+
+            // 2. STOP / ENTRY / TP / POC / VAH / VAL cizgileri
+            const lblItems = [];
+            levels.forEach(l => {
+                const y = toY(l.v);
+                const col = levelColor(l.n, coin);
+                ctx.save();
+                ctx.setLineDash(l.n === 'ENTRY' || l.n === 'POC' || l.n.includes('✔') ? [] : [4, 4]);
+                ctx.strokeStyle = col;
+                ctx.globalAlpha = 0.85;
+                ctx.lineWidth = l.n === 'ENTRY' || l.n === 'POC' ? 1.6 : 1;
+                ctx.beginPath();
+                ctx.moveTo(x0, y);
+                ctx.lineTo(x1 + 2, y);
+                ctx.stroke();
+                ctx.restore();
+                lblItems.push({ y, col, txt: `${l.n} ${formatPrice(l.v).replace('$', '')}` });
+            });
+
+            // 3. EMA 8 / EMA 21
+            const drawLine = (arr, color) => {
+                if (!arr || arr.length !== klines.length) return;
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                let started = false;
+                arr.forEach((v, i) => {
+                    if (!fin(v)) return;
+                    const x = x0 + i * stepX + stepX * 0.5, y = toY(v);
+                    if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+                ctx.restore();
+            };
+
+            // 4. Mumlar
+            klines.forEach((k, i) => {
+                const x = x0 + i * stepX + stepX * 0.5;
+                const isUp = k.close >= k.open;
+                ctx.strokeStyle = isUp ? '#00e676' : '#ff1744';
+                ctx.fillStyle = isUp ? '#00e676' : '#ff1744';
+                ctx.beginPath();
+                ctx.moveTo(x, toY(k.high));
+                ctx.lineTo(x, toY(k.low));
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                const yOpen = toY(k.open), yClose = toY(k.close);
+                const bodyTop = Math.min(yOpen, yClose);
+                const bodyH = Math.max(2, Math.abs(yClose - yOpen));
+                const bodyW = Math.max(2, stepX * 0.62);
+                ctx.fillRect(x - bodyW / 2, bodyTop, bodyW, bodyH);
+            });
+            drawLine(sih.ema8Arr, 'rgba(34, 211, 238, 0.95)');
+            drawLine(sih.ema21Arr, 'rgba(251, 146, 60, 0.95)');
+
+            // 5. Sag etiketler (cakismayi onlemek icin aralikli)
+            lblItems.sort((a, b) => a.y - b.y);
+            let lastY = -Infinity;
+            lblItems.forEach(it => {
+                let y = Math.max(it.y, lastY + 12);
+                y = Math.min(y, H - 6);
+                lastY = y;
+                ctx.fillStyle = it.col;
+                ctx.globalAlpha = 0.2;
+                ctx.fillRect(x1 + 4, y - 6, LABEL_W - 6, 12);
+                ctx.globalAlpha = 1;
+                ctx.fillText(it.txt, x1 + 7, y, LABEL_W - 10);
+            });
+        }
+
+        // ============================================================================
+        // 10. CSV EXPORT & WINDOW INITIALIZATION
+        // ============================================================================
+        // 10. CORE TECHNICAL ENGINES (RSI, ANATOLIA V.8, VOLUME, SIGNAL, UI)
+        // ============================================================================
+        function calculateWilderRSI(closes, period = 14) {
+            const len = closes.length;
+            const rsiArr = new Array(len).fill(50);
+            if (len <= period) return rsiArr;
+
+            let gainSum = 0;
+            let lossSum = 0;
+            for (let i = 1; i <= period; i++) {
+                const diff = closes[i] - closes[i - 1];
+                if (diff >= 0) gainSum += diff;
+                else lossSum += Math.abs(diff);
+            }
+
+            let avgGain = gainSum / period;
+            let avgLoss = lossSum / period;
+            rsiArr[period] = avgLoss === 0 ? 100 : 100 - (100 / (1 + avgGain / avgLoss));
+
+            for (let i = period + 1; i < len; i++) {
+                const diff = closes[i] - closes[i - 1];
+                const gain = diff > 0 ? diff : 0;
+                const loss = diff < 0 ? Math.abs(diff) : 0;
+                avgGain = (avgGain * (period - 1) + gain) / period;
+                avgLoss = (avgLoss * (period - 1) + loss) / period;
+                rsiArr[i] = avgLoss === 0 ? 100 : 100 - (100 / (1 + avgGain / avgLoss));
+            }
+            return rsiArr;
+        }
+
+        function calculateWilderDMI(highs, lows, closes, period = 14) {
+            const len = closes.length;
+            const diPlusArr = new Array(len).fill(0);
+            const diMinusArr = new Array(len).fill(0);
+            const adxArr = new Array(len).fill(0);
+            if (len <= period * 2) return { diPlusArr, diMinusArr, adxArr };
+
+            const tr = new Array(len).fill(0);
+            const plusDM = new Array(len).fill(0);
+            const minusDM = new Array(len).fill(0);
+
+            for (let i = 1; i < len; i++) {
+                const upMove = highs[i] - highs[i - 1];
+                const downMove = lows[i - 1] - lows[i];
+                plusDM[i] = (upMove > downMove && upMove > 0) ? upMove : 0;
+                minusDM[i] = (downMove > upMove && downMove > 0) ? downMove : 0;
+                tr[i] = Math.max(
+                    highs[i] - lows[i],
+                    Math.abs(highs[i] - closes[i - 1]),
+                    Math.abs(lows[i] - closes[i - 1])
+                );
+            }
+
+            let smTR = 0, smPlus = 0, smMinus = 0;
+            for (let i = 1; i <= period; i++) {
+                smTR += tr[i];
+                smPlus += plusDM[i];
+                smMinus += minusDM[i];
+            }
+
+            const dxArr = new Array(len).fill(0);
+            for (let i = period; i < len; i++) {
+                if (i > period) {
+                    smTR = smTR - (smTR / period) + tr[i];
+                    smPlus = smPlus - (smPlus / period) + plusDM[i];
+                    smMinus = smMinus - (smMinus / period) + minusDM[i];
+                }
+                const dip = smTR > 0 ? (100 * smPlus / smTR) : 0;
+                const dim = smTR > 0 ? (100 * smMinus / smTR) : 0;
+                diPlusArr[i] = dip;
+                diMinusArr[i] = dim;
+                const diSum = dip + dim;
+                dxArr[i] = diSum > 0 ? (100 * Math.abs(dip - dim) / diSum) : 0;
+            }
+
+            let adxSum = 0;
+            for (let i = period; i < period * 2; i++) adxSum += dxArr[i];
+            adxArr[period * 2 - 1] = adxSum / period;
+            for (let i = period * 2; i < len; i++) {
+                adxArr[i] = ((adxArr[i - 1] * (period - 1)) + dxArr[i]) / period;
+            }
+
+            return { diPlusArr, diMinusArr, adxArr };
+        }
+
+        // ============================================================================
+        // ANATOLIA 1071 V.8 MOTORU  (Anatolia_1071_V8_Alarm4_TF.txt -> JS)
+        // EMA8/21 modu + Mum formasyonu + Hacim filtresi (SMA21) + DI+/DI- filtresi
+        // (bekleyen sinyal) + Alternating + ONAYLANMIS (FATL/SMA30 egimi)
+        // STOP / VAL+STOP! / VAH+STOP! + hacim-bazli TP (KY) + POC/VAH/VAL
+        // STRONG: Trend Gucu + Sinyal Tablosu (MACD/RSI/DI+) + God Mode X egilimi
+        // MIKNATIS (Mod A): Duvar (hacim profili) + Acik Likidasyon tahmini
+        // ============================================================================
+        const AN_CFG = {
+            emaFast: 8, emaSlow: 21, rsiLen: 14,
+            atrLen: 14, srTolMul: 0.5, pivotLen: 10,
+            volMaLen: 21, volMul: 1.0, vpLookback: 100, vpRows: 10,
+            afEnable: true, afLen: 14, afMaxWait: 0, ssMaxWait: 0,
+            tpLookback: 21, tpCount: 10, slOffset: 0,
+            sigRsiSigLen: 9, sigAdxLen: 14, sigAdxSmooth: 14, sigAdxThresh: 20,
+            gxPivot: 5, gxRegLen: 24, gxFvgAtrMin: 0.22, gxHtf: ['1h', '4h']
+        };
+        const MAG_CFG = { lookback: 300, rows: 60, wallMult: 2.0, liqMult: 2.0, confTol: 0.5, mmr: 0.005, levs: [10, 25, 50, 100] };
+        const TF_MS = { '1m': 60000, '5m': 300000, '15m': 900000, '1h': 3600000, '4h': 14400000, '1d': 86400000 };
+        const MTF_LIST = ['5m', '15m', '1h', '4h', '1d'];
+        const TF_LABEL = { '1m': '1 Dk', '5m': '5 Dk', '15m': '15 Dk', '1h': '1 Saat', '4h': '4 Saat', '1d': 'Gunluk' };
+
+        const AN_FATL = [0.4360409450,0.3658689069,0.2460452079,0.1104506886,-0.0054034585,-0.0760367731,-0.0933058722,-0.0670110374,-0.0190795053,0.0259609206,0.0502044896,0.0477818607,0.0249252327,-0.0047706151,-0.0272432537,-0.0338917071,-0.0244141482,-0.0055774838,0.0128149838,0.0226522218,0.0208778257,0.0100299086,-0.0036771622,-0.0136744850,-0.0160483392,-0.0108597376,-0.0016060704,0.0069480557,0.0110573605,0.0095711419,0.0040444064,-0.0023824623,-0.0067093714,-0.0072003400,-0.0047717710,0.0005541115,0.0007860160,0.0130129076,0.0040364019];
+
+        // ── Pine-uyumlu yardimcilar (na = NaN; NaN karsilastirmalari false doner) ──
+        const fin = Number.isFinite;
+        function pEma(a, len) {
+            const r = new Array(a.length).fill(NaN), k = 2 / (len + 1);
+            let run = 0, sum = 0, prev = NaN;
+            for (let i = 0; i < a.length; i++) {
+                const v = a[i];
+                if (!fin(v)) { run = 0; sum = 0; prev = NaN; continue; }
+                if (fin(prev)) { prev = v * k + prev * (1 - k); r[i] = prev; continue; }
+                run++; sum += v;
+                if (run >= len) { prev = sum / len; r[i] = prev; }
+            }
+            return r;
+        }
+        function pRma(a, len) {
+            const r = new Array(a.length).fill(NaN);
+            let run = 0, sum = 0, prev = NaN;
+            for (let i = 0; i < a.length; i++) {
+                const v = a[i];
+                if (!fin(v)) { run = 0; sum = 0; prev = NaN; continue; }
+                if (fin(prev)) { prev = (prev * (len - 1) + v) / len; r[i] = prev; continue; }
+                run++; sum += v;
+                if (run >= len) { prev = sum / len; r[i] = prev; }
+            }
+            return r;
+        }
+        function pSma(a, len) {
+            const r = new Array(a.length).fill(NaN);
+            for (let i = len - 1; i < a.length; i++) {
+                let s = 0, ok = true;
+                for (let j = i - len + 1; j <= i; j++) { const v = a[j]; if (!fin(v)) { ok = false; break; } s += v; }
+                if (ok) r[i] = s / len;
+            }
+            return r;
+        }
+        function pTr(H, L, C, handleNa) {
+            return H.map((h, i) => i === 0 ? (handleNa ? h - L[i] : NaN) : Math.max(h - L[i], Math.abs(h - C[i - 1]), Math.abs(L[i] - C[i - 1])));
+        }
+        function pRsi(C, len) {
+            const up = C.map((c, i) => i ? Math.max(c - C[i - 1], 0) : NaN);
+            const dn = C.map((c, i) => i ? Math.max(C[i - 1] - c, 0) : NaN);
+            const u = pRma(up, len), d = pRma(dn, len);
+            return u.map((x, i) => (!fin(x) || !fin(d[i])) ? NaN : d[i] === 0 ? 100 : x === 0 ? 0 : 100 - 100 / (1 + x / d[i]));
+        }
+        function pDmi(H, L, C, len, smooth) {
+            const n = C.length, pDM = new Array(n).fill(NaN), mDM = new Array(n).fill(NaN);
+            for (let i = 1; i < n; i++) {
+                const up = H[i] - H[i - 1], dn = L[i - 1] - L[i];
+                pDM[i] = (up > dn && up > 0) ? up : 0;
+                mDM[i] = (dn > up && dn > 0) ? dn : 0;
+            }
+            const trur = pRma(pTr(H, L, C, false), len), sp = pRma(pDM, len), sm = pRma(mDM, len);
+            const plus = new Array(n).fill(NaN), minus = new Array(n).fill(NaN);
+            let lp = NaN, lm = NaN;
+            for (let i = 0; i < n; i++) {
+                const p = 100 * sp[i] / trur[i], m = 100 * sm[i] / trur[i];
+                if (fin(p)) lp = p; if (fin(m)) lm = m;   // fixnan
+                plus[i] = lp; minus[i] = lm;
+            }
+            const dx = plus.map((p, i) => { const s = p + minus[i]; return fin(s) ? Math.abs(p - minus[i]) / (s === 0 ? 1 : s) : NaN; });
+            const adx = pRma(dx, smooth).map(v => 100 * v);
+            return { plus, minus, adx };
+        }
+        const xOver = (a, b, i) => i > 0 && a[i] > b[i] && a[i - 1] <= b[i - 1];
+        const xUnder = (a, b, i) => i > 0 && a[i] < b[i] && a[i - 1] >= b[i - 1];
+
+        // Sinyal tablosu durumlari (MACD / RSI / ADX / DI+ / DI-), 1 = AL, 0 = SAT
+        function pineStates(C, H, L) {
+            const n = C.length;
+            const m12 = pEma(C, 12), m26 = pEma(C, 26);
+            const mac = m12.map((v, i) => v - m26[i]), sg = pEma(mac, 9);
+            const rsi = pRsi(C, AN_CFG.rsiLen), rsg = pSma(rsi, AN_CFG.sigRsiSigLen);
+            const dmi = pDmi(H, L, C, AN_CFG.sigAdxLen, AN_CFG.sigAdxSmooth);
+            const thr = new Array(n).fill(AN_CFG.sigAdxThresh);
+            const sM = new Array(n), sR = new Array(n), sA = new Array(n), sDP = new Array(n), sDM = new Array(n);
+            let m = 0, r = 0, a = 0, dp = 0, dm = 0;
+            for (let i = 0; i < n; i++) {
+                if (xOver(mac, sg, i)) m = 1; if (xUnder(mac, sg, i)) m = 0;
+                if (xOver(rsi, rsg, i)) r = 1; if (xUnder(rsi, rsg, i)) r = 0;
+                if (xOver(dmi.adx, thr, i)) a = 1; if (xUnder(dmi.adx, thr, i)) a = 0;
+                if (xOver(dmi.plus, dmi.minus, i)) dp = 1; if (xUnder(dmi.plus, dmi.minus, i)) dp = 0;
+                if (xOver(dmi.minus, dmi.plus, i)) dm = 1; if (xUnder(dmi.minus, dmi.plus, i)) dm = 0;
+                sM[i] = m; sR[i] = r; sA[i] = a; sDP[i] = dp; sDM[i] = dm;
+            }
+            return { mac, sg, rsi, dmi, sM, sR, sA, sDP, sDM };
+        }
+
+        // Hacim profili: POC / VAH / VAL (lookback 100, 10 satir)
+        function anVP(H, L, V, i, lb = AN_CFG.vpLookback, rows = AN_CFG.vpRows) {
+            if (i < lb - 1) return null;
+            let hi = -Infinity, lo = Infinity;
+            for (let k = i - lb + 1; k <= i; k++) { hi = Math.max(hi, H[k]); lo = Math.min(lo, L[k]); }
+            const rs = (hi - lo) / rows; if (!(rs > 0)) return null;
+            const a = new Array(rows).fill(0);
+            for (let k = i - lb + 1; k <= i; k++) { let r = Math.floor(((H[k] + L[k]) / 2 - lo) / rs); r = Math.max(0, Math.min(rows - 1, r)); a[r] += V[k]; }
+            const mx = Math.max(...a), poc = a.indexOf(mx), tgt = a.reduce((x, y) => x + y, 0) * 0.7;
+            let va = mx, hI = poc, lI = poc;
+            while (va < tgt) {
+                const up = hI + 1 < rows ? a[hI + 1] : 0, dn = lI - 1 >= 0 ? a[lI - 1] : 0;
+                if (up >= dn && hI + 1 < rows) { hI++; va += up; } else if (lI - 1 >= 0) { lI--; va += dn; } else break;
+            }
+            return { poc: lo + (poc + 0.5) * rs, vah: lo + (hI + 1) * rs, val: lo + lI * rs };
+        }
+
+        // TP toplama (KY mantigi): son 21 barda entry otesindeki seviyeler, hacme gore
+        function anTPs(H, L, V, i, entry, dir, atr, cnt = AN_CFG.tpCount, lb = AN_CFG.tpLookback) {
+            const c = [];
+            for (let k = 1; k <= lb && i - k >= 0; k++) { const p = dir === 1 ? H[i - k] : L[i - k]; if (dir === 1 ? p > entry : p < entry) c.push({ p, v: V[i - k] }); }
+            c.sort((a, b) => b.v - a.v);
+            const res = c.slice(0, cnt).map(x => x.p);
+            const need = cnt - res.length;
+            if (need > 0 && atr > 0) {
+                let st = 1;
+                if (res.length) { const far = dir === 1 ? Math.max(...res) : Math.min(...res); st = Math.floor(Math.abs(far - entry) / (atr * 1.5)) + 1; }
+                for (let k = st; k < st + need; k++) res.push(dir === 1 ? entry + atr * k * 1.5 : entry - atr * k * 1.5);
+            }
+            return res.sort((a, b) => dir === 1 ? a - b : b - a);
+        }
+
+        // God Mode X ust zaman dilimi (60 / 240): onceki kapanmis HTF bari close > EMA50
+        // Not: HTF barlari mevcut mumlardan birlestirilir; EMA50 icin yeterli HTF bar
+        // yoksa (>=20) ilk degerden baslatilan EMA ile yaklasik hesaplanir.
+        function buildHtf(kl, tf, htf) {
+            const n = kl.length, ms = TF_MS[htf];
+            if (!ms || !TF_MS[tf] || ms <= TF_MS[tf]) return null;
+            const ids = [], closes = [], barB = new Array(n);
+            for (let i = 0; i < n; i++) {
+                const id = Math.floor(kl[i].openTime / ms);
+                if (!ids.length || ids[ids.length - 1] !== id) { ids.push(id); closes.push(kl[i].close); }
+                else closes[closes.length - 1] = kl[i].close;
+                barB[i] = ids.length - 1;
+            }
+            if (closes.length < 21) return null;
+            let ema = pEma(closes, 50);
+            if (!fin(ema[ema.length - 2])) {
+                const k = 2 / 51; ema = new Array(closes.length); ema[0] = closes[0];
+                for (let j = 1; j < closes.length; j++) ema[j] = closes[j] * k + ema[j - 1] * (1 - k);
+            }
+            const bull = new Array(n).fill(false), bear = new Array(n).fill(false), valid = new Array(n).fill(false);
+            for (let i = 0; i < n; i++) {
+                const b = barB[i] - 1;
+                if (b < 0 || !fin(ema[b])) continue;
+                valid[i] = true; bull[i] = closes[b] > ema[b]; bear[i] = closes[b] < ema[b];
+            }
+            return { valid, bull, bear };
+        }
+
+        // ── 🧲 MIKNATIS (Mod A: Duvar + Likidasyon) ──
+        // DUVAR      → hacim profili satiri (lookback icinde yogun islem goren fiyat)
+        // LIKIDASYON → her barin kapanisindan 10x/25x/50x/100x long/short likidasyon
+        //              tahmini; fiyat sonradan o seviyeye degdiyse kapanmis sayilir
+        // CONFLUENCE → DO, WO, MO, QO, PDH, PDL, PWH, PWL, PMH, PML, POC (varsa skora eklenir)
+        function computeMagnet(kl, idx, atrNow, levels) {
+            const M = MAG_CFG;
+            if (!kl || idx < M.lookback) return null;
+            let hiR = -Infinity, loR = Infinity;
+            for (let j = idx - M.lookback + 1; j <= idx; j++) { hiR = Math.max(hiR, kl[j].high); loR = Math.min(loR, kl[j].low); }
+            if (!(hiR > loR)) return null;
+            const pad = (hiR - loR) * 0.25, top = hiR + pad, bot = loR - pad, rs = (top - bot) / M.rows;
+            const rowOf = p => (p >= bot && p < top) ? Math.max(0, Math.min(Math.floor((p - bot) / rs), M.rows - 1)) : -1;
+            const wall = new Array(M.rows).fill(0), liq = new Array(M.rows).fill(0);
+            let runLow = NaN, runHigh = NaN;
+            for (let i = 0; i < M.lookback; i++) {
+                const k = kl[idx - i];
+                if (!fin(k.close) || !fin(k.volume)) continue;
+                const wr = rowOf((k.high + k.low) / 2);
+                if (wr >= 0) wall[wr] += k.volume;
+                for (const lv of M.levs) {
+                    const dist = 1 / lv - M.mmr;
+                    if (dist <= 0) continue;
+                    const w = k.volume / (M.levs.length * 2);
+                    const liqLong = k.close * (1 - dist);
+                    if (isNaN(runLow) || runLow > liqLong) { const r = rowOf(liqLong); if (r >= 0) liq[r] += w; }
+                    const liqShort = k.close * (1 + dist);
+                    if (isNaN(runHigh) || runHigh < liqShort) { const r = rowOf(liqShort); if (r >= 0) liq[r] += w; }
+                }
+                runLow = isNaN(runLow) ? k.low : Math.min(runLow, k.low);
+                runHigh = isNaN(runHigh) ? k.high : Math.max(runHigh, k.high);
+            }
+            const wAvg = wall.reduce((a, b) => a + b, 0) / M.rows;
+            const lAvg = liq.reduce((a, b) => a + b, 0) / M.rows;
+            const tol = M.confTol * (fin(atrNow) ? atrNow : 0);
+            const lv = (levels || []).filter(x => fin(x.v));
+            const confAt = (lo, hi) => lv.filter(x => x.v >= lo - tol && x.v <= hi + tol);
+            const price = kl[idx].close;
+
+            const score = new Array(M.rows).fill(0);
+            for (let r = 0; r < M.rows; r++) {
+                const rLo = bot + r * rs, rHi = rLo + rs;
+                const wR = wAvg > 0 ? wall[r] / wAvg : 0, lR = lAvg > 0 ? liq[r] / lAvg : 0;
+                const ok = wall[r] > 0 && wR >= M.wallMult && liq[r] > 0 && lR >= M.liqMult;
+                score[r] = ok ? wR + lR + confAt(rLo, rHi).length : 0;
+            }
+            const used = new Array(M.rows).fill(false);
+            const pick = side => {
+                let best = 0, bi = -1;
+                for (let r = 0; r < M.rows; r++) {
+                    const rMid = bot + (r + 0.5) * rs;
+                    const onSide = side === 1 ? rMid > price : rMid < price;
+                    if (onSide && !used[r] && score[r] > best) { best = score[r]; bi = r; }
+                }
+                if (bi < 0) return null;
+                for (let r2 = Math.max(0, bi - 3); r2 <= Math.min(M.rows - 1, bi + 3); r2++) used[r2] = true;
+                const lo = bot + bi * rs, hi = lo + rs, mid = (lo + hi) / 2;
+                return {
+                    lo, hi, mid,
+                    usd: (wall[bi] + liq[bi]) * mid,
+                    wallX: wall[bi] / Math.max(wAvg, 1e-10),
+                    liqX: liq[bi] / Math.max(lAvg, 1e-10),
+                    conf: confAt(lo, hi),
+                    distPct: (mid - price) / price * 100,
+                    inZone: price >= lo && price <= hi
+                };
+            };
+            const up = pick(1), dn = pick(-1);
+            return { up, dn, price, sources: lv.length };
+        }
+
+        // Gunluk mumlardan anahtar seviyeler (Mıknatıs confluence kaynaklari)
+        function computeKeyLevels(daily) {
+            if (!daily || daily.length < 2) return [];
+            const groups = keyFn => {
+                const g = [];
+                daily.forEach(k => {
+                    const key = keyFn(k.openTime);
+                    const cur = g[g.length - 1];
+                    if (!cur || cur.key !== key) g.push({ key, open: k.open, high: k.high, low: k.low });
+                    else { cur.high = Math.max(cur.high, k.high); cur.low = Math.min(cur.low, k.low); }
+                });
+                return g;
+            };
+            const dayN = t => Math.floor(t / 86400000);
+            const wk = groups(t => Math.floor((dayN(t) + 3) / 7));               // Pazartesi baslangic
+            const mo = groups(t => { const d = new Date(t); return d.getUTCFullYear() * 12 + d.getUTCMonth(); });
+            const qu = groups(t => { const d = new Date(t); return d.getUTCFullYear() * 4 + Math.floor(d.getUTCMonth() / 3); });
+            const lastD = daily[daily.length - 1], prevD = daily[daily.length - 2];
+            const g = (arr, back) => arr.length > back ? arr[arr.length - 1 - back] : null;
+            const out = [
+                { v: lastD.open, n: 'Gunluk Acilis (DO)' },
+                { v: g(wk, 0) ? g(wk, 0).open : NaN, n: 'Haftalik Acilis (WO)' },
+                { v: g(mo, 0) ? g(mo, 0).open : NaN, n: 'Aylik Acilis (MO)' },
+                { v: qu.length > 1 && g(qu, 0) ? g(qu, 0).open : NaN, n: 'Ceyreklik Acilis (QO)' },
+                { v: prevD.high, n: 'Onceki Gun Yuksek (PDH)' },
+                { v: prevD.low, n: 'Onceki Gun Dusuk (PDL)' },
+                { v: g(wk, 1) ? g(wk, 1).high : NaN, n: 'Onceki Hafta Yuksek (PWH)' },
+                { v: g(wk, 1) ? g(wk, 1).low : NaN, n: 'Onceki Hafta Dusuk (PWL)' },
+                { v: g(mo, 1) ? g(mo, 1).high : NaN, n: 'Onceki Ay Yuksek (PMH)' },
+                { v: g(mo, 1) ? g(mo, 1).low : NaN, n: 'Onceki Ay Dusuk (PML)' }
+            ];
+            return out;
+        }
+
+        function analyzeAnatolia(kl, tf = state.timeframe) {
+            const n = kl.length;
+            const out = { rsi: 50, gridLevels: [], levels: [], gridHit: false, biasText: '-', divergence: 'YOK', mainSignal: 'BEKLEMEDE', trendBreakout: 'YOK', diCrossSignal: 'YOK', badges: [], sihirliPriority: 0, scoreDelta: 0, code: 'NEUTRAL', magnet: null, vp: null, diFilterText: '-', waitText: '-', volOkText: '-' };
+            if (n < 130) return out;
+            const P = AN_CFG;
+            const C = kl.map(k => k.close), H = kl.map(k => k.high), L = kl.map(k => k.low), O = kl.map(k => k.open), V = kl.map(k => k.volume);
+            const last = n - 2; // son kapanmis mum
+
+            const e8 = pEma(C, P.emaFast), e21 = pEma(C, P.emaSlow), e20 = pEma(C, 20), e50 = pEma(C, 50), e55 = pEma(C, 55), e200 = pEma(C, 200), e5 = pEma(C, 5), e10 = pEma(C, 10);
+            const st = pineStates(C, H, L);
+            const rsiA = st.rsi, mac = st.mac, sg = st.sg, adx = st.dmi.adx;
+            const vMA21 = pSma(V, P.volMaLen), vMA20 = pSma(V, 20);
+            const atr = pRma(pTr(H, L, C, true), P.atrLen);
+            const fatl = C.map((_, i) => { if (i < 38) return NaN; let s = 0; for (let j = 0; j < 39; j++) s += AN_FATL[j] * C[i - j]; return s; });
+            const avg = pSma(fatl, 30);
+            const fS = pEma(C.map((_, i) => V[i] * (C[i] - O[i]) / Math.max(H[i] - L[i], 1e-12)), 5), vE = pEma(V, 5);
+            const trav = pSma(C.map((c, i) => i ? Math.abs(c - C[i - 1]) : NaN), P.gxRegLen);
+            const vw = []; { let pv = 0, pvol = 0, day = -1; kl.forEach((k, i) => { const d = Math.floor(k.openTime / 86400000); if (d !== day) { day = d; pv = 0; pvol = 0; } pv += (H[i] + L[i] + C[i]) / 3 * V[i]; pvol += V[i]; vw.push(pvol > 0 ? pv / pvol : NaN); }); }
+            const htf = P.gxHtf.map(h => buildHtf(kl, tf, h));
+
+            // DI FILTRE (af_) — Pine'daki kendi Wilder toplami
+            const afDP = new Array(n), afDM = new Array(n);
+            { let sTR = 0, sP = 0, sM = 0;
+              for (let i = 0; i < n; i++) {
+                const pc = i ? C[i - 1] : C[i], ph = i ? H[i - 1] : H[i], pl = i ? L[i - 1] : L[i];
+                const tr = Math.max(Math.max(H[i] - L[i], Math.abs(H[i] - pc)), Math.abs(L[i] - pc));
+                const dmP = H[i] - ph > pl - L[i] ? Math.max(H[i] - ph, 0) : 0;
+                const dmM = pl - L[i] > H[i] - ph ? Math.max(pl - L[i], 0) : 0;
+                sTR = sTR - sTR / P.afLen + tr; sP = sP - sP / P.afLen + dmP; sM = sM - sM / P.afLen + dmM;
+                afDP[i] = sTR === 0 ? 0 : sP / sTR * 100; afDM[i] = sTR === 0 ? 0 : sM / sTR * 100;
+              } }
+
+            const bs = j => Math.abs(C[j] - O[j]), uw = j => H[j] - Math.max(O[j], C[j]), lw = j => Math.min(O[j], C[j]) - L[j], rg = j => H[j] - L[j], bu = j => C[j] > O[j], be = j => C[j] < O[j];
+
+            let emaMode = null, nearRes = null, nearSup = null, lastCandleSignal = null, sig = null;
+            let afPendBuy = false, afPendSell = false, afPendBuyBar = 0, afPendSellBar = 0, afPendBuyPat = '', afPendSellPat = '';
+            let ssPendBuy = false, ssPendSell = false, ssPendBuyBar = 0, ssPendSellBar = 0;
+            let lsh = null, lsl = null, struct = 0, bT = null, bB = null, sT = null, sB = null;
+            let rating = '-', tScore = 0, bias = 'NOTR', edge = 0, waitLast = false, volOkLast = false;
+
+            for (let i = 2; i <= last; i++) {
+                const a = atr[i], tol = P.srTolMul * a;
+                // Anatolia pivotlari (10/10)
+                if (i >= 2 * P.pivotLen) {
+                    const p = i - P.pivotLen; let ph = true, pl = true;
+                    for (let k = p - P.pivotLen; k <= p + P.pivotLen; k++) { if (k === p) continue; if (H[k] >= H[p]) ph = false; if (L[k] <= L[p]) pl = false; }
+                    if (ph) nearRes = H[p]; if (pl) nearSup = L[p];
+                }
+                // God Mode X yapi (pivot 5/5)
+                if (i >= 2 * P.gxPivot) {
+                    const q = i - P.gxPivot; let ph = true, pl = true;
+                    for (let k = q - P.gxPivot; k <= q + P.gxPivot; k++) { if (k === q) continue; if (H[k] >= H[q]) ph = false; if (L[k] <= L[q]) pl = false; }
+                    if (ph) lsh = H[q]; if (pl) lsl = L[q];
+                }
+                if (lsh != null && C[i] > lsh && C[i - 1] <= lsh) struct = 1;
+                if (lsl != null && C[i] < lsl && C[i - 1] >= lsl) struct = -1;
+                const swH = lsh != null && H[i] > lsh && C[i] < lsh, swL = lsl != null && L[i] < lsl && C[i] > lsl;
+                if (bB != null && L[i] <= bB) { bT = bB = null; }
+                if (sT != null && H[i] >= sT) { sT = sB = null; }
+                if (L[i] > H[i - 2] && L[i] - H[i - 2] >= a * P.gxFvgAtrMin) { bT = L[i]; bB = H[i - 2]; }
+                if (H[i] < L[i - 2] && L[i - 2] - H[i] >= a * P.gxFvgAtrMin) { sT = L[i - 2]; sB = H[i]; }
+
+                // TREND GUCU (0-10)
+                const hist = mac[i] - sg[i];
+                tScore = (C[i] > e21[i]) + (C[i] > e50[i]) + (C[i] > e200[i]) + (e21[i] > e50[i]) + (e50[i] > e200[i]) + (C[i] > C[i - 1]) + (rsiA[i] > 50) + (hist > 0) + (V[i] > vMA20[i]) + (e5[i] > e10[i]);
+                rating = tScore >= 8 ? 'Strong Buy' : tScore >= 6 ? 'Buy' : tScore >= 5 ? 'Neutral' : tScore >= 3 ? 'Sell' : 'Strong Sell';
+
+                // God Mode X egilimi (HTF dahil)
+                const hasVol = fin(V[i]) && vMA20[i] > 0, rv = hasVol ? V[i] / vMA20[i] : NaN;
+                const fl = fin(fS[i]) && fin(vE[i]) ? 100 * fS[i] / Math.max(vE[i], 1) : NaN;
+                const c24 = i >= P.gxRegLen ? C[i - P.gxRegLen] : C[i];
+                const eff = trav[i] > 0 ? Math.min(1, Math.max(0, Math.abs(C[i] - c24) / (trav[i] * P.gxRegLen))) : 0;
+                const nBull = bB != null && C[i] > bB && C[i] - bT < a * 2.5, nBear = sB != null && C[i] < sT && sB - C[i] < a * 2.5;
+                const rise = e55[i] > e55[i - 3], fall = e55[i] < e55[i - 3];
+                const v1 = htf[0] && htf[0].valid[i], v2 = htf[1] && htf[1].valid[i];
+                const vwOK = fin(vw[i]);
+                const maxPts = 83 + (hasVol ? 11 : 0) + (v1 ? 8 : 0) + (v2 ? 8 : 0);
+                const bp = (C[i] > e200[i] ? 16 : 0) + (e21[i] > e55[i] ? 12 : 0) + (vwOK ? (C[i] > vw[i] ? 6 : 0) : (C[i] > e21[i] ? 6 : 0)) + (struct === 1 ? 17 : 0) + (rsiA[i] > 52 && hist > 0 ? 15 : (rsiA[i] > 50 || hist > 0 ? 7 : 0)) + (rise && adx[i] >= 18 && eff >= 0.2 ? 9 : 0) + (nBull || swL ? 8 : 0) + (hasVol ? (rv >= 1.2 && fl > 5 ? 11 : (rv >= 0.9 && fl >= 0 ? 6 : 0)) : 0) + (v1 && htf[0].bull[i] ? 8 : 0) + (v2 && htf[1].bull[i] ? 8 : 0);
+                const sp = (C[i] < e200[i] ? 16 : 0) + (e21[i] < e55[i] ? 12 : 0) + (vwOK ? (C[i] < vw[i] ? 6 : 0) : (C[i] < e21[i] ? 6 : 0)) + (struct === -1 ? 17 : 0) + (rsiA[i] < 48 && hist < 0 ? 15 : (rsiA[i] < 50 || hist < 0 ? 7 : 0)) + (fall && adx[i] >= 18 && eff >= 0.2 ? 9 : 0) + (nBear || swH ? 8 : 0) + (hasVol ? (rv >= 1.2 && fl < -5 ? 11 : (rv >= 0.9 && fl <= 0 ? 6 : 0)) : 0) + (v1 && htf[0].bear[i] ? 8 : 0) + (v2 && htf[1].bear[i] ? 8 : 0);
+                edge = Math.min(100, bp / maxPts * 100) - Math.min(100, sp / maxPts * 100);
+                bias = edge >= 15 ? 'YUKARI' : edge <= -15 ? 'ASAGI' : 'NOTR';
+
+                // EMA modu
+                if (xOver(e8, e21, i)) emaMode = 'LONG';
+                if (xUnder(e8, e21, i)) emaMode = 'SHORT';
+                const isLong = emaMode === 'LONG', isShort = emaMode === 'SHORT';
+
+                // Mum formasyonlari
+                const volOK = V[i] >= vMA21[i] * P.volMul;
+                const nRes = nearRes != null && Math.abs(C[i] - nearRes) < tol, nSup = nearSup != null && Math.abs(C[i] - nearSup) < tol;
+                const inside = H[i - 1] <= H[i - 2] && L[i - 1] >= L[i - 2];
+                let hh = -Infinity; for (let k = 1; k <= 10 && i - k >= 0; k++) hh = Math.max(hh, H[i - k]);
+                const buyP = [
+                    [be(i - 1) && bu(i) && O[i] <= C[i - 1] && C[i] >= O[i - 1] && bs(i) > bs(i - 1) && nearRes != null && C[i] > nearRes, 'Engulf+BO'],
+                    [!(C[i - 2] > O[i - 2]) && bs(i - 1) < bs(i - 2) * 0.35 && bu(i) && C[i] > (O[i - 2] + C[i - 2]) / 2 && bs(i) > a * 0.5, 'Morning Star'],
+                    [nearRes != null && C[i - 1] <= nearRes + tol && C[i - 1] >= nearRes - tol && bu(i) && bs(i) > a * 0.4, 'Retest+Bounce'],
+                    [lw(i) >= bs(i) * 2 && uw(i) <= bs(i) * 0.5 && nSup, 'Hammer'],
+                    [inside && C[i] > H[i - 1], 'Inside Bar'],
+                    [bu(i) && bs(i) > rg(i) * 0.6 && C[i] > e20[i] && bs(i) > a * 0.5, 'Strong Cont.'],
+                    [lw(i - 1) >= bs(i - 1) * 2 && bu(i), 'Pin Confirm'],
+                    [bs(i - 2) < rg(i - 2) * 0.3 && bu(i - 1) && bu(i) && bs(i) > bs(i - 1), 'Doji Confirm'],
+                    [bu(i - 1) && bu(i) && bs(i) > bs(i - 1) * 1.5, 'Momentum']
+                ].find(x => x[0]);
+                const sellP = [
+                    [bu(i - 1) && be(i) && O[i] >= C[i - 1] && C[i] <= O[i - 1] && bs(i) > bs(i - 1) && nRes, 'Engulf Res'],
+                    [bu(i - 2) && bs(i - 1) < bs(i - 2) * 0.35 && be(i) && C[i] < (O[i - 2] + C[i - 2]) / 2 && bs(i) > a * 0.5, 'Evening Star'],
+                    [nearRes != null && H[i] > nearRes && C[i] < nearRes && be(i) && uw(i) > bs(i) * 1.5, 'Fake BO'],
+                    [uw(i) >= bs(i) * 2 && lw(i) <= bs(i) * 0.5 && nRes, 'Shooting Star'],
+                    [inside && C[i] < L[i - 1], 'Inside Bar'],
+                    [H[i] > hh && C[i] < O[i - 1] && be(i) && uw(i) > bs(i), 'Liq. Sweep'],
+                    [uw(i - 1) >= bs(i - 1) * 2 && be(i), 'Pin Confirm'],
+                    [bs(i - 2) < rg(i - 2) * 0.3 && be(i - 1) && be(i) && bs(i) > bs(i - 1), 'Doji Confirm'],
+                    [bu(i - 1) && be(i) && O[i] >= C[i - 1] && C[i] <= O[i - 1], 'Engulf Conf'],
+                    [be(i - 1) && be(i) && bs(i) > bs(i - 1) * 1.5, 'Momentum']
+                ].find(x => x[0]);
+                const chop = bs(i) < rg(i) * 0.3 && bs(i - 1) < rg(i - 1) * 0.3 && bs(i - 2) < rg(i - 2) * 0.3;
+
+                const buyRaw = isLong && volOK && !!buyP;
+                const sellRaw = isShort && volOK && !!sellP;
+                const buyPatNow = buyP ? buyP[1] : 'Momentum', sellPatNow = sellP ? sellP[1] : 'Momentum';
+
+                // DI+/DI- filtresi (bekleyen sinyal)
+                let buySignal = buyRaw, sellSignal = sellRaw, bPat = buyPatNow, sPat = sellPatNow;
+                if (P.afEnable) {
+                    buySignal = false; sellSignal = false;
+                    if (sellRaw) afPendBuy = false;
+                    if (buyRaw) afPendSell = false;
+                    if (buyRaw && lastCandleSignal !== 'BUY') {
+                        if (afDP[i] > afDM[i]) { buySignal = true; afPendBuy = false; }
+                        else { afPendBuy = true; afPendBuyBar = i; afPendBuyPat = buyPatNow; }
+                    } else if (afPendBuy) {
+                        if (!isLong || (P.afMaxWait > 0 && i - afPendBuyBar > P.afMaxWait)) afPendBuy = false;
+                        else if (afDP[i] > afDM[i]) { buySignal = true; bPat = afPendBuyPat; afPendBuy = false; }
+                    }
+                    if (sellRaw && lastCandleSignal !== 'SELL') {
+                        if (afDM[i] > afDP[i]) { sellSignal = true; afPendSell = false; }
+                        else { afPendSell = true; afPendSellBar = i; afPendSellPat = sellPatNow; }
+                    } else if (afPendSell) {
+                        if (!isShort || (P.afMaxWait > 0 && i - afPendSellBar > P.afMaxWait)) afPendSell = false;
+                        else if (afDM[i] > afDP[i]) { sellSignal = true; sPat = afPendSellPat; afPendSell = false; }
+                    }
+                }
+                const buyFinal = buySignal && lastCandleSignal !== 'BUY';
+                const sellFinal = sellSignal && lastCandleSignal !== 'SELL';
+                if (buyFinal) lastCandleSignal = 'BUY';
+                if (sellFinal) lastCandleSignal = 'SELL';
+                if (i === last) { waitLast = chop && !buyFinal && !sellFinal; volOkLast = volOK; }
+
+                // Yeni sinyal → STOP / VAL-VAH / TP
+                if (buyFinal || sellFinal) {
+                    const dir = buyFinal ? 1 : -1;
+                    const entry = C[i];
+                    let base = dir === 1 ? L[i - 1] : H[i - 1];
+                    for (let k = 2; k <= 16 && i - k >= 0; k++) base = dir === 1 ? Math.min(base, L[i - k]) : Math.max(base, H[i - k]);
+                    base = base - dir * P.slOffset * a;
+                    const vp = anVP(H, L, V, i);
+                    let sl = base, slT = 'STOP';
+                    if (vp && dir === 1 && vp.val < base) { sl = vp.val - P.slOffset * a; slT = 'VAL+STOP!'; }
+                    if (vp && dir === -1 && vp.vah > base) { sl = vp.vah + P.slOffset * a; slT = 'VAH+STOP!'; }
+                    const green = avg[i] > avg[i - 1];
+                    sig = {
+                        dir, bar: i, entry, sl, slT, pat: dir === 1 ? bPat : sPat,
+                        conf: dir === 1 ? green : !green,
+                        tpNear: dir === 1 ? C[i] > avg[i] : C[i] < avg[i],   // Loxx maxUp/maxDn yakinligi
+                        tps: anTPs(H, L, V, i, entry, dir, atr[i]), hit: [], slHit: false, active: true, stopBar: -1, strongBar: -1, vp
+                    };
+                    if (dir === 1) { ssPendBuy = true; ssPendBuyBar = i; ssPendSell = false; }
+                    else { ssPendSell = true; ssPendSellBar = i; ssPendBuy = false; }
+                }
+
+                // Aktif islem: TP / STOP takibi (sinyal bari dahil)
+                let stopEvent = false;
+                if (sig && sig.active) {
+                    sig.tps.forEach((t, k) => { if (!sig.hit[k] && (sig.dir === 1 ? H[i] >= t : L[i] <= t)) sig.hit[k] = true; });
+                    if (!sig.slHit && (sig.dir === 1 ? L[i] <= sig.sl : H[i] >= sig.sl)) { sig.slHit = true; sig.active = false; sig.stopBar = i; stopEvent = true; }
+                    if (sig.tps.every((_, k) => sig.hit[k])) sig.active = false;
+                }
+
+                // STRONG BUY / SELL
+                if (ssPendBuy && P.ssMaxWait > 0 && i - ssPendBuyBar > P.ssMaxWait) ssPendBuy = false;
+                if (ssPendSell && P.ssMaxWait > 0 && i - ssPendSellBar > P.ssMaxWait) ssPendSell = false;
+                if (stopEvent) { ssPendBuy = false; ssPendSell = false; }
+                const trendBuyOk = rating === 'Buy' || rating === 'Strong Buy', trendSellOk = rating === 'Sell' || rating === 'Strong Sell';
+                const tblBuyOk = st.sM[i] === 1 && st.sR[i] === 1 && st.sDP[i] === 1;
+                const tblSellOk = st.sM[i] === 0 && st.sR[i] === 0 && st.sDP[i] === 0;
+                if (ssPendBuy && trendBuyOk && tblBuyOk && bias === 'YUKARI') { ssPendBuy = false; if (sig && sig.dir === 1) sig.strongBar = i; }
+                if (ssPendSell && trendSellOk && tblSellOk && bias === 'ASAGI') { ssPendSell = false; if (sig && sig.dir === -1) sig.strongBar = i; }
+            }
+
+            // ---- Sonuc ----
+            const badges = [];
+            let code = 'NEUTRAL', score = 0;
+            const age = sig ? last - sig.bar : 999;
+            const hitN = sig ? sig.hit.filter(Boolean).length : 0;
+            if (emaMode) badges.push({ text: `EMA8${emaMode === 'LONG' ? '>' : '<'}21 ${emaMode}`, type: 'N' });
+            if (sig && !sig.slHit) {
+                const isB = sig.dir === 1, t = isB ? 'BUY' : 'SELL';
+                const strongRecent = sig.strongBar >= 0 && last - sig.strongBar <= 3;
+                if (strongRecent) { code = isB ? 'STRONG_BUY' : 'STRONG_SELL'; score = isB ? 72 : -72; }
+                else if (age <= 3) { code = isB ? 'BUY' : 'SELL'; score = (isB ? 1 : -1) * (sig.conf ? 46 : 32); }
+                if (code !== 'NEUTRAL') badges.push({ text: (sig.conf ? 'ONAYLANMIS ' : '') + t + ' · ' + sig.pat, type: t });
+                if (strongRecent) badges.push({ text: '★ STRONG ' + t, type: t });
+                if (code !== 'NEUTRAL' && sig.tpNear) badges.push({ text: "Ilk TP'de Kar Al!", type: 'N' });
+                if (hitN > 0 && age <= 40) badges.push({ text: '✔ TP' + hitN, type: t });
+            } else if (sig && sig.slHit && last - sig.stopBar <= 3) {
+                badges.push({ text: '✖ ' + sig.slT, type: 'N' });
+            }
+            if (afPendBuy) badges.push({ text: '⌛ BUY · DI+ bekleniyor', type: 'N' });
+            if (afPendSell) badges.push({ text: '⌛ SELL · DI- bekleniyor', type: 'N' });
+            let waitText = '-';
+            if (waitLast) {
+                waitText = lastCandleSignal === 'BUY' ? "Longdan Kar Al! (Shorta donebilir)" : lastCandleSignal === 'SELL' ? "Shorttan Kar Al! (Longa donebilir)" : 'WAIT · Yon belli degil';
+                badges.push({ text: '⏸ ' + (lastCandleSignal ? 'KAR AL / WAIT' : 'WAIT'), type: 'N' });
+            }
+
+            // Hacim profili (sinyal anindaki, yoksa guncel)
+            const vpNow = anVP(H, L, V, n - 1);
+            const vpShow = sig && sig.vp ? sig.vp : vpNow;
+
+            const active = sig && age <= 80;
+            const levels = active ? [{ n: sig.slT, v: sig.sl }, { n: 'ENTRY', v: sig.entry }, ...sig.tps.slice(0, 4).map((v, k) => ({ n: 'TP' + (k + 1) + (sig.hit[k] ? ' ✔' : ''), v }))] : [];
+            if (vpShow) {
+                levels.push({ n: 'POC', v: vpShow.poc });
+                if (!(active && sig.slT === 'VAH+STOP!')) levels.push({ n: 'VAH', v: vpShow.vah });
+                if (!(active && sig.slT === 'VAL+STOP!')) levels.push({ n: 'VAL', v: vpShow.val });
+            }
+            const atrNow = atr[n - 1];
+            const magnet = computeMagnet(kl, n - 1, atrNow, null);
+            const diFilterText = afPendBuy ? 'BUY bekliyor (DI+ < DI-)' : afPendSell ? 'SELL bekliyor (DI- < DI+)' : (afDP[last] > afDM[last] ? 'DI+ ustte' : 'DI- ustte');
+            return {
+                ...out, rsi: fin(rsiA[last]) ? rsiA[last] : 50, code, scoreDelta: score, badges, levels, gridLevels: levels.map(l => l.v),
+                sihirliPriority: code === 'NEUTRAL' ? 0 : (code.startsWith('STRONG') ? 80 : 60),
+                diCrossSignal: code !== 'NEUTRAL' && sig.conf ? 'ONAYLANMIS ' + (sig.dir === 1 ? 'BUY' : 'SELL') : 'YOK',
+                mainSignal: code !== 'NEUTRAL' ? (sig.dir === 1 ? 'BUY' : 'SELL') + ' · ' + sig.pat : 'BEKLEMEDE',
+                divergence: `${rating} (${tScore}/10)`,
+                trendBreakout: emaMode ? `${emaMode} MOD` : 'YOK',
+                biasText: bias === 'YUKARI' ? 'YUKARI EGILIM' : bias === 'ASAGI' ? 'ASAGI EGILIM' : 'NOTR',
+                edge, diFilterText, waitText, volOkText: volOkLast ? 'Ortalama ustu (SMA21)' : 'Dusuk (sinyal yok)',
+                vp: vpShow, magnet, atrNow, tf,
+                ema8: e8[last], ema21: e21[last],
+                ema8Arr: e8.slice(-60), ema21Arr: e21.slice(-60)
+            };
+        }
+
+        function evaluateCombinedRecommendation(coin, sih, vm) {
+            const code = sih.code || 'NEUTRAL';
+            const labels = { STRONG_BUY: 'GUCLU AL', BUY: 'AL', STRONG_SELL: 'GUCLU SAT', SELL: 'SAT', NEUTRAL: 'NOTR' };
+            const score = sih.scoreDelta || 0;
+            const confidence = code === 'NEUTRAL' ? 50 : Math.min(99, 58 + Math.round(Math.abs(score) * 0.4) + (vm.volSpikePct >= state.minVolSpike ? 6 : 0));
+            const parts = [];
+            if (sih.badges && sih.badges.length) parts.push('Anatolia: ' + sih.badges.map(b => b.text).join(', '));
+            parts.push(`Trend Gucu: ${sih.divergence}`, `Egilim: ${sih.biasText}`);
+            if (vm.volSpikePct >= state.minVolSpike) parts.push(`${vm.isBuyFlow ? 'ALIS' : 'SATIS'} hacmi ${vm.normalCompareText}`);
+            return { code, label: labels[code], score, confidence, reason: parts.join(' | ') };
+        }
+
+        function computeDollarVolumeMetrics(klines, baseSymbol) {
+            const n = klines.length;
+            // Henuz yeni acilmis eksik mumu (n-1) degil, son kapanmis tam mumu (n-2) baz al
+            const targetIdx = n >= 3 ? n - 2 : n - 1;
+            const targetCandle = klines[targetIdx];
+            const prevSlice = klines.slice(Math.max(0, targetIdx - 20), targetIdx);
+
+            const getUsdVol = (k) => {
+                const calcUsd = (k.volume || 0) * (k.close || 0);
+                if (k.quoteVolume > 0 && calcUsd > 0) {
+                    const ratio = k.quoteVolume / calcUsd;
+                    if (ratio >= 0.75 && ratio <= 1.25) return k.quoteVolume;
+                }
+                return calcUsd > 0 ? calcUsd : (k.quoteVolume || 0);
+            };
+
+            const currentUsdVol = getUsdVol(targetCandle);
+            const avgUsdVol = prevSlice.length > 0
+                ? prevSlice.reduce((acc, k) => acc + getUsdVol(k), 0) / prevSlice.length
+                : currentUsdVol;
+
+            const deltaUsd = currentUsdVol - avgUsdVol;
+            const volSpikePct = avgUsdVol > 0 ? ((currentUsdVol - avgUsdVol) / avgUsdVol) * 100 : 0;
+
+            let isBuyFlow = targetCandle.close >= targetCandle.open;
+            if (targetCandle.takerBuyQuoteVol > 0 && currentUsdVol > 0) {
+                isBuyFlow = (targetCandle.takerBuyQuoteVol / currentUsdVol) >= 0.5;
+            }
+
+            const flowLabel = isBuyFlow ? 'ALIS' : 'SATIS';
+            const signPrefix = isBuyFlow ? '+' : '-';
+            const formattedUsd = formatExactUsd(Math.abs(currentUsdVol));
+            const formattedHeadline = `${baseSymbol} ${signPrefix}${formattedUsd} ${flowLabel}`;
+            const spikeSign = volSpikePct >= 0 ? '+' : '';
+            const normalCompareText = `Normalden ${spikeSign}%${volSpikePct.toFixed(1)}`;
+
+            return {
+                currentUsdVol,
+                avgUsdVol,
+                deltaUsd,
+                volSpikePct,
+                isBuyFlow,
+                flowLabel,
+                formattedHeadline,
+                normalCompareText
+            };
+        }
+
+        function formatPrice(price) {
+            if (!price || isNaN(price)) return '$0.00';
+            if (price >= 1000) return '$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (price >= 1) return '$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+            if (price >= 0.01) return '$' + price.toFixed(5);
+            return '$' + price.toFixed(7);
+        }
+
+        function formatExactUsd(val) {
+            const absVal = Math.abs(val || 0);
+            return '$' + Math.round(absVal).toLocaleString('en-US');
+        }
+
+        function playAlertBeep(type) {
+            if (!state.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = window.__audioCtx || (window.__audioCtx = new AudioCtx()); if (ctx.state === 'suspended') ctx.resume();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(type === 'BUY' ? 880 : 440, ctx.currentTime);
+                gain.gain.setValueAtTime(0.06, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.22);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.23);
+            } catch (e) { /* ignore autoplay restriction */ }
+        }
+
+        function addInlineSignalLog(coin, rec, volMetrics) {
+            const isBuy = rec.code === 'STRONG_BUY' || (rec.code !== 'STRONG_SELL' && volMetrics.isBuyFlow);
+            const isMegaVol = volMetrics.volSpikePct >= 200;
+            const flashCls = isMegaVol ? (isBuy ? 'mega-vol-flash-buy' : 'mega-vol-flash-sell') : '';
+            const cls = isBuy
+                ? `bg-emerald-500/15 border-emerald-500/50 text-emerald-200 ${flashCls}`
+                : `bg-rose-500/15 border-rose-500/50 text-rose-200 ${flashCls}`;
+            const timeStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const badgeTag = isMegaVol ? '<span class="px-1.5 py-0.5 text-[10px] font-black rounded bg-amber-400 text-slate-950">HACIM PATLAMASI</span>' : '';
+
+            state.signalLogs.unshift({
+                coinId: coin.id,
+                html: `<button onclick="openCoinModal('${coin.id}')" class="shrink-0 mx-1.5 px-3.5 py-2 rounded-lg border-2 ${cls} hover:brightness-125 transition flex items-center gap-2 text-xs sm:text-sm">
+                    ${badgeTag}
+                    <span class="font-extrabold">[${timeStr}] ${rec.label}:</span>
+                    <span class="font-bold">${volMetrics.formattedHeadline} (${volMetrics.normalCompareText}) | RSI: ${coin.rsi.toFixed(1)}</span>
+                </button>`
+            });
+            if (state.signalLogs.length > 25) state.signalLogs.pop();
+            renderInlineSignalStrip();
+        }
+
+        function renderInlineSignalStrip() {
+            const strip = document.getElementById('inlineSignalStrip');
+            if (!strip) return;
+            if (state.signalLogs.length === 0) {
+                strip.innerHTML = '<span class="text-slate-500 text-xs">Yeni GUCLU AL / GUCLU SAT ve yuksek hacim patlamasi sinyalleri burada akiskan serit olarak listelenir...</span>';
+                return;
+            }
+            const itemsHtml = state.signalLogs.map(item => item.html).join('');
+            const durationSec = Math.max(18, state.signalLogs.length * 6);
+            strip.innerHTML = `<div class="ticker-track items-center" style="animation-duration: ${durationSec}s;">${itemsHtml}${itemsHtml}</div>`;
+        }
+
+        function renderInlineSignalStrip() {
+            const strip = document.getElementById('inlineSignalStrip');
+            if (!strip) return;
+            if (state.signalLogs.length === 0) {
+                strip.innerHTML = '<span class="text-slate-500 text-xs whitespace-nowrap">Yeni GUCLU AL / GUCLU SAT ve yuksek hacim patlamasi sinyalleri burada yatay akiskan serit olarak listelenir...</span>';
+                return;
+            }
+            const itemsHtml = state.signalLogs.map(item => item.html).join('');
+            const durationSec = Math.max(18, state.signalLogs.length * 6);
+            strip.innerHTML = `<div class="ticker-track flex flex-row flex-nowrap items-center whitespace-nowrap" style="animation-duration: ${durationSec}s;">${itemsHtml}${itemsHtml}</div>`;
+        }
+
+        function clearSignalLog() {
+            state.signalLogs = [];
+            renderInlineSignalStrip();
+        }
+
+        function toggleSignalStrip() {
+            state.stripVisible = !state.stripVisible;
+            const strip = document.getElementById('inlineSignalStrip');
+            const btn = document.getElementById('btnToggleStrip');
+            if (strip) strip.classList.toggle('hidden', !state.stripVisible);
+            if (btn) btn.textContent = state.stripVisible ? 'Gizle' : 'Goster';
+        }
+
+        // ============================================================================
+        // 11. CSV EXPORT & WINDOW INITIALIZATION
+        // ============================================================================
+        function exportToCsv() {
+            const headers = ['Borsa_Piyasa', 'Parite', 'Fiyat', '24s_Degisim_%', 'RSI_14', 'Hacim_Akisi_USD', 'Normalden_Sapma', 'Anatolia_Sinyal', 'Tavsiye', 'Ust_Miknatis', 'Alt_Miknatis'];
+            const magTxt = z => z ? `${z.lo.toPrecision(6)}-${z.hi.toPrecision(6)} ${fmtMagUsd(z.usd)}` : '-';
+            const rows = state.filteredCoins.map(c => [
+                c.marketLabel,
+                c.symbol,
+                c.price,
+                c.change24h.toFixed(2),
+                c.rsi.toFixed(2),
+                c.volMetrics.formattedHeadline,
+                c.volMetrics.normalCompareText,
+                (c.sihirli.badges || []).map(b => b.text).join(' | ') || 'YOK',
+                c.rec.label,
+                magTxt(c.sihirli.magnet && c.sihirli.magnet.up),
+                magTxt(c.sihirli.magnet && c.sihirli.magnet.dn)
+            ]);
+
+            const csvContent = [headers, ...rows]
+                .map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `anatolia_marjin_scalp_${state.timeframe}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        window.addEventListener('resize', () => {
+            if (state.selectedCoinId) {
+                const coin = state.coinsMap.get(state.selectedCoinId);
+                if (coin) drawModalChart(coin);
+            }
+        });
+
+        window.onload = function () {
+            startFullUniverseScan(true);
+        };
+    </script>
+
+<script id="mobile-patch-js">
+(function(){
+  // iOS: ses sadece kullanıcı dokunuşundan sonra açılır -> ortak AudioContext'i ilk dokunuşta aç
+  window.__audioCtx = null;
+  function unlock(){
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      if (!window.__audioCtx) window.__audioCtx = new A();
+      if (window.__audioCtx.state === 'suspended') window.__audioCtx.resume();
+    } catch(e) {}
+  }
+  ['touchend','click','keydown'].forEach(function(ev){ document.addEventListener(ev, unlock, {passive:true}); });
+  // Arka plandan dönünce (iOS zamanlayıcıları dondurur) taramayı hemen yenile
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState !== 'visible') return;
+    try { if (typeof state!=='undefined' && state.autoRefresh && !state.isScanning) startFullUniverseScan(false); } catch(e) {}
+  });
+})();
+</script>
+</body>
+</html>
