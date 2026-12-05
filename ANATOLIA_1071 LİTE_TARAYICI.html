@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANATOLIA 1071 V.8 LITE — Canli Tarayici</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            terminal: {
+              bg: '#070a0f',
+              card: '#0d121b',
+              panel: '#121926',
+              border: '#1e293b',
+              accent: '#facc15',
+              bull: '#00e676',
+              bear: '#ff5252',
+              cyan: '#38bdf8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070a0f;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070a0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .live-dot {
+      animation: pulse-glow 1.8s infinite ease-in-out;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 3px;
+      background: #1e293b;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: #facc15;
+      margin-top: -5px;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-yellow-400/20 selection:text-yellow-300">
+
+  <!-- TOP NAVIGATION & CONTROL BAR -->
+  <header class="sticky top-0 z-40 bg-[#0a0e17]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+    <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-400/20 to-amber-600/10 border border-yellow-400/40 flex items-center justify-center shadow-lg shadow-yellow-500/5">
+          <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">
+              🦅 A N A T O L I A <span class="text-yellow-400">1 0 7 1 V.8 LITE</span>
+            </h1>
+            <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+              CANLI TARAMA
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 font-mono">
+            Binance & Bybit Vadeli | EMA Kesisimi + Mum Formasyonu + Hacim + DI Filtresi | SL/TP | Forecast | 🧲 Mıknatıs
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <!-- Timeframe Selector -->
+        <div class="flex items-center bg-slate-900/90 border border-slate-800 rounded-lg p-1 gap-0.5" id="tfButtonGroup" title="Zaman Dilimi Secimi">
+          <span class="text-[10px] font-mono font-semibold text-slate-500 px-1.5 hidden xl:inline">PERİYOT:</span>
+          <button type="button" data-tf="1m" class="tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition text-slate-400 hover:text-white">1m</button>
+          <button type="button" data-tf="3m" class="tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition text-slate-400 hover:text-white">3m</button>
+          <button type="button" data-tf="5m" class="tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition text-slate-400 hover:text-white">5m</button>
+          <button type="button" data-tf="15m" class="tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition bg-yellow-400 text-slate-950 shadow-sm">15m</button>
+          <button type="button" data-tf="30m" class="tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition text-slate-400 hover:text-white">30m</button>
+          <button type="button" data-tf="1h" class="tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition text-slate-400 hover:text-white">1h</button>
+          <button type="button" data-tf="2h" class="tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition text-slate-400 hover:text-white">2h</button>
+          <button type="button" data-tf="4h" class="tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition text-slate-400 hover:text-white">4h</button>
+          <button type="button" data-tf="1d" class="tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition text-slate-400 hover:text-white">1d</button>
+        </div>
+
+        <!-- Exchange Filter -->
+        <div class="flex items-center bg-slate-900/90 border border-slate-800 rounded-lg p-1 text-xs font-mono">
+          <button type="button" data-exchange="ALL" class="ex-btn px-2.5 py-1 rounded-md bg-yellow-400 text-slate-950 font-bold transition">TUMU</button>
+          <button type="button" data-exchange="BINANCE" class="ex-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">BINANCE</button>
+          <button type="button" data-exchange="BYBIT" class="ex-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">BYBIT</button>
+        </div>
+
+        <!-- Direction Filter -->
+        <div class="flex items-center bg-slate-900/90 border border-slate-800 rounded-lg p-1 text-xs font-mono">
+          <button type="button" data-dir="ALL" class="dir-btn px-2.5 py-1 rounded-md bg-slate-700 text-white font-semibold transition">HEPSI</button>
+          <button type="button" data-dir="LONG" class="dir-btn px-2.5 py-1 rounded-md text-emerald-400 hover:bg-emerald-500/10 transition">LONG</button>
+          <button type="button" data-dir="SHORT" class="dir-btn px-2.5 py-1 rounded-md text-rose-400 hover:bg-rose-500/10 transition">SHORT</button>
+        </div>
+
+        <!-- Toggle Indicator Settings Panel -->
+        <button id="toggleSettingsBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-yellow-400 font-mono text-xs font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>INDIKATOR AYARLARI</span>
+        </button>
+
+        <!-- Auto-Refresh Countdown & Toggle -->
+        <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-mono">
+          <button id="toggleAutoBtn" type="button" class="text-emerald-400 hover:text-emerald-300 font-bold pr-1.5 border-r border-slate-800" title="Otomatik Yenilemeyi Durdur / Baslat">
+            OTO: ACIK
+          </button>
+          <span class="text-slate-400 pl-1">Yenileme:</span>
+          <span id="countdownTimer" class="text-yellow-400 font-bold tabular-nums w-6 text-right">60s</span>
+        </div>
+
+        <!-- Manual Scan Button -->
+        <button id="manualScanBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-yellow-400 hover:bg-yellow-300 active:scale-[0.98] text-slate-950 font-bold text-xs transition shadow-md shadow-yellow-400/10">
+          <svg id="scanIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>SIMDI TARA</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- QUICK SCORE FILTER & ACTIVE PARAMETERS BAR -->
+    <div class="max-w-[1680px] mx-auto mt-2.5 pt-2.5 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-3">
+      <!-- Signal Type Filter -->
+      <div class="flex flex-wrap items-center gap-2 bg-slate-900/70 border border-slate-800/90 rounded-lg px-3 py-1.5">
+        <span class="text-xs font-bold text-white font-mono">SINYAL TURU:</span>
+        <button type="button" data-kind="ALL" class="kind-btn">Tumu</button>
+        <button type="button" data-kind="FRESH" class="kind-btn">⚡ Son Mum</button>
+        <button type="button" data-kind="MAG" class="kind-btn">🧲 Mıknatıslı</button>
+        <button type="button" data-kind="MAGIN" class="kind-btn">◉ Fiyat Bölgede</button>
+      </div>
+
+      <!-- Active Indicator Summary Strip -->
+      <div id="activeConfigSummary" class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- INDIKATOR AYARLARI (TradingView ayarlari standart) -->
+    <div id="settingsDrawer" class="hidden max-w-[1680px] mx-auto mt-3 pt-3 border-t border-slate-800">
+      <div class="bg-[#0d121b] border border-slate-800 rounded-xl p-4 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800/80">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-yellow-400"></span>🦅 ANATOLIA 1071 V.8 LITE — INDIKATOR AYARLARI</h3>
+            <p class="text-[11px] text-slate-400 font-mono mt-0.5">Varsayilanlar Pine LITE indikatorundeki input degerleriyle ayni. Tum tarama sonuclari (sinyal, SL/TP, Forecast, Mıknatıs) bu ayarlara gore uretilir.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="resetSettingsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono font-semibold transition">VARSAYILANA SIFIRLA</button>
+            <button id="applySettingsBtn" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-mono font-bold transition shadow-md shadow-emerald-500/10">TAMAM — AYARLARI UYGULA VE TARA</button>
+          </div>
+        </div>
+        <div id="settingsGroups" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3 items-start"></div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progressContainer" class="max-w-[1680px] mx-auto mt-2.5 hidden">
+      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
+        <span id="progressStatus">Borsa sembol listeleri cekiliyor...</span>
+        <span id="progressCount" class="text-yellow-400 font-semibold">0 / 0</span>
+      </div>
+      <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-yellow-400 via-amber-400 to-emerald-400 transition-all duration-150" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-[1680px] w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- KPI SUMMARY CARDS -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="bg-terminal-card border border-terminal-border rounded-xl p-3.5">
+        <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Taranan Marjin Coin</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="kpiScanned" class="text-xl font-bold font-mono text-white tabular-nums">0</span>
+          <span id="kpiExchangeBreakdown" class="text-[10px] font-mono text-slate-500">B: 0 | Y: 0</span>
+        </div>
+      </div>
+
+      <div class="bg-terminal-card border border-terminal-border rounded-xl p-3.5">
+        <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Aktif Sinyal (Filtreli)</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="kpiSignals" class="text-xl font-bold font-mono text-yellow-400 tabular-nums">0</span>
+          <span id="kpiRawSignals" class="text-[10px] font-mono text-slate-500">Toplam: 0</span>
+        </div>
+      </div>
+
+      <div class="bg-terminal-card border border-terminal-border rounded-xl p-3.5">
+        <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">LONG / SHORT Dagilimi</div>
+        <div class="mt-1 flex items-center gap-2 font-mono text-lg font-bold tabular-nums">
+          <span id="kpiLong" class="text-emerald-400">0</span>
+          <span class="text-slate-600">/</span>
+          <span id="kpiShort" class="text-rose-400">0</span>
+        </div>
+      </div>
+
+      <div class="bg-terminal-card border border-terminal-border rounded-xl p-3.5">
+        <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">🧲 Mıknatıslı Sinyal</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="kpiTopScore" class="text-xl font-bold font-mono text-cyan-400 tabular-nums">-</span>
+          <span id="kpiTopCoin" class="text-[11px] font-mono font-semibold text-slate-300 truncate max-w-[90px]">-</span>
+        </div>
+      </div>
+
+      <div class="bg-terminal-card border border-emerald-500/30 rounded-xl p-3.5 bg-gradient-to-br from-emerald-950/20 to-terminal-card">
+        <div class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider flex items-center gap-1">
+          <span>BASARI LISTESI (TP)</span>
+        </div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="kpiTpCount" class="text-xl font-bold font-mono text-emerald-400 tabular-nums">0</span>
+          <span class="text-[10px] font-mono text-emerald-500/80">TP Ulasan</span>
+        </div>
+      </div>
+
+      <div class="bg-terminal-card border border-terminal-border rounded-xl p-3.5">
+        <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Son Guncelleme</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="kpiLastUpdate" class="text-base font-bold font-mono text-slate-200 tabular-nums">--:--:--</span>
+          <span id="kpiActiveTf" class="text-[10px] font-mono font-bold text-yellow-400 bg-yellow-400/10 px-1.5 py-0.5 rounded">15m</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SPLIT LAYOUT: ACTIVE SIGNALS (LEFT) & BASARI LISTESI (RIGHT) -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+      <!-- ACTIVE SIGNALS TABLE (8 COLS) -->
+      <section class="xl:col-span-8 bg-terminal-card border border-terminal-border rounded-xl overflow-hidden shadow-xl">
+        <div class="px-4 py-3.5 bg-terminal-panel/80 border-b border-terminal-border flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+            <h2 class="text-sm font-bold text-white tracking-wide">
+              AKTIF SINYALLER <span id="tableSubtitle" class="text-slate-400 font-normal font-mono text-xs">(Son 2 Mum | Yuksek Puana Gore Sirali)</span>
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="searchInput" type="text" placeholder="Coin ara (orn: BTC, SOL, PEPE)..." class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1 text-xs font-mono text-slate-200 placeholder-slate-500 focus:outline-none focus:border-yellow-400/60 w-44 sm:w-56" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800/90 text-[11px] font-mono uppercase text-slate-400 bg-slate-950/40">
+                <th class="py-2.5 px-3">#</th><th class="py-2.5 px-3">Borsa / Coin</th><th class="py-2.5 px-3">Sinyal</th><th class="py-2.5 px-3">Formasyon</th><th class="py-2.5 px-3">Mum</th>
+                <th class="py-2.5 px-3 text-right">Giris / Anlik</th><th class="py-2.5 px-3 text-right">Stop (SL)</th><th class="py-2.5 px-3 text-right">TP 1</th><th class="py-2.5 px-3 text-right">TP 2</th><th class="py-2.5 px-3 text-right">TP 3</th>
+                <th class="py-2.5 px-3 text-center">Hacim / DI</th><th class="py-2.5 px-3">🧲 Mıknatıs</th><th class="py-2.5 px-3">Tahmin</th><th class="py-2.5 px-3">Durum</th>
+              </tr>
+            </thead>
+            <tbody id="signalsTableBody" class="divide-y divide-slate-800/50 text-xs font-mono">
+              <tr>
+                <td colspan="14" class="py-12 text-center text-slate-500">
+                  Tarama baslatiliyor, Binance ve Bybit marjin pariteleri analiz ediliyor...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BASARI LISTESI / TP ACHIEVED (4 COLS) -->
+      <section class="xl:col-span-4 bg-terminal-card border border-emerald-500/30 rounded-xl overflow-hidden shadow-xl">
+        <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-950/50 to-terminal-panel border-b border-emerald-500/20 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h2 class="text-sm font-bold text-emerald-400 tracking-wide">
+              BASARI LISTESI <span class="text-xs font-mono text-emerald-300/70">(TP Olanlar)</span>
+            </h2>
+          </div>
+
+          <button id="clearHistoryBtn" type="button" class="text-[11px] font-mono text-slate-400 hover:text-rose-400 transition px-2 py-0.5 rounded border border-slate-800 hover:border-rose-500/30">
+            Temizle
+          </button>
+        </div>
+
+        <div class="p-3 bg-slate-950/30 border-b border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between font-mono">
+          <span>En az bir TP seviyesine ulasan sinyaller</span>
+          <span id="tpBadgeCount" class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">0 Basari</span>
+        </div>
+
+        <div id="successListContainer" class="max-h-[680px] overflow-y-auto divide-y divide-slate-800/60">
+          <div class="py-12 px-4 text-center text-xs font-mono text-slate-500">
+            Henuz TP hedefine ulasan sinyal kaydedilmedi. Sinyaller canli takip ediliyor...
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. AYARLAR — Fotoğraflardaki değerler STANDART (varsayılan) olarak tanımlı
+    //    Alan: [anahtar, etiket, tip(b/i/f/s/c), varsayılan, seçenekler, bayrak, ipucu]
+    //    bayrak: 'g' = sadece grafik/panel (tarayıcı sinyalini etkilemez), 'm' = ilgili MA tipine özel
+    // =========================================================================
+    const MT_TF_OPTS = ['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '1d'];
+    const SRC_OPTS_FC = ['Kapanış', 'Açılış', 'Yüksek', 'Düşük', 'HL2', 'HLC3', 'OHLC4'];
+    // [anahtar, etiket, tip(b/i/f/select/c), varsayılan, seçenekler, bayrak, ipucu]  — Pine LITE inputlarıyla birebir
+    const SCHEMA = [
+      { t: 'EMA Ayarları', open: true, f: [
+        ['ema_fast_len', 'EMA Hızlı Periyot', 'i', 8, null], ['ema_slow_len', 'EMA Yavaş Periyot', 'i', 21, null]] },
+      { t: 'Formasyon Ayarları', f: [
+        ['atrLen', 'ATR Periyodu', 'i', 14, null], ['srTolMul', 'Seviye Toleransı (ATR çarpanı)', 'f', 0.5, null], ['pivotLen', 'Pivot Uzunluğu', 'i', 10, null]] },
+      { t: 'Hacim Ayarları', open: true, f: [
+        ['vol_ma_len', 'Ortalama Hacim Periyodu', 'i', 21, null],
+        ['vol_mul', 'Min Hacim Çarpanı (x ort.)', 'f', 1, null, null, '1.0 = ortalama eşiti veya üzeri. 1.5 = %50 üzeri.'],
+        ['vp_lookback', 'Hacim Profili Lookback (bar)', 'i', 100, null], ['vp_rows', 'Hacim Profili Satır Sayısı', 'i', 10, null]] },
+      { t: 'SL / TP Ayarları', open: true, f: [
+        ['tpLookback', 'TP Hacim Lookback (bar)', 'i', 21, null], ['tpCount', 'Gösterilecek TP Sayısı', 'i', 10, null],
+        ['sl_offset', 'SL Ek Buffer (ATR çarpanı)', 'f', 0, null]] },
+      { t: 'Sinyal Görünürlüğü', open: true, f: [
+        ['sh_buy', 'BUY göster', 'b', true, null], ['sh_sell', 'SELL göster', 'b', true, null]] },
+      { t: 'DI Filtre', open: true, f: [
+        ['af_enable', 'DI+/DI- Filtresini Aç', 'b', true, null, null, 'Açık: BUY/SELL, DI+/DI- şartına göre çıkar.'],
+        ['af_len', 'DI Uzunluğu', 'i', 14, null],
+        ['af_maxWait', 'Bekleyen Sinyal Süresi (bar, 0 = sinyal geçerli olduğu sürece)', 'i', 0, null]] },
+      { t: 'Forecast (Tahmin)', open: true, f: [
+        ['fc_show', 'Tahmin Çizgisini Hesapla', 'b', true, null], ['fc_length', 'Evaluation Window', 'i', 50, null], ['fc_fcast', 'Forecast Window', 'i', 144, null],
+        ['fc_fmode', 'Forecast Mode', 'select', 'Dissimilarity', ['Similarity', 'Dissimilarity']],
+        ['fc_cmode', 'Forecast Construction', 'select', 'Cumulative', ['Cumulative', 'Mean', 'Linreg']],
+        ['fc_src', 'Forecast Source', 'select', 'Kapanış', SRC_OPTS_FC]] },
+      { t: '🧲 Mıknatıs (Mod A: Duvar + Likidasyon)', open: true, f: [
+        ['mag_show', 'Mıknatıs Bölgesini Hesapla', 'b', true, null],
+        ['mag_lookback', 'Lookback (bar)', 'i', 300, null], ['mag_rows', 'Fiyat Satır Sayısı (çözünürlük)', 'i', 60, null],
+        ['mag_wallMult', 'Duvar Eşiği (x ortalama satır hacmi)', 'f', 2, null], ['mag_liqMult', 'Likidasyon Eşiği (x ortalama)', 'f', 2, null],
+        ['mag_mmr', 'Bakım Marjini % (likidasyon tahmini)', 'f', 0.5, null],
+        ['mag_lev1', 'Kaldıraç 1', 'i', 10, null], ['mag_lev2', 'Kaldıraç 2', 'i', 25, null], ['mag_lev3', 'Kaldıraç 3', 'i', 50, null], ['mag_lev4', 'Kaldıraç 4', 'i', 100, null],
+        ['magOnly', 'Sinyal olmasa da Mıknatıs (olta) bölgesi olan coinleri de listele', 'b', false, null, null, 'Pine’daki Mıknatıs tarama tablosu mantığı: sinyal şartı aranmadan sadece Mıknatıs bölgesi olanlar da tabloya girer.']] },
+      { t: '⏱ Çoklu TF Mıknatıs Tarama (satıra tıklayınca açılır)', f: [
+        ['mt_tf1', 'Zaman Dilimi 1', 'select', '5m', MT_TF_OPTS], ['mt_tf2', 'Zaman Dilimi 2', 'select', '15m', MT_TF_OPTS],
+        ['mt_tf3', 'Zaman Dilimi 3', 'select', '1h', MT_TF_OPTS], ['mt_tf4', 'Zaman Dilimi 4', 'select', '4h', MT_TF_OPTS],
+        ['mt_tf5', 'Zaman Dilimi 5', 'select', '1d', MT_TF_OPTS]] },
+      { t: 'Tarayıcı Ayarları (HTML’e özel)', open: true, f: [
+        ['signalLookbackBars', 'Sinyal Kontrol Penceresi (son kaç kapanmış mum)', 'select', 2, [1, 2, 3, 5]]] }
+    ];
+    const DEFAULT_CONFIG = { timeframe: '15m' };
+    SCHEMA.forEach(g => g.f.forEach(([k, , , d]) => { DEFAULT_CONFIG[k] = d; }));
+
+    const TF_MAP = {
+      '1m':  { binance: '1m',  bybit: '1',   label: '1 Dakika' },
+      '3m':  { binance: '3m',  bybit: '3',   label: '3 Dakika' },
+      '5m':  { binance: '5m',  bybit: '5',   label: '5 Dakika' },
+      '15m': { binance: '15m', bybit: '15',  label: '15 Dakika' },
+      '30m': { binance: '30m', bybit: '30',  label: '30 Dakika' },
+      '1h':  { binance: '1h',  bybit: '60',  label: '1 Saat' },
+      '2h':  { binance: '2h',  bybit: '120', label: '2 Saat' },
+      '4h':  { binance: '4h',  bybit: '240', label: '4 Saat' },
+      '1d':  { binance: '1d',  bybit: 'D',   label: '1 Gun' }
+    };
+    const TF_SEC = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400 };
+    const TV_TF = { '60': '1h', '120': '2h', '240': '4h', 'D': '1d' };
+    const tvSec = s => TF_SEC[TV_TF[s] || '1h'];
+
+    const STORAGE_KEY_CONFIG  = 'anatolia1071_lite_cfg_v1';
+    const STORAGE_KEY_TRACKED = 'anatolia1071_lite_tracked_v1';
+    const STORAGE_KEY_SUCCESS = 'anatolia1071_lite_success_v1';
+
+    function loadConfig() {
+      try { return { ...DEFAULT_CONFIG, ...JSON.parse(localStorage.getItem(STORAGE_KEY_CONFIG) || '{}') }; }
+      catch { return { ...DEFAULT_CONFIG }; }
+    }
+    let CONFIG = loadConfig();
+    function saveConfig() { try { localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(CONFIG)); } catch {} renderConfigSummary(); }
+    const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch { return JSON.parse(d); } };
+
+    const STATE = {
+      allSignals: [], trackedSignals: lsGet(STORAGE_KEY_TRACKED, '{}'), successList: lsGet(STORAGE_KEY_SUCCESS, '[]'),
+      exchangeFilter: 'ALL', dirFilter: 'ALL', kindFilter: 'ALL', searchQuery: '', isScanning: false, autoRefresh: true, countdown: 60,
+      scannedCounts: { binance: 0, bybit: 0 }, expanded: {}, stopCount: 0, mtfMag: {}
+    };
+    function savePersistence() {
+      try { localStorage.setItem(STORAGE_KEY_TRACKED, JSON.stringify(STATE.trackedSignals)); localStorage.setItem(STORAGE_KEY_SUCCESS, JSON.stringify(STATE.successList)); } catch {}
+    }
+
+    // =========================================================================
+    // 2. ANATOLIA 1071 V.8 LITE — PINE SCRIPT v6 MOTORU (JS PORTU)
+    //    EMA kesişimi + mum formasyonu + hacim + DI filtresi + SL/TP + Forecast + Mıknatıs (LITE)
+    // =========================================================================
+    const isN = Number.isFinite;
+    const nz = (v, d = 0) => (isN(v) ? v : d);
+
+    function formatPrice(val) {
+      if (val === null || val === undefined || !isN(val)) return '-';
+      const a = Math.abs(val);
+      if (a >= 1000) return val.toFixed(2);
+      if (a >= 10) return val.toFixed(3);
+      if (a >= 1) return val.toFixed(4);
+      if (a >= 0.01) return val.toFixed(5);
+      return val.toFixed(7);
+    }
+
+    // ---------- TA yardımcıları (Pine ta.* karşılıkları) ----------
+    function emaA(src, len) {                       // ta.ema: ilk değerle başlar
+      const a = 2 / (len + 1), o = new Array(src.length).fill(NaN);
+      let p = NaN;
+      for (let i = 0; i < src.length; i++) {
+        const v = src[i];
+        if (!isN(v)) { o[i] = p; continue; }
+        p = isN(p) ? a * v + (1 - a) * p : v;
+        o[i] = p;
+      }
+      return o;
+    }
+    function smaA(src, len) {
+      const n = src.length, o = new Array(n).fill(NaN);
+      for (let i = len - 1; i < n; i++) {
+        let s = 0, ok = true;
+        for (let j = i - len + 1; j <= i; j++) { const v = src[j]; if (!isN(v)) { ok = false; break; } s += v; }
+        if (ok) o[i] = s / len;
+      }
+      return o;
+    }
+    function rmaA(src, length) {                    // ta.rma (SMA tohumlu)
+      const rma = new Array(src.length).fill(NaN);
+      let sum = 0, count = 0;
+      for (let i = 0; i < src.length; i++) {
+        const v = src[i];
+        if (!isN(v)) continue;
+        if (count < length) { sum += v; count++; if (count === length) rma[i] = sum / length; }
+        else rma[i] = (rma[i - 1] * (length - 1) + v) / length;
+      }
+      return rma;
+    }
+    function trA(h, l, c) {                         // ta.tr(true)
+      return h.map((x, i) => i === 0 ? x - l[i] : Math.max(x - l[i], Math.abs(x - c[i - 1]), Math.abs(l[i] - c[i - 1])));
+    }
+    function afDI(h, l, c, len) {                   // BeikabuOyaji DI (DI filtresi)
+      const n = c.length, p = new Array(n).fill(0), m = new Array(n).fill(0);
+      let sTR = 0, sP = 0, sM = 0;
+      for (let i = 0; i < n; i++) {
+        const pc = i > 0 ? c[i - 1] : c[i], ph = i > 0 ? h[i - 1] : h[i], pl = i > 0 ? l[i - 1] : l[i];
+        const tr = Math.max(h[i] - l[i], Math.abs(h[i] - pc), Math.abs(l[i] - pc));
+        const dp = (h[i] - ph > pl - l[i]) ? Math.max(h[i] - ph, 0) : 0;
+        const dm = (pl - l[i] > h[i] - ph) ? Math.max(pl - l[i], 0) : 0;
+        sTR = sTR - sTR / len + tr; sP = sP - sP / len + dp; sM = sM - sM / len + dm;
+        p[i] = sTR === 0 ? 0 : sP / sTR * 100; m[i] = sTR === 0 ? 0 : sM / sTR * 100;
+      }
+      return { p, m };
+    }
+    function pivHighA(h, L) {
+      const n = h.length, o = new Array(n).fill(NaN);
+      for (let i = 2 * L; i < n; i++) {
+        const p = i - L; let ok = true;
+        for (let j = p - L; j <= p + L && ok; j++) { if (j === p) continue; if (j < p ? h[j] > h[p] : h[j] >= h[p]) ok = false; }
+        if (ok) o[i] = h[p];
+      }
+      return o;
+    }
+    function pivLowA(l, L) {
+      const n = l.length, o = new Array(n).fill(NaN);
+      for (let i = 2 * L; i < n; i++) {
+        const p = i - L; let ok = true;
+        for (let j = p - L; j <= p + L && ok; j++) { if (j === p) continue; if (j < p ? l[j] < l[p] : l[j] <= l[p]) ok = false; }
+        if (ok) o[i] = l[p];
+      }
+      return o;
+    }
+    function highestA(a, len) {
+      const o = new Array(a.length).fill(NaN);
+      for (let i = len - 1; i < a.length; i++) { let m = -Infinity; for (let j = i - len + 1; j <= i; j++) m = Math.max(m, a[j]); o[i] = m; }
+      return o;
+    }
+    const crossUp = (a, b, i) => i > 0 && a[i] > b[i] && a[i - 1] <= b[i - 1];
+    const crossDn = (a, b, i) => i > 0 && a[i] < b[i] && a[i - 1] >= b[i - 1];
+
+    // ---------- Hacim profili (VAL / VAH / POC) ----------
+    function vpAt(D, i, lookback, rows) {
+      if (i < lookback - 1) return null;
+      let hi = -Infinity, lo = Infinity;
+      for (let j = i - lookback + 1; j <= i; j++) { hi = Math.max(hi, D.h[j]); lo = Math.min(lo, D.l[j]); }
+      if (!(hi > lo)) return null;
+      const rs = (hi - lo) / rows, arr = new Array(rows).fill(0);
+      for (let k = 0; k < lookback; k++) {
+        const j = i - k, m = (D.h[j] + D.l[j]) / 2;
+        let idx = Math.floor((m - lo) / rs); idx = Math.max(0, Math.min(idx, rows - 1));
+        arr[idx] += D.v[j];
+      }
+      const maxV = Math.max(...arr), poc = arr.indexOf(maxV), target = arr.reduce((a, b) => a + b, 0) * 0.7;
+      let va = maxV, vah = poc, val = poc;
+      while (va < target) {
+        const up = vah + 1 < rows ? arr[vah + 1] : 0, dn = val - 1 >= 0 ? arr[val - 1] : 0;
+        if (up >= dn && vah + 1 < rows) { vah++; va += up; }
+        else if (val - 1 >= 0) { val--; va += dn; }
+        else break;
+      }
+      return { vah: lo + (vah + 1) * rs, val: lo + val * rs, poc: lo + (poc + 0.5) * rs };
+    }
+
+    // ---------- TP toplama (f_collectTPs) ----------
+    function collectTPs(D, i, lookback, count, entry, dir, atr) {
+      const pr = [], vo = [];
+      for (let k = 1; k <= lookback; k++) {
+        const j = i - k; if (j < 0) break;
+        const p = dir === 1 ? D.h[j] : D.l[j];
+        if ((dir === 1 && p > entry) || (dir === -1 && p < entry)) { pr.push(p); vo.push(D.v[j]); }
+      }
+      const res = [], used = new Array(pr.length).fill(false), picks = Math.min(count, pr.length);
+      for (let k = 0; k < picks; k++) {
+        let mv = -1, mi = -1;
+        for (let j = 0; j < pr.length; j++) if (!used[j] && vo[j] > mv) { mv = vo[j]; mi = j; }
+        if (mi >= 0) { used[mi] = true; res.push(pr[mi]); }
+      }
+      const needed = count - res.length;
+      if (needed > 0 && atr > 0) {
+        let startK = 1;
+        if (res.length) {
+          const far = dir === 1 ? Math.max(...res) : Math.min(...res);
+          startK = Math.floor(Math.abs(far - entry) / (atr * 1.5)) + 1;
+        }
+        for (let k = startK; k < startK + needed; k++) res.push(dir === 1 ? entry + atr * k * 1.5 : entry - atr * k * 1.5);
+      }
+      res.sort((a, b) => dir === 1 ? a - b : b - a);
+      return res;
+    }
+
+    // ---------- 🧲 Mıknatıs (Mod A: Duvar + Likidasyon) — Pine f_tfScan / Mıknatıs bölgesi portu ----------
+    function fmtMagUsd(v) {
+      if (!isN(v)) return '$0';
+      return v >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : '$' + (v / 1e3).toFixed(2) + 'K';
+    }
+    function magnetScan(K, cfg) {
+      const idx = K.length - 1, LB = cfg.mag_lookback, rows = cfg.mag_rows;
+      if (!K.length || idx < LB) return null;
+      let hiR = -Infinity, loR = Infinity;
+      for (let j = idx - LB + 1; j <= idx; j++) { hiR = Math.max(hiR, K[j].high); loR = Math.min(loR, K[j].low); }
+      if (!(hiR > loR)) return null;
+      const pad = (hiR - loR) * 0.25, top = hiR + pad, bot = loR - pad, rs = (top - bot) / rows;
+      const rowOf = p => (p >= bot && p < top) ? Math.max(0, Math.min(Math.floor((p - bot) / rs), rows - 1)) : -1;
+      const levs = [cfg.mag_lev1, cfg.mag_lev2, cfg.mag_lev3, cfg.mag_lev4], mmr = cfg.mag_mmr / 100;
+      const wall = new Array(rows).fill(0), liq = new Array(rows).fill(0);
+      let runLow = NaN, runHigh = NaN;
+      for (let i = 0; i < LB; i++) {
+        const k = K[idx - i];
+        if (!isN(k.close) || !isN(k.volume)) continue;
+        const wr = rowOf((k.high + k.low) / 2);
+        if (wr >= 0) wall[wr] += k.volume;
+        for (const lv of levs) {
+          const dist = 1 / lv - mmr; if (dist <= 0) continue;
+          const w = k.volume / (levs.length * 2);
+          const liqLong = k.close * (1 - dist);
+          if (!isN(runLow) || runLow > liqLong) { const r = rowOf(liqLong); if (r >= 0) liq[r] += w; }
+          const liqShort = k.close * (1 + dist);
+          if (!isN(runHigh) || runHigh < liqShort) { const r = rowOf(liqShort); if (r >= 0) liq[r] += w; }
+        }
+        runLow = isN(runLow) ? Math.min(runLow, k.low) : k.low;
+        runHigh = isN(runHigh) ? Math.max(runHigh, k.high) : k.high;
+      }
+      const wAvg = wall.reduce((a, b) => a + b, 0) / rows, lAvg = liq.reduce((a, b) => a + b, 0) / rows;
+      const price = K[idx].close;
+      let bestUp = 0, bestDn = 0, biUp = -1, biDn = -1;
+      for (let r = 0; r < rows; r++) {
+        const wR = wAvg > 0 ? wall[r] / wAvg : 0, lR = lAvg > 0 ? liq[r] / lAvg : 0;
+        if (wall[r] > 0 && liq[r] > 0 && wR >= cfg.mag_wallMult && lR >= cfg.mag_liqMult) {
+          const sc = wR + lR, rMid = bot + (r + 0.5) * rs;
+          if (rMid > price && sc > bestUp) { bestUp = sc; biUp = r; }
+          if (rMid < price && sc > bestDn) { bestDn = sc; biDn = r; }
+        }
+      }
+      const mk = bi => {
+        if (bi < 0) return null;
+        const lo = bot + bi * rs, hi = lo + rs, mid = (lo + hi) / 2;
+        return { lo, hi, mid, usd: (wall[bi] + liq[bi]) * mid, wallX: wall[bi] / Math.max(wAvg, 1e-10), liqX: liq[bi] / Math.max(lAvg, 1e-10),
+          distPct: (mid - price) / price * 100, inZone: price >= lo && price <= hi };
+      };
+      return { up: mk(biUp), dn: mk(biDn), price };
+    }
+
+    // ---------- Ana sinyal motoru (ANATOLIA 1071 V.8 LITE) ----------
+    function analyze(D, cfg) {
+      const { o, h, l, c, v, t } = D, n = c.length;
+      const e8 = emaA(c, cfg.ema_fast_len), e21 = emaA(c, cfg.ema_slow_len), e20 = emaA(c, 20);
+      const tr1 = trA(h, l, c), atr = rmaA(tr1, cfg.atrLen), atr14 = cfg.atrLen === 14 ? atr : rmaA(tr1, 14);
+      const volMA = smaA(v, cfg.vol_ma_len), phA = pivHighA(h, cfg.pivotLen), plA = pivLowA(l, cfg.pivotLen);
+      const af = afDI(h, l, c, cfg.af_len), hi10 = highestA(h, 10);
+      let mode = null, last = null, nearRes = NaN, nearSup = NaN;
+      let pB = false, pS = false, pBi = 0, pSi = 0, pBp = '', pSp = '';
+      let cur = null;
+      const events = [];
+
+      for (let i = 0; i < n; i++) {
+        if (crossUp(e8, e21, i)) mode = 'LONG';
+        if (crossDn(e8, e21, i)) mode = 'SHORT';
+        if (isN(phA[i])) nearRes = phA[i];
+        if (isN(plA[i])) nearSup = plA[i];
+        const tol = cfg.srTolMul * atr[i], A = atr[i];
+        const nearResistance = isN(nearRes) && Math.abs(c[i] - nearRes) < tol;
+        const nearSupport = isN(nearSup) && Math.abs(c[i] - nearSup) < tol;
+        const volOK = v[i] >= volMA[i] * cfg.vol_mul;
+
+        let buyRaw = false, sellRaw = false, buyPat = 'Momentum', sellPat = 'Momentum';
+        if (i >= 2) {
+          const body = Math.abs(c[i] - o[i]), uw = h[i] - Math.max(o[i], c[i]), lw = Math.min(o[i], c[i]) - l[i], rg = h[i] - l[i];
+          const bu = c[i] > o[i], be = c[i] < o[i];
+          const b1 = Math.abs(c[i - 1] - o[i - 1]), uw1 = h[i - 1] - Math.max(o[i - 1], c[i - 1]), lw1 = Math.min(o[i - 1], c[i - 1]) - l[i - 1];
+          const bu1 = c[i - 1] > o[i - 1], be1 = c[i - 1] < o[i - 1];
+          const b2 = Math.abs(c[i - 2] - o[i - 2]), bu2 = c[i - 2] > o[i - 2], rg2 = h[i - 2] - l[i - 2];
+          const bullEngulf = be1 && bu && o[i] <= c[i - 1] && c[i] >= o[i - 1] && body > b1;
+          const bullEngulfBO = bullEngulf && isN(nearRes) && c[i] > nearRes;
+          const morningStar = !bu2 && b1 < b2 * 0.35 && bu && c[i] > (o[i - 2] + c[i - 2]) / 2 && body > A * 0.5;
+          const retestBull = isN(nearRes) && c[i - 1] <= nearRes + tol && c[i - 1] >= nearRes - tol && bu && body > A * 0.4;
+          const hammer = lw >= body * 2 && uw <= body * 0.5 && nearSupport;
+          const inside = h[i - 1] <= h[i - 2] && l[i - 1] >= l[i - 2];
+          const insideBull = inside && c[i] > h[i - 1];
+          const strongBull = bu && body > rg * 0.6 && c[i] > e20[i] && body > A * 0.5;
+          const pinBull = lw1 >= b1 * 2 && bu;
+          const dojiBull = b2 < rg2 * 0.3 && bu1 && bu && body > b1;
+          const momBull = bu1 && bu && body > b1 * 1.5;
+          const bearEngulf = bu1 && be && o[i] >= c[i - 1] && c[i] <= o[i - 1] && body > b1;
+          const bearEngulfRes = bearEngulf && nearResistance;
+          const eveningStar = bu2 && b1 < b2 * 0.35 && be && c[i] < (o[i - 2] + c[i - 2]) / 2 && body > A * 0.5;
+          const fakeBO = isN(nearRes) && h[i] > nearRes && c[i] < nearRes && be && uw > body * 1.5;
+          const shootStar = uw >= body * 2 && lw <= body * 0.5 && nearResistance;
+          const insideBear = inside && c[i] < l[i - 1];
+          const liqSweep = isN(hi10[i - 1]) && h[i] > hi10[i - 1] && c[i] < o[i - 1] && be && uw > body;
+          const pinBear = uw1 >= b1 * 2 && be;
+          const dojiBear = b2 < rg2 * 0.3 && be1 && be && body > b1;
+          const momBear = be1 && be && body > b1 * 1.5;
+          const confBearEngulf = bu1 && be && o[i] >= c[i - 1] && c[i] <= o[i - 1];
+          buyRaw = mode === 'LONG' && volOK && (bullEngulfBO || morningStar || retestBull || hammer || insideBull || strongBull || pinBull || dojiBull || momBull);
+          sellRaw = mode === 'SHORT' && volOK && (bearEngulfRes || eveningStar || fakeBO || shootStar || insideBear || liqSweep || pinBear || dojiBear || momBear || confBearEngulf);
+          buyPat = bullEngulfBO ? 'Engulf+BO' : morningStar ? 'Morning Star' : retestBull ? 'Retest+Bounce' : hammer ? 'Hammer'
+            : insideBull ? 'Inside Bar' : strongBull ? 'Strong Cont.' : pinBull ? 'Pin Confirm' : dojiBull ? 'Doji Confirm' : 'Momentum';
+          sellPat = bearEngulfRes ? 'Engulf Res' : eveningStar ? 'Evening Star' : fakeBO ? 'Fake BO' : shootStar ? 'Shooting Star'
+            : insideBear ? 'Inside Bar' : liqSweep ? 'Liq. Sweep' : pinBear ? 'Pin Confirm' : dojiBear ? 'Doji Confirm'
+            : confBearEngulf ? 'Engulf Conf' : 'Momentum';
+        }
+
+        // DI+/DI- filtresi (bekleyen sinyal mantığı)
+        let buySig = buyRaw, sellSig = sellRaw, bP = buyPat, sP = sellPat;
+        if (cfg.af_enable) {
+          buySig = false; sellSig = false;
+          if (sellRaw) pB = false;
+          if (buyRaw) pS = false;
+          if (buyRaw && last !== 'BUY') {
+            if (af.p[i] > af.m[i]) { buySig = true; pB = false; } else { pB = true; pBi = i; pBp = buyPat; }
+          } else if (pB) {
+            if (mode !== 'LONG' || (cfg.af_maxWait > 0 && i - pBi > cfg.af_maxWait)) pB = false;
+            else if (af.p[i] > af.m[i]) { buySig = true; bP = pBp; pB = false; }
+          }
+          if (sellRaw && last !== 'SELL') {
+            if (af.m[i] > af.p[i]) { sellSig = true; pS = false; } else { pS = true; pSi = i; pSp = sellPat; }
+          } else if (pS) {
+            if (mode !== 'SHORT' || (cfg.af_maxWait > 0 && i - pSi > cfg.af_maxWait)) pS = false;
+            else if (af.m[i] > af.p[i]) { sellSig = true; sP = pSp; pS = false; }
+          }
+        }
+        const buyFinal = buySig && last !== 'BUY', sellFinal = sellSig && last !== 'SELL';
+        if (buyFinal) last = 'BUY';
+        if (sellFinal) last = 'SELL';
+
+        // Sinyal: giriş / SL (STOP · VAL+STOP! · VAH+STOP!) / hacim bazlı TP / POC-VAH-VAL
+        if (buyFinal || sellFinal) {
+          const dir = buyFinal ? 1 : -1;
+          let base;
+          if (dir === 1) { base = l[i - 1]; for (let k = 2; k <= 16; k++) base = Math.min(base, l[i - k]); base -= cfg.sl_offset * A; }
+          else { base = h[i - 1]; for (let k = 2; k <= 16; k++) base = Math.max(base, h[i - k]); base += cfg.sl_offset * A; }
+          const vp = vpAt(D, i, cfg.vp_lookback, cfg.vp_rows);
+          let sl = base, slTxt = 'STOP';
+          if (vp) {
+            if (dir === 1 && vp.val < base) { sl = vp.val - cfg.sl_offset * A; slTxt = 'VAL+STOP!'; }
+            if (dir === -1 && vp.vah > base) { sl = vp.vah + cfg.sl_offset * A; slTxt = 'VAH+STOP!'; }
+          }
+          cur = { dir, i, time: t[i], pat: dir === 1 ? bP : sP, entry: c[i], sl, slTxt,
+            tps: collectTPs(D, i, cfg.tpLookback, cfg.tpCount, c[i], dir, atr14[i]),
+            poc: vp ? vp.poc : NaN, vah: vp ? vp.vah : NaN, val: vp ? vp.val : NaN, tpHit: [], slHit: false, active: true };
+          events.push({ kind: dir === 1 ? 'BUY' : 'SELL', dir, i, base: cur, visible: dir === 1 ? cfg.sh_buy : cfg.sh_sell });
+        }
+        // İşlem takibi (sinyal barı dahil)
+        if (cur && cur.active) {
+          cur.tps.forEach((tp, k) => { if (!cur.tpHit[k] && (cur.dir === 1 ? h[i] >= tp : l[i] <= tp)) cur.tpHit[k] = true; });
+          if (!cur.slHit && (cur.dir === 1 ? l[i] <= cur.sl : h[i] >= cur.sl)) { cur.slHit = true; cur.active = false; }
+          if (cur.active && cur.tps.every((_, k) => cur.tpHit[k])) cur.active = false;
+        }
+      }
+      return { events, n, diP: af.p[n - 1], diM: af.m[n - 1], mode, lastSig: last, volMA };
+    }
+
+    // ---------- Forecast (Tahmin) çizgisi ----------
+    function calcForecast(klines, cfg) {
+      const L = cfg.fc_length, F = cfg.fc_fcast;
+      const sel = { 'Kapanış': k => k.close, 'Açılış': k => k.open, 'Yüksek': k => k.high, 'Düşük': k => k.low,
+        'HL2': k => (k.high + k.low) / 2, 'HLC3': k => (k.high + k.low + k.close) / 3, 'OHLC4': k => (k.open + k.high + k.low + k.close) / 4 }[cfg.fc_src] || (k => k.close);
+      const S = klines.map(sel), N = S.length, total = F * 2 + L;
+      if (N < total + 2 || F < 3) return null;
+      const A = []; for (let j = 0; j <= total; j++) A.push(S[N - 1 - j]);
+      const mean = x => x.reduce((a, b) => a + b, 0) / x.length;
+      const a = A.slice(0, F - 1), ma = mean(a);
+      const sa = Math.sqrt(mean(a.map(x => (x - ma) ** 2)));
+      let val = NaN, k = 0;
+      for (let i = 0; i < L; i++) {
+        const b = A.slice(F + i, F * 2 + i - 1), mb = mean(b);
+        let cov = 0, vb = 0; for (let q = 0; q < a.length; q++) { cov += (a[q] - ma) * (b[q] - mb); vb += (b[q] - mb) ** 2; }
+        cov /= a.length; const r = cov / (sa * Math.sqrt(vb / b.length));
+        if (cfg.fc_fmode === 'Similarity') val = r >= nz(val, r) ? r : val; else val = r <= nz(val, r) ? r : val;
+        k = val === r ? i : k;
+      }
+      const d = j => S[N - 1 - j] - S[N - 2 - j];
+      let cur = S[N - 1], alpha = 0, beta = 0;
+      if (cfg.fc_cmode === 'Linreg') {
+        const la = A.slice(0, F), lx = la.map((_, j) => N - 1 - j), mx = mean(lx), my = mean(la);
+        let cv = 0, vr = 0; la.forEach((y, j) => { cv += (y - my) * (lx[j] - mx); vr += (lx[j] - mx) ** 2; });
+        alpha = cv / vr; beta = my - alpha * mx;
+      }
+      for (let i = 0; i < F; i++) {
+        const e = d(F + k + F - i - 1);
+        if (cfg.fc_cmode === 'Mean') cur = ma + e;
+        else if (cfg.fc_cmode === 'Linreg') cur = alpha * (N - 1 + i + 1) + beta + e;
+        else cur += e;
+      }
+      const lastP = S[N - 1];
+      return { end: cur, pct: (cur / lastP - 1) * 100, k, r: val, bars: F };
+    }
+
+    // ---------- Piyasa taraması için tek sembol değerlendirmesi ----------
+    async function evaluateSymbol(exchange, symbol, klines) {
+      const closedBars = klines.slice(0, -1);
+      if (closedBars.length < 150) return null;
+      const D = { o: closedBars.map(k => k.open), h: closedBars.map(k => k.high), l: closedBars.map(k => k.low),
+        c: closedBars.map(k => k.close), v: closedBars.map(k => k.volume), t: closedBars.map(k => k.time) };
+      const res = analyze(D, CONFIG);
+      const n = res.n, N = CONFIG.signalLookbackBars;
+      const cand = res.events.filter(e => e.visible && (n - 1 - e.i) < N && e.base);
+      const live = klines[klines.length - 1].close;
+      const mag = CONFIG.mag_show ? magnetScan(klines, CONFIG) : null;
+      const hasMag = !!(mag && (mag.up || mag.dn));
+      if (!cand.length && !(CONFIG.magOnly && hasMag)) return null;
+      const fc = CONFIG.fc_show ? calcForecast(klines, CONFIG) : null;
+      const common = { exchange, symbol, timeframe: CONFIG.timeframe, currentPrice: live, forecast: fc, mag,
+        diP: res.diP, diM: res.diM, emaMode: res.mode };
+      if (!cand.length) {
+        const vi = n - 1;
+        return { ...common, id: `${exchange}_${symbol}_${CONFIG.timeframe}_MAG`, noSignal: true, direction: '—', kind: 'MIKNATIS', pattern: '—',
+          barsAgo: null, baseBarsAgo: null, candleTime: D.t[vi], entryPrice: live, sl: NaN, slTxt: '', tps: [], tpHits: 0, slHit: false,
+          poc: NaN, vah: NaN, val: NaN, volRatio: Number((D.v[vi] / res.volMA[vi] || 0).toFixed(2)) };
+      }
+      cand.sort((a, b) => b.i - a.i);
+      const ev = cand[0], b = ev.base, idx = ev.i;
+      return { ...common,
+        id: `${exchange}_${symbol}_${CONFIG.timeframe}_${b.time}_${b.dir === 1 ? 'LONG' : 'SHORT'}`,
+        direction: b.dir === 1 ? 'LONG' : 'SHORT', kind: ev.kind, pattern: b.pat,
+        barsAgo: n - 1 - ev.i, baseBarsAgo: n - 1 - b.i, candleTime: D.t[idx],
+        entryPrice: b.entry, sl: b.sl, slTxt: b.slTxt, tps: b.tps, tpHits: b.tpHit.filter(Boolean).length, slHit: b.slHit,
+        poc: b.poc, vah: b.vah, val: b.val, volRatio: Number((D.v[idx] / res.volMA[idx] || 0).toFixed(2)) };
+    }
+
+    // =========================================================================
+    // 3. BORSA API (BINANCE FUTURES & BYBIT LINEAR)
+    // =========================================================================
+    const $ = id => document.getElementById(id);
+    const klineLimit = () => Math.min(1000, Math.max(420, CONFIG.fc_fcast * 2 + CONFIG.fc_length + 60, CONFIG.mag_lookback + 60));
+    async function fetchBinanceSymbols() {
+      const res = await fetch('https://fapi.binance.com/fapi/v1/exchangeInfo');
+      if (!res.ok) throw new Error('Binance exchangeInfo hatasi');
+      const data = await res.json();
+      return data.symbols.filter(s => s.contractType === 'PERPETUAL' && s.quoteAsset === 'USDT' && s.status === 'TRADING').map(s => s.symbol);
+    }
+    async function fetchBybitSymbols() {
+      const res = await fetch('https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000');
+      if (!res.ok) throw new Error('Bybit instruments hatasi');
+      const data = await res.json();
+      return (data?.result?.list || []).filter(s => s.quoteCoin === 'USDT' && s.status === 'Trading' && s.contractType === 'LinearPerpetual').map(s => s.symbol);
+    }
+    async function fetchKlines(exchange, symbol, tfKey, limit) {
+      const m = TF_MAP[tfKey] || TF_MAP['15m'];
+      if (exchange === 'BINANCE') {
+        const res = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${symbol}&interval=${m.binance}&limit=${limit}`);
+        if (!res.ok) return null;
+        return (await res.json()).map(r => ({ time: +r[0], open: +r[1], high: +r[2], low: +r[3], close: +r[4], volume: +r[5] }));
+      }
+      const res = await fetch(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${symbol}&interval=${m.bybit}&limit=${limit}`);
+      if (!res.ok) return null;
+      const list = (await res.json())?.result?.list || [];
+      return list.reverse().map(r => ({ time: +r[0], open: +r[1], high: +r[2], low: +r[3], close: +r[4], volume: +r[5] }));
+    }
+    async function fetchLiveTickers() {
+      const priceMap = { BINANCE: {}, BYBIT: {} };
+      try {
+        const [bRes, yRes] = await Promise.allSettled([fetch('https://fapi.binance.com/fapi/v1/ticker/price'), fetch('https://api.bybit.com/v5/market/tickers?category=linear')]);
+        if (bRes.status === 'fulfilled' && bRes.value.ok) (await bRes.value.json()).forEach(i => { priceMap.BINANCE[i.symbol] = parseFloat(i.price); });
+        if (yRes.status === 'fulfilled' && yRes.value.ok) ((await yRes.value.json())?.result?.list || []).forEach(i => { priceMap.BYBIT[i.symbol] = parseFloat(i.lastPrice); });
+      } catch (e) { console.warn('Ticker hatasi:', e); }
+      return priceMap;
+    }
+
+    // =========================================================================
+    // 4. TP / STOP TAKİBİ ve BAŞARI LİSTESİ
+    // =========================================================================
+    function tpHitCount(item, price) {
+      return item.direction === 'LONG' ? item.tps.filter(tp => price >= tp).length : item.tps.filter(tp => price <= tp).length;
+    }
+    function updateTPTracking(newSignals, livePriceMap) {
+      newSignals.forEach(sig => {
+        if (sig.noSignal) return;
+        if (!STATE.trackedSignals[sig.id]) STATE.trackedSignals[sig.id] = { ...sig, maxHit: sig.tpHits, createdAt: Date.now() };
+        else { const t = STATE.trackedSignals[sig.id]; t.currentPrice = sig.currentPrice; t.kind = sig.kind; t.maxHit = Math.max(t.maxHit || 0, sig.tpHits); }
+      });
+      const now = Date.now();
+      Object.keys(STATE.trackedSignals).forEach(id => {
+        const it = STATE.trackedSignals[id];
+        if (now - it.createdAt > 24 * 3600 * 1000) { delete STATE.trackedSignals[id]; return; }
+        const price = livePriceMap[it.exchange]?.[it.symbol] || it.currentPrice;
+        if (!price) return;
+        it.currentPrice = price;
+        it.maxHit = Math.max(it.maxHit || 0, tpHitCount(it, price));
+        if (it.maxHit >= 1) {
+          const tpPrice = it.tps[it.maxHit - 1];
+          const profit = it.direction === 'LONG' ? (tpPrice - it.entryPrice) / it.entryPrice * 100 : (it.entryPrice - tpPrice) / it.entryPrice * 100;
+          const ex = STATE.successList.find(s => s.id === id);
+          if (!ex) {
+            STATE.successList.unshift({ id, exchange: it.exchange, symbol: it.symbol, timeframe: it.timeframe, direction: it.direction, kind: it.kind,
+              entryPrice: it.entryPrice, tpPrice, hitLevel: `TP ${it.maxHit}`, hitN: it.maxHit, profitPct: Number(profit.toFixed(2)),
+              hitTime: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) });
+            if (STATE.successList.length > 100) STATE.successList.pop();
+          } else if (it.maxHit > ex.hitN) { ex.hitN = it.maxHit; ex.hitLevel = `TP ${it.maxHit}`; ex.tpPrice = tpPrice; ex.profitPct = Number(profit.toFixed(2)); }
+        }
+        const stopped = it.direction === 'LONG' ? price <= it.sl : price >= it.sl;
+        if (stopped) { if (it.maxHit < 1) STATE.stopCount++; delete STATE.trackedSignals[id]; }
+      });
+      savePersistence();
+    }
+
+    // =========================================================================
+    // 5. TARAMA
+    // =========================================================================
+    async function runFullMarketScan() {
+      if (STATE.isScanning) return;
+      STATE.isScanning = true;
+      const scanBtn = $('manualScanBtn'), scanIcon = $('scanIcon'), pc = $('progressContainer'), ps = $('progressStatus'), pn = $('progressCount'), pb = $('progressBar');
+      scanBtn.disabled = true; scanBtn.classList.add('opacity-70'); scanIcon.classList.add('animate-spin');
+      pc.classList.remove('hidden'); pb.style.width = '5%';
+      ps.textContent = `Binance & Bybit pariteleri (${CONFIG.timeframe}) cekiliyor...`;
+      try {
+        const [bs, ys, live] = await Promise.all([fetchBinanceSymbols().catch(() => []), fetchBybitSymbols().catch(() => []), fetchLiveTickers()]);
+        STATE.scannedCounts = { binance: bs.length, bybit: ys.length };
+        const tasks = [...bs.map(s => ({ exchange: 'BINANCE', symbol: s })), ...ys.map(s => ({ exchange: 'BYBIT', symbol: s }))];
+        const total = tasks.length, found = []; let done = 0, cursor = 0;
+        ps.textContent = `[${CONFIG.timeframe}] Anatolia 1071 V.8 LITE analizi yapiliyor...`;
+        const limit = klineLimit();
+        async function worker() {
+          while (cursor < total) {
+            const task = tasks[cursor++];
+            try {
+              const k = await fetchKlines(task.exchange, task.symbol, CONFIG.timeframe, limit);
+              if (k && k.length) { const sig = await evaluateSymbol(task.exchange, task.symbol, k); if (sig) found.push(sig); }
+            } catch (e) { /* gecici hata */ }
+            finally { done++; if (done % 15 === 0 || done === total) { pb.style.width = `${Math.round(done / total * 100)}%`; pn.textContent = `${done} / ${total}`; } }
+          }
+        }
+        await Promise.all(Array.from({ length: 22 }, () => worker()));
+        found.sort((a, b) => (!!a.noSignal - !!b.noSignal) || ((a.barsAgo || 0) - (b.barsAgo || 0)) || a.symbol.localeCompare(b.symbol));
+        STATE.allSignals = found;
+        updateTPTracking(found, live);
+        renderDashboard();
+        $('kpiLastUpdate').textContent = new Date().toLocaleTimeString('tr-TR');
+        $('kpiActiveTf').textContent = CONFIG.timeframe;
+      } catch (err) {
+        console.error('Tarama hatasi:', err);
+        ps.textContent = 'Baglanti hatasi olustu, sonraki periyotta tekrar denenecek.';
+      } finally {
+        STATE.isScanning = false; STATE.countdown = 60;
+        scanBtn.disabled = false; scanBtn.classList.remove('opacity-70'); scanIcon.classList.remove('animate-spin');
+        setTimeout(() => pc.classList.add('hidden'), 1200);
+      }
+    }
+
+    // =========================================================================
+    // 6. ARAYÜZ
+    // =========================================================================
+    function getFilteredSignals() {
+      return STATE.allSignals.filter(s => {
+        const zin = s.mag && ((s.mag.up && s.mag.up.inZone) || (s.mag.dn && s.mag.dn.inZone));
+        if (STATE.kindFilter === 'FRESH' && (s.noSignal || s.barsAgo !== 0)) return false;
+        if (STATE.kindFilter === 'MAG' && !(s.mag && (s.mag.up || s.mag.dn))) return false;
+        if (STATE.kindFilter === 'MAGIN' && !zin) return false;
+        if (STATE.exchangeFilter !== 'ALL' && s.exchange !== STATE.exchangeFilter) return false;
+        if (STATE.dirFilter !== 'ALL' && s.direction !== STATE.dirFilter) return false;
+        if (STATE.searchQuery && !s.symbol.toLowerCase().includes(STATE.searchQuery.toLowerCase())) return false;
+        return true;
+      });
+    }
+    function kindBadge(s) {
+      if (s.noSignal) return '<span class="px-2 py-0.5 rounded font-bold text-[11px] bg-amber-500/15 text-amber-300 border border-amber-500/40">🧲 MIKNATIS</span>';
+      const L = s.direction === 'LONG';
+      return `<span class="px-2 py-0.5 rounded font-bold text-[11px] ${L ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'}">${L ? '▲' : '▼'} ${s.kind}</span>`;
+    }
+    function fcBadge(s) {
+      const f = s.forecast; if (!f) return '<span class="text-slate-600">-</span>';
+      const up = f.pct >= 0, agree = s.noSignal ? null : (s.direction === 'LONG') === up;
+      return `<span class="${up ? 'text-emerald-400' : 'text-rose-400'} font-semibold" title="Forecast ${f.bars} bar | r=${f.r?.toFixed(2)} | hedef ${formatPrice(f.end)}">${up ? '▲' : '▼'} ${f.pct >= 0 ? '+' : ''}${f.pct.toFixed(2)}%</span>${agree === null ? '' : ` <span class="${agree ? 'text-emerald-500' : 'text-amber-500'} text-[10px]">${agree ? 'uyumlu' : 'ters'}</span>`}`;
+    }
+    function statusBadge(s) {
+      if (s.noSignal) return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300">OLTA</span>';
+      if (s.slHit) return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-400">STOP</span>';
+      if (s.tpHits > 0) return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400">TP ${s.tpHits}✔</span>`;
+      return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-400">AKTİF</span>';
+    }
+    function magZ(z, arrow) {
+      if (!z) return '';
+      return `<div class="whitespace-nowrap ${z.inZone ? 'text-amber-300 font-bold' : 'text-amber-400/90'}">${arrow}${z.inZone ? ' ◉' : ''} ${formatPrice(z.lo)}-${formatPrice(z.hi)} <span class="text-amber-200/70">${fmtMagUsd(z.usd)}</span></div>`;
+    }
+    function magCell(s) {
+      if (!s.mag || (!s.mag.up && !s.mag.dn)) return '<span class="text-slate-600">-</span>';
+      return magZ(s.mag.up, '▲') + magZ(s.mag.dn, '▼');
+    }
+    function zoneTxt(z, price) {
+      if (!z) return '<span class="text-slate-600">—</span>';
+      return `<span class="text-amber-400 font-bold">${price >= z.lo && price <= z.hi ? '◉ ' : ''}${formatPrice(z.lo)} - ${formatPrice(z.hi)}</span> <span class="text-amber-200/80">${fmtMagUsd(z.usd)}</span>`;
+    }
+    function mtfMagHtml(s) {
+      const m = STATE.mtfMag[`${s.exchange}_${s.symbol}`];
+      if (!m) return '';
+      if (m.loading) return '<div class="text-slate-500">🧲 Çoklu TF Mıknatıs taranıyor...</div>';
+      const rows = m.rows.map(r => `<tr><td class="py-1 pr-3 text-slate-300">${r.tf}${r.tf === s.timeframe ? ' <span class="text-cyan-400">•</span>' : ''}</td>
+        <td class="py-1 px-3">${r.err ? '<span class="text-slate-600">veri yok</span>' : zoneTxt(r.mag && r.mag.up, r.price)}</td>
+        <td class="py-1 pl-3">${r.err ? '<span class="text-slate-600">veri yok</span>' : zoneTxt(r.mag && r.mag.dn, r.price)}</td></tr>`).join('');
+      return `<div class="mt-2"><div class="text-amber-400 font-bold mb-1">🧲 Çoklu TF Mıknatıs Tarama (Olta Yerleri)</div>
+        <table class="text-[11px]"><thead><tr class="text-slate-400 text-left"><th class="pr-3">TF</th><th class="px-3">▲ Üst Olta Bölgesi</th><th class="pl-3">▼ Alt Olta Bölgesi</th></tr></thead><tbody class="divide-y divide-slate-800/70">${rows}</tbody></table></div>`;
+    }
+    async function loadMtfMag(s) {
+      const key = `${s.exchange}_${s.symbol}`, cur = STATE.mtfMag[key];
+      if (cur && (cur.loading || Date.now() - cur.ts < 60000)) return;
+      STATE.mtfMag[key] = { loading: true, ts: Date.now(), rows: [] };
+      renderDashboard();
+      const tfs = [CONFIG.mt_tf1, CONFIG.mt_tf2, CONFIG.mt_tf3, CONFIG.mt_tf4, CONFIG.mt_tf5], lim = Math.max(420, CONFIG.mag_lookback + 60);
+      const rows = await Promise.all(tfs.map(async tf => {
+        try { const k = await fetchKlines(s.exchange, s.symbol, tf, lim);
+          return k && k.length ? { tf, price: k[k.length - 1].close, mag: magnetScan(k, CONFIG) } : { tf, err: true };
+        } catch { return { tf, err: true }; }
+      }));
+      STATE.mtfMag[key] = { loading: false, ts: Date.now(), rows };
+      renderDashboard();
+    }
+    function detailRow(s) {
+      const tps = (s.tps || []).map((tp, i) => `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 ${i < s.tpHits ? 'text-emerald-400' : 'text-slate-300'}">${i < s.tpHits ? '✔ ' : ''}TP${i + 1}: ${formatPrice(tp)}</span>`).join(' ');
+      const m1 = s.mag && s.mag.up, m2 = s.mag && s.mag.dn;
+      const magInfo = z => z ? `Duvar x${z.wallX.toFixed(1)} | Likidasyon x${z.liqX.toFixed(1)} | ${z.distPct >= 0 ? '+' : ''}${z.distPct.toFixed(2)}% uzakta` : '';
+      return `<tr class="bg-slate-950/60"><td colspan="14" class="px-4 py-3 text-[11px] font-mono text-slate-300 space-y-1.5">
+        ${tps ? `<div class="flex flex-wrap gap-1.5">${tps}</div>` : ''}
+        <div class="flex flex-wrap gap-x-5 gap-y-1 text-slate-400">
+          ${s.noSignal ? '' : `<span>${s.slTxt}: <b class="text-rose-400">${formatPrice(s.sl)}</b></span>
+          <span>POC: <b class="text-yellow-400">${formatPrice(s.poc)}</b></span>
+          <span>VAH: <b class="text-teal-400">${formatPrice(s.vah)}</b></span>
+          <span>VAL: <b class="text-purple-400">${formatPrice(s.val)}</b></span>
+          <span>Temel sinyal: <b class="text-slate-200">${s.baseBarsAgo === 0 ? 'Son mum' : '-' + s.baseBarsAgo + ' mum'}</b></span>`}
+          <span>EMA modu: <b class="${s.emaMode === 'LONG' ? 'text-emerald-400' : 'text-rose-400'}">${s.emaMode || '-'}</b></span>
+          <span>DI+: <b class="text-emerald-400">${isN(s.diP) ? s.diP.toFixed(1) : '-'}</b> DI-: <b class="text-rose-400">${isN(s.diM) ? s.diM.toFixed(1) : '-'}</b></span>
+          ${s.forecast ? `<span>Forecast ${s.forecast.bars} bar: <b class="text-slate-200">${formatPrice(s.forecast.end)}</b> (r=${s.forecast.r?.toFixed(2)}, k=${s.forecast.k})</span>` : ''}
+        </div>
+        ${m1 ? `<div class="text-amber-300/90">▲ Mıknatıs ${formatPrice(m1.lo)}-${formatPrice(m1.hi)} ${fmtMagUsd(m1.usd)} — ${magInfo(m1)}</div>` : ''}
+        ${m2 ? `<div class="text-amber-300/90">▼ Mıknatıs ${formatPrice(m2.lo)}-${formatPrice(m2.hi)} ${fmtMagUsd(m2.usd)} — ${magInfo(m2)}</div>` : ''}
+        ${mtfMagHtml(s)}
+        </td></tr>`;
+    }
+    function renderDashboard() {
+      const f = getFilteredSignals();
+      $('kpiScanned').textContent = STATE.scannedCounts.binance + STATE.scannedCounts.bybit;
+      $('kpiExchangeBreakdown').textContent = `B: ${STATE.scannedCounts.binance} | Y: ${STATE.scannedCounts.bybit}`;
+      $('kpiSignals').textContent = f.length;
+      $('kpiRawSignals').textContent = `Toplam: ${STATE.allSignals.length}`;
+      $('kpiLong').textContent = f.filter(s => s.direction === 'LONG').length;
+      $('kpiShort').textContent = f.filter(s => s.direction === 'SHORT').length;
+      $('kpiTopScore').textContent = f.filter(s => s.mag && (s.mag.up || s.mag.dn)).length;
+      $('kpiTopCoin').textContent = `Stop: ${STATE.stopCount}`;
+      $('kpiTpCount').textContent = STATE.successList.length;
+      $('tpBadgeCount').textContent = `${STATE.successList.length} Basari`;
+      $('tableSubtitle').textContent = `(${CONFIG.timeframe} | Son ${CONFIG.signalLookbackBars} Mum | BUY / SELL | 🧲 Mıknatıs)`;
+      const tb = $('signalsTableBody');
+      if (!f.length) {
+        tb.innerHTML = `<tr><td colspan="14" class="py-12 text-center text-slate-500 font-mono">Secili filtre ve ayarlara uyan Anatolia sinyali bulunamadi.</td></tr>`;
+      } else {
+        tb.innerHTML = f.map((s, idx) => {
+          const exB = s.exchange === 'BINANCE' ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">BINANCE</span>' : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">BYBIT</span>';
+          const tv = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent((s.exchange === 'BINANCE' ? 'BINANCE:' : 'BYBIT:') + s.symbol + '.P')}`;
+          const bar = s.barsAgo === null ? '<span class="text-slate-600">-</span>' : s.barsAgo === 0 ? '<span class="px-1.5 py-0.5 rounded bg-yellow-400/15 text-yellow-300 text-[10px]">Son Mum</span>' : `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">-${s.barsAgo} Mum</span>`;
+          const open = STATE.expanded[s.id];
+          const diUp = isN(s.diP) && isN(s.diM) && s.diP > s.diM;
+          return `<tr class="hover:bg-slate-800/40 transition group cursor-pointer" data-id="${s.id}">
+            <td class="py-2.5 px-3 text-slate-500 tabular-nums">${idx + 1}</td>
+            <td class="py-2.5 px-3"><div class="flex items-center gap-2">${exB}<a href="${tv}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="font-bold text-white group-hover:text-yellow-400 underline decoration-slate-700 underline-offset-2">${s.symbol}</a><span class="text-[10px] text-slate-500">${s.timeframe}</span></div></td>
+            <td class="py-2.5 px-3">${kindBadge(s)}</td>
+            <td class="py-2.5 px-3 text-[11px] text-slate-300">${s.pattern}</td>
+            <td class="py-2.5 px-3">${bar}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums"><div class="text-white font-semibold">${formatPrice(s.entryPrice)}</div><div class="text-[10px] text-slate-400">Anlik: ${formatPrice(s.currentPrice)}</div></td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-rose-400"><div>${formatPrice(s.sl)}</div><div class="text-[10px] text-rose-300/70">${s.slTxt}</div></td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-yellow-400 font-semibold">${formatPrice(s.tps[0])}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-sky-400">${formatPrice(s.tps[1])}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-slate-300">${formatPrice(s.tps[2])}</td>
+            <td class="py-2.5 px-3 text-center tabular-nums"><span class="${s.volRatio >= CONFIG.vol_mul ? 'text-yellow-400 font-bold' : 'text-slate-400'}">${s.volRatio}x</span><div class="text-[10px] ${diUp ? 'text-emerald-400' : 'text-rose-400'}">DI+ ${isN(s.diP) ? s.diP.toFixed(0) : '-'} / DI- ${isN(s.diM) ? s.diM.toFixed(0) : '-'}</div></td>
+            <td class="py-2.5 px-3 text-[11px] tabular-nums">${magCell(s)}</td>
+            <td class="py-2.5 px-3 text-[11px]">${fcBadge(s)}</td>
+            <td class="py-2.5 px-3">${statusBadge(s)}</td></tr>${open ? detailRow(s) : ''}`;
+        }).join('');
+      }
+      const sc = $('successListContainer');
+      if (!STATE.successList.length) {
+        sc.innerHTML = '<div class="py-12 px-4 text-center text-xs font-mono text-slate-500">Henuz TP hedefine ulasan sinyal kaydedilmedi. Sinyaller canli takip ediliyor...</div>';
+      } else {
+        sc.innerHTML = STATE.successList.map(it => {
+          const L = it.direction === 'LONG';
+          return `<div class="p-3 hover:bg-emerald-950/20 transition flex flex-col gap-1.5 font-mono text-xs">
+            <div class="flex items-center justify-between"><div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${it.exchange === 'BINANCE' ? 'bg-amber-500/15 text-amber-400' : 'bg-sky-500/15 text-sky-400'}">${it.exchange}</span>
+              <span class="font-bold text-white">${it.symbol}</span><span class="text-[10px] text-slate-400">[${it.timeframe}]</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${L ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${it.kind || it.direction}</span></div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-slate-950">✓ ${it.hitLevel} (+%${Math.abs(it.profitPct).toFixed(2)})</span></div>
+            <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-950/60 rounded p-2 border border-slate-800/80 tabular-nums">
+              <div><span class="text-slate-500 block text-[10px]">Giris</span><span class="text-slate-200">${formatPrice(it.entryPrice)}</span></div>
+              <div><span class="text-slate-500 block text-[10px]">TP Fiyati</span><span class="text-emerald-400 font-bold">${formatPrice(it.tpPrice)}</span></div>
+              <div class="text-right"><span class="text-slate-500 block text-[10px]">Saat</span><span class="text-slate-300">${it.hitTime}</span></div></div></div>`;
+        }).join('');
+      }
+    }
+    function renderConfigSummary() {
+      const c = CONFIG, b = 'px-2 py-0.5 rounded bg-slate-900 border border-slate-800';
+      $('activeConfigSummary').innerHTML = `
+        <span class="${b} text-yellow-400 font-bold">TF: ${c.timeframe}</span>
+        <span class="${b}">EMA: <strong class="text-slate-200">${c.ema_fast_len}/${c.ema_slow_len}</strong></span>
+        <span class="${b}">DI Filtre: <strong class="${c.af_enable ? 'text-emerald-400' : 'text-slate-500'}">${c.af_enable ? 'AÇIK' : 'KAPALI'} (${c.af_len})</strong></span>
+        <span class="${b}">Hacim: <strong class="text-amber-300">${c.vol_ma_len} × ${c.vol_mul}</strong></span>
+        <span class="${b}">TP: <strong class="text-slate-200">${c.tpCount} / LB ${c.tpLookback}</strong></span>
+        <span class="${b}">VP: <strong class="text-slate-200">${c.vp_lookback}/${c.vp_rows}</strong></span>
+        <span class="${b}">Forecast: <strong class="text-sky-300">${c.fc_show ? c.fc_fcast + ' ' + c.fc_fmode : 'KAPALI'}</strong></span>
+        <span class="${b}">🧲 Mıknatıs: <strong class="text-amber-300">${c.mag_show ? c.mag_lookback + ' / ' + c.mag_rows + ' satır' : 'KAPALI'}</strong></span>`;
+    }
+
+    // ---------- Ayar paneli (şemadan otomatik üretilir) ----------
+    const inCls = 'w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 font-mono text-xs text-white focus:border-yellow-400 focus:outline-none';
+    function fieldHtml([k, label, type, def, opts, flag, tip]) {
+      const v = CONFIG[k], id = `cfg_${k}`;
+      const tag = flag === 'g' ? '<span class="ml-1 px-1 rounded bg-slate-800 text-slate-500 text-[9px]" title="Grafik/panel ayarı: tarayıcı sinyalini etkilemez">grafik</span>'
+        : flag === 'm' ? '<span class="ml-1 px-1 rounded bg-slate-800 text-slate-500 text-[9px]" title="Sadece ilgili MA tipinde kullanılır">MA</span>' : '';
+      const tt = tip ? ` title="${tip.replace(/"/g, '&quot;')}"` : '';
+      let ctl;
+      if (type === 'b') ctl = `<input id="${id}" type="checkbox" ${v ? 'checked' : ''} class="w-4 h-4 accent-yellow-400" />`;
+      else if (type === 'select') ctl = `<select id="${id}" class="${inCls}">${opts.map(o => `<option value="${o}" ${String(o) === String(v) ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+      else if (type === 'c') ctl = `<input id="${id}" type="color" value="${v}" class="w-10 h-7 bg-transparent border border-slate-700 rounded" />`;
+      else ctl = `<input id="${id}" type="number" step="${type === 'f' ? 'any' : '1'}" value="${v}" class="${inCls}" />`;
+      return type === 'b'
+        ? `<label class="flex items-center gap-2 text-[11px] text-slate-300 col-span-1 sm:col-span-2"${tt}>${ctl}<span>${label}${tag}${tip ? ' ⓘ' : ''}</span></label>`
+        : `<div${tt}><label class="block text-slate-400 text-[11px] mb-1">${label}${tag}${tip ? ' ⓘ' : ''}</label>${ctl}</div>`;
+    }
+    function renderSettings() {
+      $('settingsGroups').innerHTML = SCHEMA.map(g => `<details ${g.open ? 'open' : ''} class="bg-slate-900/60 border border-slate-800/80 rounded-lg">
+        <summary class="cursor-pointer select-none px-3.5 py-2 text-xs font-bold text-yellow-400 font-mono uppercase tracking-wider">${g.t}</summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 px-3.5 pb-3.5 pt-1">${g.f.map(fieldHtml).join('')}</div></details>`).join('');
+    }
+    function readSettings() {
+      SCHEMA.forEach(g => g.f.forEach(([k, , type, def]) => {
+        const el = $('cfg_' + k); if (!el) return;
+        if (type === 'b') CONFIG[k] = el.checked;
+        else if (type === 'i') { const n = parseInt(el.value, 10); CONFIG[k] = isN(n) ? n : def; }
+        else if (type === 'f') { const n = parseFloat(el.value); CONFIG[k] = isN(n) ? n : def; }
+        else if (typeof def === 'number') CONFIG[k] = Number(el.value);
+        else CONFIG[k] = el.value;
+      }));
+      ['ema_fast_len', 'ema_slow_len', 'atrLen', 'pivotLen', 'vol_ma_len', 'vp_lookback', 'vp_rows', 'tpLookback', 'tpCount', 'af_len', 'fc_length', 'fc_fcast', 'mag_rows', 'mag_lev1', 'mag_lev2', 'mag_lev3', 'mag_lev4']
+        .forEach(k => { CONFIG[k] = Math.max(2, CONFIG[k]); });
+      CONFIG.tpCount = Math.min(10, CONFIG.tpCount); CONFIG.vp_rows = Math.min(20, CONFIG.vp_rows);
+      CONFIG.fc_length = Math.min(200, CONFIG.fc_length); CONFIG.fc_fcast = Math.min(200, CONFIG.fc_fcast);
+      CONFIG.mag_lookback = Math.min(1000, Math.max(50, CONFIG.mag_lookback)); CONFIG.mag_rows = Math.min(150, Math.max(20, CONFIG.mag_rows));
+    }
+    function syncTimeframeButtons(tf) {
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.className = btn.dataset.tf === tf ? 'tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition bg-yellow-400 text-slate-950 shadow-sm'
+          : 'tf-btn px-2 py-1 rounded text-[11px] font-mono font-bold transition text-slate-400 hover:text-white';
+      });
+    }
+    function syncKindButtons() {
+      document.querySelectorAll('.kind-btn').forEach(b => {
+        b.className = 'kind-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold transition ' + (b.dataset.kind === STATE.kindFilter ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700');
+      });
+    }
+
+    // =========================================================================
+    // 7. OLAYLAR
+    // =========================================================================
+    document.querySelectorAll('.tf-btn').forEach(btn => btn.addEventListener('click', () => {
+      if (CONFIG.timeframe === btn.dataset.tf) return;
+      CONFIG.timeframe = btn.dataset.tf; saveConfig(); syncTimeframeButtons(CONFIG.timeframe); STATE.countdown = 60; runFullMarketScan();
+    }));
+    document.querySelectorAll('.ex-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.ex-btn').forEach(b => { b.className = 'ex-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition'; });
+      btn.className = 'ex-btn px-2.5 py-1 rounded-md bg-yellow-400 text-slate-950 font-bold transition';
+      STATE.exchangeFilter = btn.dataset.exchange; renderDashboard();
+    }));
+    document.querySelectorAll('.dir-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.dir-btn').forEach(b => b.classList.remove('bg-slate-700', 'text-white', 'font-semibold'));
+      btn.classList.add('bg-slate-700', 'text-white', 'font-semibold'); STATE.dirFilter = btn.dataset.dir; renderDashboard();
+    }));
+    document.querySelectorAll('.kind-btn').forEach(btn => btn.addEventListener('click', () => { STATE.kindFilter = btn.dataset.kind; syncKindButtons(); renderDashboard(); }));
+    $('toggleSettingsBtn').addEventListener('click', () => $('settingsDrawer').classList.toggle('hidden'));
+    $('applySettingsBtn').addEventListener('click', () => {
+      readSettings(); saveConfig(); $('settingsDrawer').classList.add('hidden'); STATE.countdown = 60; runFullMarketScan();
+    });
+    $('resetSettingsBtn').addEventListener('click', () => {
+      const tf = CONFIG.timeframe; CONFIG = { ...DEFAULT_CONFIG, timeframe: tf }; saveConfig(); renderSettings(); STATE.countdown = 60; runFullMarketScan();
+    });
+    $('toggleAutoBtn').addEventListener('click', e => {
+      STATE.autoRefresh = !STATE.autoRefresh;
+      e.target.textContent = STATE.autoRefresh ? 'OTO: ACIK' : 'OTO: DURDU';
+      e.target.className = (STATE.autoRefresh ? 'text-emerald-400 hover:text-emerald-300' : 'text-rose-400 hover:text-rose-300') + ' font-bold pr-1.5 border-r border-slate-800';
+    });
+    $('searchInput').addEventListener('input', e => { STATE.searchQuery = e.target.value.trim(); renderDashboard(); });
+    $('manualScanBtn').addEventListener('click', () => { STATE.countdown = 60; runFullMarketScan(); });
+    $('clearHistoryBtn').addEventListener('click', () => { STATE.successList = []; STATE.trackedSignals = {}; STATE.stopCount = 0; savePersistence(); renderDashboard(); });
+    $('signalsTableBody').addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+      STATE.expanded[tr.dataset.id] = !STATE.expanded[tr.dataset.id]; renderDashboard();
+      if (STATE.expanded[tr.dataset.id]) { const s = STATE.allSignals.find(x => x.id === tr.dataset.id); if (s && CONFIG.mag_show) loadMtfMag(s); }
+    });
+    setInterval(() => {
+      if (!STATE.autoRefresh || STATE.isScanning) return;
+      STATE.countdown--;
+      if (STATE.countdown <= 0) { STATE.countdown = 60; runFullMarketScan(); }
+      $('countdownTimer').textContent = `${STATE.countdown}s`;
+    }, 1000);
+
+    // Başlangıç
+    renderSettings(); syncTimeframeButtons(CONFIG.timeframe); syncKindButtons(); renderConfigSummary(); renderDashboard(); runFullMarketScan();
+  </script>
+</body>
+</html>
