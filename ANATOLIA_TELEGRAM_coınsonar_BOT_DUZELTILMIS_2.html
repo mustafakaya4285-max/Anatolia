@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🦅 ANATOLIA 1071 — Telegram Sinyal Botu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070b14;color:#e2e8f0;font:14px Inter,system-ui,sans-serif;padding:12px;max-width:900px;margin:auto}
+h1{font-size:16px;color:#facc15;margin:4px 0 12px}.card{background:#0d1322;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:11px;color:#94a3b8;margin:8px 0 3px}input,textarea{width:100%;background:#121a2e;border:1px solid #1e293b;color:#e2e8f0;border-radius:8px;padding:8px;font:inherit}
+textarea{min-height:56px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tf{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}.tf label{display:inline-flex;gap:4px;align-items:center;margin:0;font-size:13px;color:#e2e8f0}.tf input{width:auto}
+button{background:#1e293b;color:#e2e8f0;border:0;border-radius:8px;padding:10px 14px;font:600 13px inherit;cursor:pointer;margin:8px 6px 0 0}button.go{background:#facc15;color:#000}button.stop{background:#ff5252}
+#st{font-family:monospace;font-size:12px;color:#06b6d4;margin-top:8px}#log{font:12px/1.5 monospace;max-height:380px;overflow:auto;white-space:pre-wrap}.ok{color:#00e676}.er{color:#ff5252}.inf{color:#94a3b8}
+</style></head><body>
+<h1>🦅 ANATOLIA 1071 V.8 LITE — Telegram Kanal Dinleyici & Analiz Botu</h1>
+
+<div class="card">
+<label>Bot Token (@BotFather)</label><input id="token" placeholder="123456:ABC...">
+<label>Mesajın gönderileceği kanal / chat (@kanaladi veya -100...) — bot orada YÖNETİCİ olmalı</label><input id="chat" placeholder="@kanalim">
+<label>İzlenecek kaynak kanallar (her satıra bir tane, herkese açık olmalı)</label><textarea id="channels"></textarea>
+<label>Analiz edilecek zaman dilimleri</label>
+<div class="tf" id="tfs"></div>
+<div class="row"><div><label>Kontrol aralığı (sn, en az 5)</label><input id="poll" type="number" min="5"></div><div><label>Aynı coin için bekleme (dk)</label><input id="cool" type="number" min="0"></div></div>
+<div class="row"><div><label>İlk açılışta son kaç mesaj işlensin (0 = sadece yeniler)</label><input id="first" type="number" min="0"></div><div><label>Kendi proxy'n (opsiyonel, {url} içermeli)</label><input id="proxy" placeholder="https://worker.xx.workers.dev/?u={url}"></div></div>
+<label class="tf"><input type="checkbox" id="send" checked> Telegram'a gönder (kapalıysa sadece aşağıda önizleme)</label>
+<label class="tf"><input type="checkbox" id="chart" checked> Bildirime Anatolia grafik görüntüsü ekle</label>
+<div class="row"><div><label>Bildirim için minimum RSI (güven skoru olmadığından RSI kullanılır)</label><input id="minrsi" type="number" min="0" max="100"></div><div></div></div>
+<button class="go" id="bStart">▶ Başlat</button><button id="bSave">💾 Kaydet</button><button id="bTest">📨 Telegram Testi</button>
+<div class="row" style="margin-top:8px"><input id="man" placeholder="Manuel dene: örn. BTCUSDT"><button id="bMan" style="margin-top:0">🔍 Analiz Et</button></div>
+<div id="st">Hazır.</div>
+</div>
+<div class="card"><div id="log"></div></div>
+
+<script>
+const $=id=>document.getElementById(id),isN=Number.isFinite,nz=(v,d=0)=>isN(v)?v:d;
+const LS=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},SV=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const TFS={'1m':['1m','1'],'5m':['5m','5'],'15m':['15m','15'],'30m':['30m','30'],'1h':['1h','60'],'2h':['2h','120'],'4h':['4h','240'],'1d':['1d','D']};
+const TFL={'1m':'1 DK','5m':'5 DK','15m':'15 DK','30m':'30 DK','1h':'1 SA','2h':'2 SA','4h':'4 SA','1d':'1 GUN'};
+const CFG={token:'',chat:'',channels:'CoinSonarV2\nREKTbinance',tfs:['15m','1h','4h'],poll:15,cool:5,first:0,proxy:'',send:true,minRsi:50,chart:true,...LS('anb_cfg',{})};
+// ---- Anatolia V.8 Lite ayarları (Pine ile aynı varsayılanlar) ----
+const A={ef:8,es:21,volLen:21,volMul:1.0,atrLen:14,srTol:0.5,piv:10,vpLb:100,vpRows:10,tpLb:21,tpCnt:10,slOff:0,afLen:14,afWait:0,rsi:14,freshBars:2};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fp=p=>!isN(p)?'-':p>=100?p.toFixed(2):p>=1?p.toFixed(4):p>=0.01?p.toFixed(5):p.toPrecision(4);
+const clock=ms=>new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms)).replace(':','.');
+function log(m,c='inf'){const d=document.createElement('div');d.className=c;d.textContent=new Date().toLocaleTimeString('tr-TR')+'  '+m;$('log').prepend(d);while($('log').children.length>150)$('log').lastChild.remove()}
+// ================= UI =================
+$('tfs').innerHTML=Object.keys(TFS).map(k=>`<label><input type="checkbox" value="${k}">${k}</label>`).join('');
+function toUI(){$('token').value=CFG.token;$('chat').value=CFG.chat;$('channels').value=CFG.channels;$('poll').value=CFG.poll;$('cool').value=CFG.cool;$('first').value=CFG.first;$('proxy').value=CFG.proxy;$('send').checked=CFG.send;$('chart').checked=CFG.chart;$('minrsi').value=CFG.minRsi;document.querySelectorAll('#tfs input').forEach(i=>i.checked=CFG.tfs.includes(i.value))}
+function fromUI(){CFG.token=$('token').value.trim();CFG.chat=$('chat').value.trim();CFG.channels=$('channels').value;CFG.poll=Math.max(5,+$('poll').value||15);CFG.cool=Math.max(0,+$('cool').value||0);CFG.first=Math.max(0,+$('first').value||0);CFG.proxy=$('proxy').value.trim();CFG.send=$('send').checked;CFG.chart=$('chart').checked;CFG.minRsi=isN(parseFloat($('minrsi').value))?50:parseFloat($('minrsi').value);CFG.tfs=[...document.querySelectorAll('#tfs input:checked')].map(i=>i.value);if(!CFG.tfs.length)CFG.tfs=['15m'];SV('anb_cfg',CFG)}
+toUI();$('bSave').onclick=()=>{fromUI();log('Ayarlar kaydedildi.','ok')};
+// ================= AĞ =================
+const PX=[u=>`https://corsproxy.io/?url=${encodeURIComponent(u)}`,u=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`];
+async function ft(url,ms=9000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('http '+r.status);return await r.text()}finally{clearTimeout(t)}}
+async function get(url,{direct=true,ok=()=>true}={}){
+  if(direct){try{const t=await ft(url);if(ok(t))return t}catch{}}
+  const L=[...(CFG.proxy?[u=>CFG.proxy.replace('{url}',encodeURIComponent(u))]:[]),...PX];
+  return Promise.any(L.map(async m=>{const t=await ft(m(url),10000);if(!ok(t))throw 0;return t}));
+}
+const BN=['https://fapi.binance.com','https://fapi1.binance.com'],BY='https://api.bybit.com';
+const SYM=new Map();
+async function loadSyms(){
+  if(SYM.size)return;
+  try{const j=JSON.parse(await get(BN[0]+'/fapi/v1/exchangeInfo'));j.symbols.filter(s=>s.contractType==='PERPETUAL'&&s.quoteAsset==='USDT'&&s.status==='TRADING').forEach(s=>SYM.set(s.symbol,'BINANCE'))}catch{log('Binance coin listesi alınamadı','er')}
+  try{const j=JSON.parse(await get(BY+'/v5/market/instruments-info?category=linear&limit=1000'));(j.result?.list||[]).filter(s=>s.quoteCoin==='USDT'&&s.status==='Trading').forEach(s=>{if(!SYM.has(s.symbol))SYM.set(s.symbol,'BYBIT')})}catch{log('Bybit coin listesi alınamadı','er')}
+  log(`Coin listesi: ${SYM.size} perpetual sembol`,'ok');
+}
+async function klines(sym,tf){
+  const ex=SYM.get(sym),m=TFS[tf];
+  if(ex==='BINANCE'){const r=JSON.parse(await get(`${BN[0]}/fapi/v1/klines?symbol=${sym}&interval=${m[0]}&limit=500`));return r.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]}))}
+  const j=JSON.parse(await get(`${BY}/v5/market/kline?category=linear&symbol=${sym}&interval=${m[1]}&limit=500`));
+  return [...j.result.list].reverse().map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]}));
+}
+// ================= İNDİKATÖR (Anatolia V.8 Lite — terminal motoruyla aynı) =================
+const emaA=(s,L)=>{const a=2/(L+1),o=[];let p=s[0];for(let i=0;i<s.length;i++){p=i?a*s[i]+(1-a)*p:s[0];o.push(p)}return o};
+const rmaA=(s,L)=>{const o=Array(s.length).fill(NaN);let sum=0;for(let i=0;i<s.length;i++){if(i<L){sum+=s[i];if(i===L-1)o[i]=sum/L}else o[i]=(o[i-1]*(L-1)+s[i])/L}return o};
+const smaA=(s,L)=>s.map((_,i)=>i<L-1?NaN:s.slice(i-L+1,i+1).reduce((a,b)=>a+b,0)/L);
+const trA=(h,l,c)=>h.map((x,i)=>i?Math.max(x-l[i],Math.abs(x-c[i-1]),Math.abs(l[i]-c[i-1])):x-l[i]);
+function rsiA(c,L){const g=[],s=[];for(let i=1;i<c.length;i++){const d=c[i]-c[i-1];g.push(d>0?d:0);s.push(d<0?-d:0)}const a=rmaA(g,L),b=rmaA(s,L);return[NaN,...a.map((x,i)=>isN(x)?(b[i]===0?100:100-100/(1+x/b[i])):NaN)]}
+function afDI(h,l,c,L){const n=c.length,p=[],m=[];let T=0,P=0,M=0;for(let i=0;i<n;i++){const pc=i?c[i-1]:c[i],ph=i?h[i-1]:h[i],pl=i?l[i-1]:l[i];const tr=Math.max(h[i]-l[i],Math.abs(h[i]-pc),Math.abs(l[i]-pc));const dp=(h[i]-ph>pl-l[i])?Math.max(h[i]-ph,0):0,dm=(pl-l[i]>h[i]-ph)?Math.max(pl-l[i],0):0;T=T-T/L+tr;P=P-P/L+dp;M=M-M/L+dm;p.push(T?P/T*100:0);m.push(T?M/T*100:0)}return{p,m}}
+function pivA(a,L,hi){const n=a.length,o=Array(n).fill(NaN);for(let i=2*L;i<n;i++){const p=i-L;let ok=true;for(let j=p-L;j<=p+L&&ok;j++){if(j===p)continue;if(hi?(j<p?a[j]>a[p]:a[j]>=a[p]):(j<p?a[j]<a[p]:a[j]<=a[p]))ok=false}if(ok)o[i]=a[p]}return o}
+function calcVP(D,idx,lb,rows){
+  if(idx<lb-1)return null;let hi=-Infinity,lo=Infinity;
+  for(let j=idx-lb+1;j<=idx;j++){hi=Math.max(hi,D.h[j]);lo=Math.min(lo,D.l[j])}
+  if(!(hi>lo))return null;const rs=(hi-lo)/rows,arr=Array(rows).fill(0);
+  for(let k=0;k<lb;k++){const j=idx-k;let r=Math.floor(((D.h[j]+D.l[j])/2-lo)/rs);arr[Math.max(0,Math.min(r,rows-1))]+=D.v[j]}
+  const mx=Math.max(...arr),pi=arr.indexOf(mx),tg=arr.reduce((a,b)=>a+b,0)*.7;let va=mx,hi_=pi,lo_=pi;
+  while(va<tg){const u=hi_+1<rows?arr[hi_+1]:0,d=lo_-1>=0?arr[lo_-1]:0;if(u>=d&&hi_+1<rows){hi_++;va+=u}else if(lo_-1>=0){lo_--;va+=d}else break}
+  return{poc:lo+(pi+.5)*rs,vah:lo+(hi_+1)*rs,val:lo+lo_*rs};
+}
+function collectTPs(D,idx,lb,cnt,entry,dir,atr){
+  const pr=[],vo=[];for(let k=1;k<=lb;k++){const j=idx-k;if(j<0)break;const p=dir===1?D.h[j]:D.l[j];if(dir===1?p>entry:p<entry){pr.push(p);vo.push(D.v[j])}}
+  const res=[],used=Array(pr.length).fill(false);
+  for(let k=0;k<Math.min(cnt,pr.length);k++){let mv=-1,mi=-1;for(let j=0;j<pr.length;j++)if(!used[j]&&vo[j]>mv){mv=vo[j];mi=j}if(mi>=0){used[mi]=true;res.push(pr[mi])}}
+  const need=cnt-res.length;if(need>0&&atr>0){let s=1;if(res.length){const f=dir===1?Math.max(...res):Math.min(...res);s=Math.floor(Math.abs(f-entry)/(atr*1.5))+1}for(let k=s;k<s+need;k++)res.push(dir===1?entry+atr*k*1.5:entry-atr*k*1.5)}
+  return res.sort((a,b)=>dir===1?a-b:b-a);
+}
+function analyze(kl){
+  const k=kl.slice(0,-1),n=k.length;if(n<60)return null;
+  const D={o:k.map(x=>x.o),h:k.map(x=>x.h),l:k.map(x=>x.l),c:k.map(x=>x.c),v:k.map(x=>x.v),t:k.map(x=>x.t)};
+  const e8=emaA(D.c,A.ef),e21=emaA(D.c,A.es),e20=emaA(D.c,20),tr=trA(D.h,D.l,D.c),atr=rmaA(tr,A.atrLen),atr14=A.atrLen===14?atr:rmaA(tr,14),vMA=smaA(D.v,A.volLen);
+  const pH=pivA(D.h,A.piv,true),pL=pivA(D.l,A.piv,false),af=afDI(D.h,D.l,D.c,A.afLen),rsi=rsiA(D.c,A.rsi);
+  const hi10=D.h.map((_,i)=>i<9?NaN:Math.max(...D.h.slice(i-9,i+1)));
+  let mode=null,last=null,nR=NaN,nS=NaN,pB=false,pS=false,pBi=0,pSi=0,pBp='',pSp='',tr_=null;const sigs=[];
+  for(let i=0;i<n;i++){
+    if(i>0&&e8[i]>e21[i]&&e8[i-1]<=e21[i-1])mode='LONG';
+    if(i>0&&e8[i]<e21[i]&&e8[i-1]>=e21[i-1])mode='SHORT';
+    if(isN(pH[i]))nR=pH[i];if(isN(pL[i]))nS=pL[i];
+    const At=nz(atr[i]),tol=A.srTol*At,c=D.c[i],o=D.o[i];
+    const nRes=isN(nR)&&Math.abs(c-nR)<tol,nSup=isN(nS)&&Math.abs(c-nS)<tol,volOK=isN(vMA[i])&&D.v[i]>=vMA[i]*A.volMul;
+    let bR=false,sR=false,bPt='Momentum',sPt='Momentum';
+    if(i>=2){
+      const bd=Math.abs(c-o),uw=D.h[i]-Math.max(o,c),lw=Math.min(o,c)-D.l[i],rg=D.h[i]-D.l[i],bu=c>o,be=c<o;
+      const b1=Math.abs(D.c[i-1]-D.o[i-1]),uw1=D.h[i-1]-Math.max(D.o[i-1],D.c[i-1]),lw1=Math.min(D.o[i-1],D.c[i-1])-D.l[i-1],bu1=D.c[i-1]>D.o[i-1],be1=D.c[i-1]<D.o[i-1];
+      const b2=Math.abs(D.c[i-2]-D.o[i-2]),bu2=D.c[i-2]>D.o[i-2],rg2=D.h[i-2]-D.l[i-2],mid2=(D.o[i-2]+D.c[i-2])/2,ins=D.h[i-1]<=D.h[i-2]&&D.l[i-1]>=D.l[i-2];
+      const bEng=be1&&bu&&o<=D.c[i-1]&&c>=D.o[i-1]&&bd>b1,bEngBO=bEng&&isN(nR)&&c>nR,mStar=!bu2&&b1<b2*.35&&bu&&c>mid2&&bd>At*.5;
+      const retest=isN(nR)&&D.c[i-1]<=nR+tol&&D.c[i-1]>=nR-tol&&bu&&bd>At*.4,hammer=lw>=bd*2&&uw<=bd*.5&&nSup,inBull=ins&&c>D.h[i-1];
+      const strong=bu&&bd>rg*.6&&c>e20[i]&&bd>At*.5,pinB=lw1>=b1*2&&bu,dojiB=b2<rg2*.3&&bu1&&bu&&bd>b1,momB=bu1&&bu&&bd>b1*1.5;
+      const brEng=bu1&&be&&o>=D.c[i-1]&&c<=D.o[i-1]&&bd>b1,brEngRes=brEng&&nRes,eStar=bu2&&b1<b2*.35&&be&&c<mid2&&bd>At*.5;
+      const fake=isN(nR)&&D.h[i]>nR&&c<nR&&be&&uw>bd*1.5,shoot=uw>=bd*2&&lw<=bd*.5&&nRes,inBear=ins&&c<D.l[i-1];
+      const liq=isN(hi10[i-1])&&D.h[i]>hi10[i-1]&&c<D.o[i-1]&&be&&uw>bd,pinS=uw1>=b1*2&&be,dojiS=b2<rg2*.3&&be1&&be&&bd>b1,momS=be1&&be&&bd>b1*1.5,cEng=bu1&&be&&o>=D.c[i-1]&&c<=D.o[i-1];
+      bR=mode==='LONG'&&volOK&&(bEngBO||mStar||retest||hammer||inBull||strong||pinB||dojiB||momB);
+      sR=mode==='SHORT'&&volOK&&(brEngRes||eStar||fake||shoot||inBear||liq||pinS||dojiS||momS||cEng);
+      bPt=bEngBO?'Engulf+BO':mStar?'Morning Star':retest?'Retest+Bounce':hammer?'Hammer':inBull?'Inside Bar':strong?'Strong Cont.':pinB?'Pin Confirm':dojiB?'Doji Confirm':'Momentum';
+      sPt=brEngRes?'Engulf Res':eStar?'Evening Star':fake?'Fake BO':shoot?'Shooting Star':inBear?'Inside Bar':liq?'Liq. Sweep':pinS?'Pin Confirm':dojiS?'Doji Confirm':cEng?'Engulf Conf':'Momentum';
+    }
+    let bS=false,sS=false,bP=bPt,sP=sPt;const dUp=af.p[i]>af.m[i],dDn=af.m[i]>af.p[i];
+    if(sR)pB=false;if(bR)pS=false;
+    if(bR&&last!=='BUY'){if(dUp){bS=true;pB=false}else{pB=true;pBi=i;pBp=bPt}}
+    else if(pB){if(mode!=='LONG'||(A.afWait>0&&i-pBi>A.afWait))pB=false;else if(dUp){bS=true;bP=pBp;pB=false}}
+    if(sR&&last!=='SELL'){if(dDn){sS=true;pS=false}else{pS=true;pSi=i;pSp=sPt}}
+    else if(pS){if(mode!=='SHORT'||(A.afWait>0&&i-pSi>A.afWait))pS=false;else if(dDn){sS=true;sP=pSp;pS=false}}
+    const bF=bS&&last!=='BUY',sF=sS&&last!=='SELL';if(bF)last='BUY';if(sF)last='SELL';
+    if((bF||sF)&&i>=16){
+      const dir=bF?1:-1;let sl=dir===1?D.l[i-1]:D.h[i-1];
+      for(let q=2;q<=16;q++)sl=dir===1?Math.min(sl,D.l[i-q]):Math.max(sl,D.h[i-q]);
+      sl+=dir===1?-A.slOff*At:A.slOff*At;const vp=calcVP(D,i,A.vpLb,A.vpRows);let st='STOP';
+      if(vp){if(dir===1&&vp.val<sl){sl=vp.val-A.slOff*At;st='VAL+STOP!'}if(dir===-1&&vp.vah>sl){sl=vp.vah+A.slOff*At;st='VAH+STOP!'}}
+      tr_={dir,pat:dir===1?bP:sP,i,barsAgo:n-1-i,time:D.t[i],entry:c,sl,st,tps:collectTPs(D,i,A.tpLb,A.tpCnt,c,dir,nz(atr14[i],At)),hit:Array(A.tpCnt).fill(false),active:true,sl_hit:false,vp,rsi:+nz(rsi[i],50).toFixed(1),vr:+(D.v[i]/(vMA[i]||1)).toFixed(2)};sigs.push(tr_);
+    }
+    if(tr_&&tr_.active){
+      tr_.tps.forEach((tp,q)=>{if(!tr_.hit[q]&&(tr_.dir===1?D.h[i]>=tp:D.l[i]<=tp))tr_.hit[q]=true});
+      if(tr_.dir===1?D.l[i]<=tr_.sl:D.h[i]>=tr_.sl){tr_.active=false;tr_.sl_hit=true}
+      else if(tr_.tps.every((_,q)=>tr_.hit[q]))tr_.active=false;
+    }
+  }
+  const L=n-1,pv=kl[kl.length-1].c;
+  return{mode,last,trade:tr_,pend:pB?'LONG':pS?'SHORT':null,rsi:+nz(rsi[L],50).toFixed(1),dip:+af.p[L].toFixed(1),dim:+af.m[L].toFixed(1),vr:+(D.v[L]/(vMA[L]||1)).toFixed(2),price:pv,bars:kl.slice(-70).map(x=>({t:x.t,o:x.o,h:x.h,l:x.l,c:x.c})),e8:[...e8.slice(-69),NaN],e21:[...e21.slice(-69),NaN]};
+}
+// ================= MESAJ OLUŞTURMA =================
+function tfBlock(tf,r){
+  if(!r)return `<b>— ${TFL[tf]} —</b>\n⚠️ Yeterli veri yok`;
+  const t=r.trade,dot=d=>d===1||d==='LONG'?'🟢':'🔴';let s=`<b>— ${TFL[tf]} —</b>\n`;
+  s+=`${r.mode?dot(r.mode)+' EMA modu: '+r.mode:'⚪ EMA modu belirsiz'} · DI+ ${r.dip} / DI- ${r.dim} · RSI ${r.rsi} · Hacim ${r.vr}x\n`;
+  if(r.pend)s+=`⏳ ${r.pend==='LONG'?'BUY':'SELL'} formasyonu oluştu, DI onayı bekleniyor\n`;
+  if(!t){return s+'⚪ Henüz sinyal yok → BEKLE'}
+  const fresh=t.barsAgo<A.freshBars,L=t.dir===1,tag=L?'BUY':'SELL';
+  if(fresh)s+=`⚡ <b>TAZE ${tag} SİNYALİ</b> (${t.pat}) · ${t.barsAgo===0?'son mum':t.barsAgo+' mum önce'} · ${clock(t.time)}\n`;
+  else if(t.active)s+=`${dot(t.dir)} Aktif ${tag} işlemi (${t.pat}) · ${t.barsAgo} mum önce · ${clock(t.time)}\n`;
+  else s+=`⚪ Son sinyal ${tag} (${t.pat}) ${t.sl_hit?'STOP oldu':'tüm TP doldu'} → yeni sinyal bekle\n`;
+  if(fresh||t.active){
+    const hits=t.hit.filter(Boolean).length;
+    s+=`💰 Entry: ${fp(t.entry)}\n🚪 ${t.st}: ${fp(t.sl)}\n`+t.tps.slice(0,5).map((p,q)=>`🎯 TP${q+1}: ${fp(p)}${t.hit[q]?' ✅':''}`).join('\n')+`\n`;
+    if(t.vp)s+=`POC ${fp(t.vp.poc)} · VAH ${fp(t.vp.vah)} · VAL ${fp(t.vp.val)}\n`;
+    if(hits)s+=`Doldu: ${hits}/${t.tps.length} TP\n`;
+  }
+  return s.trim();
+}
+function verdict(res){
+  let L=0,S=0,m=0;const N=res.length;
+  res.forEach(([,r])=>{if(!r)return;const t=r.trade;if(t&&(t.barsAgo<A.freshBars||t.active)){t.dir===1?L++:S++}if(r.mode)m+=r.mode==='LONG'?1:-1});
+  if(L>S)return`🟢 <b>LONG ağırlıklı</b> — Anatolia teyidi ${L}/${N} zaman diliminde`;
+  if(S>L)return`🔴 <b>SHORT ağırlıklı</b> — Anatolia teyidi ${S}/${N} zaman diliminde`;
+  return`⚪ <b>Net sinyal yok / karışık</b> — EMA genel eğilim: ${m>0?'yukarı':m<0?'aşağı':'nötr'} → acele etme`;
+}
+function chanDir(txt){
+  const t=txt.toLowerCase();if(/liquidat|likidasyon|rekt/.test(t))return null;
+  const l=/\b(long|buy|bullish|pump)\b/.test(t),s=/\b(short|sell|bearish|dump)\b/.test(t);
+  return l&&!s?'LONG':s&&!l?'SHORT':null;
+}
+function verdictDir(res){
+  let L=0,S=0;
+  res.forEach(([,r])=>{if(!r)return;const t=r.trade;if(t&&(t.barsAgo<A.freshBars||t.active)){t.dir===1?L++:S++}});
+  return L>S?'LONG':S>L?'SHORT':null;
+}
+function chanHint(txt){
+  const t=txt.toLowerCase();
+  if(/liquidat|likidasyon|rekt/.test(t))return`Likidasyon: ${/short/.test(t)&&!/long/.test(t)?'SHORT':/long/.test(t)?'LONG':'?'} pozisyonları tasfiye edildi`;
+  const l=/\b(long|buy|bullish|pump)\b/.test(t),s=/\b(short|sell|bearish|dump)\b/.test(t);
+  return l&&!s?'Kanal yönü: LONG':s&&!l?'Kanal yönü: SHORT':'';
+}
+// Kaynak kanal isimlerini mesaj metninden temizle
+function cleanSrc(t){
+  const names=CFG.channels.split('\n').map(x=>x.trim().replace(/^.*t\.me\/(s\/)?/,'').replace(/^@/,'')).filter(Boolean);
+  let o=String(t||'');
+  for(const n of names)o=o.replace(new RegExp('@?'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'');
+  o=o.replace(/https?:\/\/t\.me\/\S*/gi,'').replace(/\s+/g,' ').trim();
+  return o;
+}
+async function buildMsgs(sym,ch,txt,id){
+  const res=[];
+  for(const tf of CFG.tfs){try{res.push([tf,analyze(await klines(sym,tf))])}catch(e){res.push([tf,null])}}
+  const ex=SYM.get(sym),hint=chanHint(txt),out=[],vd=verdictDir(res),cd=chanDir(txt);
+  for(const [tf,r] of res){
+    if(!r||!r.trade)continue;
+    const t=r.trade;if(!(t.barsAgo<A.freshBars||t.active))continue;           // sadece taze / aktif Anatolia sinyali
+    const td=t.dir===1?'LONG':'SHORT',ref=cd||td;      // gelen sinyal yönü (kanal; yoksa Anatolia sinyali) ile alttaki yön teyidi aynı olmalı
+    if(vd!==ref||td!==vd){log(`${sym} ${tf}: yön uyumsuz (sinyal ${ref} / teyit ${vd||'belirsiz'}) → bildirim atlandı`);continue}
+    if(!(r.rsi>=CFG.minRsi)){log(`${sym} ${tf}: RSI ${r.rsi} < ${CFG.minRsi} → bildirim atlandı`);continue}   // güven skoru yok → RSI >= 50
+    let m=`🦅 <b>ANATOLIA 1071 ANALİZ</b>\n⚡ <b>${esc(sym)}.P</b> · ${ex} ${TFL[tf]} · ${fp(r.price)}\n📩 <i>${cleanSrc(txt).split(' · ').map(x=>esc(x.slice(0,120))).join('</i>\n📩 <i>')}</i>\n`;
+    if(hint)m+=`ℹ️ ${hint}\n`;
+    m+='\n'+tfBlock(tf,r)+`\n\n⏰ Sinyal Saati: ${clock(t.time)}\n\n🧭 ${verdict(res)}\n`;
+    m+=`<a href="https://www.tradingview.com/chart/?symbol=${ex}:${sym}.P">TradingView</a>\n\n⚠️ Yatırım tavsiyesi değildir.\n______________________________`;
+    out.push({tf,text:m,r,t,ex,sym});
+  }
+  return out;
+}
+// ================= ANATOLIA GRAFİK GÖRÜNTÜSÜ =================
+function chartPng({bars,e8,e21,entry,sl,tps,dir,title,sub,markTime,fmt}){
+  const W=1000,H=560,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const g=cv.getContext('2d'),L=16,R=150,T=70,B=34,x1=W-R,n=bars.length;
+  g.fillStyle='#070b14';g.fillRect(0,0,W,H);
+  const lv=[[entry,'ENT','#fb923c'],[sl,'SL','#ff5252'],[(tps||[])[0],'TP1','#facc15'],[(tps||[])[1],'TP2','#38bdf8']].filter(x=>isN(x[0]));
+  let lo=Math.min(...bars.map(b=>b.l),...lv.map(x=>x[0])),hi=Math.max(...bars.map(b=>b.h),...lv.map(x=>x[0]));
+  const pad=(hi-lo)*.06||1e-6;lo-=pad;hi+=pad;
+  const Y=p=>H-B-(p-lo)/(hi-lo)*(H-T-B),step=(x1-L)/n,X=i=>L+(i+.5)*step;
+  g.font='12px monospace';g.textBaseline='middle';
+  for(let k=0;k<=5;k++){const p=lo+(hi-lo)*k/5,y=Y(p);g.strokeStyle='#1e293b';g.lineWidth=1;g.beginPath();g.moveTo(L,y);g.lineTo(x1,y);g.stroke();g.fillStyle='#64748b';g.fillText(fmt(p),x1+8,y)}
+  g.fillStyle='#64748b';g.textBaseline='alphabetic';
+  for(let k=0;k<5;k++){const i=Math.round((n-1)*k/4);if(bars[i]&&bars[i].t)g.fillText(clock(bars[i].t),Math.min(X(i)-14,x1-40),H-10)}
+  bars.forEach((b,i)=>{const up=b.c>=b.o,col=up?'#00e676':'#ff5252',cx=X(i),bw=Math.max(2,step*.62);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=1;g.beginPath();g.moveTo(cx,Y(b.h));g.lineTo(cx,Y(b.l));g.stroke();g.fillRect(cx-bw/2,Math.min(Y(b.o),Y(b.c)),bw,Math.max(1.5,Math.abs(Y(b.c)-Y(b.o))))});
+  const line=(arr,col)=>{g.strokeStyle=col;g.lineWidth=1.6;g.beginPath();let st=false;arr.forEach((v,i)=>{if(!isN(v))return;if(!st){g.moveTo(X(i),Y(v));st=true}else g.lineTo(X(i),Y(v))});g.stroke()};
+  line(e8,'#fb923c');line(e21,'#38bdf8');
+  lv.forEach(([price,lbl,col])=>{const y=Y(price);g.strokeStyle=col;g.lineWidth=1;g.setLineDash([6,4]);g.beginPath();g.moveTo(L,y);g.lineTo(x1,y);g.stroke();g.setLineDash([]);g.fillStyle='#070b14';g.fillRect(x1+4,y-9,R-8,18);g.fillStyle=col;g.font='bold 12px monospace';g.textBaseline='middle';g.fillText(`${lbl} ${fmt(price)}`,x1+8,y)});
+  const mi=bars.findIndex(b=>b.t===markTime);
+  if(mi>=0){const long=dir==='LONG',cx=X(mi),y=long?Y(bars[mi].l)+8:Y(bars[mi].h)-8;g.fillStyle=long?'#00e676':'#ff5252';g.beginPath();if(long){g.moveTo(cx,y);g.lineTo(cx-8,y+14);g.lineTo(cx+8,y+14)}else{g.moveTo(cx,y);g.lineTo(cx-8,y-14);g.lineTo(cx+8,y-14)}g.closePath();g.fill()}
+  g.textBaseline='alphabetic';g.fillStyle='#facc15';g.font='bold 22px sans-serif';g.fillText(title,L,28);
+  g.fillStyle='#94a3b8';g.font='13px sans-serif';g.fillText(sub,L,50);
+  return new Promise(res=>cv.toBlob(res,'image/png'));
+}
+function itemChart(it){
+  const{r,t,tf,sym,ex}=it;
+  return chartPng({bars:r.bars,e8:r.e8,e21:r.e21,entry:t.entry,sl:t.sl,tps:t.tps,dir:t.dir===1?'LONG':'SHORT',markTime:t.time,fmt:fp,
+    title:`${sym}.P · ${ex} · ${TFL[tf]} · ${t.dir===1?'LONG':'SHORT'}`,sub:`ANATOLIA 1071 V.8 LITE · EMA ${A.ef} (turuncu) / EMA ${A.es} (mavi) · Entry / SL / TP`});
+}
+// ================= TELEGRAM GÖNDER =================
+function normChat(s){s=String(s||'').trim();const p=s.match(/t\.me\/c\/(\d+)/i);if(p)return'-100'+p[1];const u=s.match(/t\.me\/([A-Za-z]\w{3,})/i);if(u)return'@'+u[1];return/^[A-Za-z]\w{4,}$/.test(s)?'@'+s:s}
+async function tg(method,params){
+  const url=`https://api.telegram.org/bot${CFG.token}/${method}?${new URLSearchParams(params)}`;
+  try{return await(await fetch(url,{cache:'no-store'})).json()}catch{try{await fetch(url,{mode:'no-cors'});return{ok:true,opaque:true}}catch{return{ok:false,description:'Ağ hatası'}}}
+}
+const sleep=ms=>new Promise(z=>setTimeout(z,ms));
+async function tgR(fn){let r=await fn();if(!r.ok&&r.error_code===429){await sleep(((r.parameters&&r.parameters.retry_after)||5)*1000+500);r=await fn()}return r}
+async function tgPhoto(blob,caption){
+  const fd=new FormData();fd.append('chat_id',normChat(CFG.chat));fd.append('photo',blob,'anatolia.png');if(caption){fd.append('caption',caption);fd.append('parse_mode','HTML')}
+  try{return await(await fetch(`https://api.telegram.org/bot${CFG.token}/sendPhoto`,{method:'POST',body:fd})).json()}
+  catch{return navigator.onLine?{ok:true,opaque:true}:{ok:false,description:'Ağ hatası'}}   // CORS okumayı engellese de istek gider; çift göndermemek için tekrar denemiyoruz
+}
+const sendText=t=>tg('sendMessage',{chat_id:normChat(CFG.chat),text:t,parse_mode:'HTML',disable_web_page_preview:'true'});
+// Her çağrı = TEK mesaj (tek coin/periyot). Grafik varsa fotoğraf + altyazı olarak gider.
+async function sendTG(html,item){
+  if(!CFG.token||!CFG.chat)return{ok:false,description:'Token / chat ID eksik'};
+  if(item&&CFG.chart){
+    try{
+      const blob=await itemChart(item);
+      if(blob){
+        if(html.replace(/<[^>]+>/g,'').length<=1000){const r=await tgR(()=>tgPhoto(blob,html));if(r.ok)return r}
+        else{const ph=await tgR(()=>tgPhoto(blob,html.split('\n')[0]));if(ph.ok)return await tgR(()=>sendText(html))}
+      }
+    }catch(e){log('Grafik oluşturulamadı: '+(e.message||e),'er')}
+  }
+  const parts=[];let cur='';for(const b of html.split('\n\n')){if((cur+'\n\n'+b).length>3800&&cur){parts.push(cur);cur=b}else cur=cur?cur+'\n\n'+b:b}if(cur)parts.push(cur);
+  let r={ok:true};for(const p of parts){r=await tgR(()=>sendText(p));if(!r.ok)break;await sleep(400)}return r;
+}
+// ================= KANAL İZLEME =================
+function splitByCoin(txt){
+  // Karışık mesajı coin bazında parçalar: her coin kendi satırını (BUY/SELL, miktar, fiyat) alır
+  const hits=[];
+  const tryB=b=>{b=b.replace(/\.P$/,'');for(const c of[b+'USDT','1000'+b+'USDT'])if(SYM.has(c))return c;return null};
+  for(const m of txt.matchAll(/([A-Z0-9]{2,15})(?:\/|-|_)?USDT(?:\.P|PERP)?/gi)){const c=m[1].toUpperCase()+'USDT';if(SYM.has(c))hits.push([m.index,c])}
+  for(const m of txt.matchAll(/[#$]([A-Z0-9]{2,12})/gi)){const c=tryB(m[1].toUpperCase());if(c)hits.push([m.index,c])}
+  hits.sort((a,b)=>a[0]-b[0]);
+  const out=new Map();
+  hits.forEach((h,i)=>{
+    const end=i+1<hits.length?hits[i+1][0]:txt.length;
+    const s=txt.slice(h[0],end).replace(/[^\p{L}\p{N}.,@%)]+$/u,'').replace(/\s+/g,' ').trim();
+    if(!out.has(h[1]))out.set(h[1],[]);out.get(h[1]).push(s);
+  });
+  return out;
+}
+function extractCoins(txt){
+  const found=new Set(),up=txt.toUpperCase();
+  const tryB=b=>{b=b.replace(/\.P$/,'');for(const c of[b+'USDT','1000'+b+'USDT'])if(SYM.has(c)){found.add(c);return}};
+  for(const m of up.matchAll(/([A-Z0-9]{2,15})(?:\/|-|_)?USDT(?:\.P|PERP)?/g))if(SYM.has(m[1]+'USDT'))found.add(m[1]+'USDT');
+  for(const m of up.matchAll(/[#$]([A-Z0-9]{2,12})/g))tryB(m[1]);
+  return[...found].slice(0,5);
+}
+function parseChannel(html){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  return[...doc.querySelectorAll('.tgme_widget_message[data-post]')].map(el=>{
+    const te=el.querySelector('.tgme_widget_message_text');if(te)te.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));
+    return{id:+el.dataset.post.split('/')[1],text:te?te.textContent:''};
+  }).filter(x=>x.id&&x.text);
+}
+const SEEN=LS('anb_seen',{}),COOL=LS('anb_cool',{});let timer=null,busy=false,QUEUE=Promise.resolve();
+async function handle(sym,ch,txt,id){
+  const last=COOL[sym]||0;if(CFG.cool&&Date.now()-last<CFG.cool*60000){log(`${sym} bekleme süresinde, atlandı`);return}
+  log(`📡 ${ch}: ${sym} bulundu → analiz ediliyor (${CFG.tfs.join(', ')})`);
+  const items=await buildMsgs(sym,ch,txt,id);
+  if(!items.length){log(`${sym}: bildirim koşulunu sağlayan Anatolia sinyali yok (sinyal + RSI ≥ ${CFG.minRsi})`);return}
+  COOL[sym]=Date.now();SV('anb_cool',COOL);
+  for(const it of items){   // her periyot sinyali ayrı mesaj
+    log(it.text.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'),'inf');
+    if(CFG.send){const r=await sendTG(it.text,it);log(r.ok?`Telegram'a gönderildi ✓ (${sym} ${it.tf})`:'Telegram HATA: '+(r.description||'?'),r.ok?'ok':'er');await sleep(1100)}
+  }
+}
+async function pollOnce(){
+  if(busy)return;busy=true;
+  try{
+    await loadSyms();
+    for(const ch of CFG.channels.split('\n').map(s=>s.trim().replace(/^.*t\.me\/(s\/)?/,'').replace(/^@/,'')).filter(Boolean)){
+      let msgs;try{msgs=parseChannel(await get(`https://t.me/s/${ch}?_=${Date.now()}`,{direct:false,ok:t=>t.includes('tgme_widget_message')}))}catch{log(`@${ch} okunamadı (proxy engeli olabilir)`,'er');continue}
+      if(!msgs.length)continue;msgs.sort((a,b)=>a.id-b.id);
+      if(SEEN[ch]==null){const base=msgs.slice(0,Math.max(0,msgs.length-CFG.first));SEEN[ch]=base.length?base[base.length-1].id:0;log(`@${ch} bağlandı (${msgs.length} mesaj görüldü)`,'ok')}
+      for(const m of msgs.filter(x=>x.id>SEEN[ch])){
+        SEEN[ch]=m.id;SV('anb_seen',SEEN);
+        const segs=splitByCoin(m.text),coins=[...segs.keys()].slice(0,10);
+        if(!coins.length){log(`@${ch} #${m.id}: coin bulunamadı`);continue}
+        for(const c of coins)await handle(c,ch,segs.get(c).join(' · '),m.id);
+      }
+      SV('anb_seen',SEEN);
+    }
+    $('st').textContent='Son kontrol: '+new Date().toLocaleTimeString('tr-TR');
+  }catch(e){log('Hata: '+(e.message||e),'er')}finally{busy=false}
+}
+$('bStart').onclick=()=>{
+  if(timer){clearInterval(timer);timer=null;$('bStart').textContent='▶ Başlat';$('bStart').className='go';$('st').textContent='Durduruldu.';return}
+  fromUI();if(CFG.send&&(!CFG.token||!CFG.chat)){log('Token ve hedef kanal gerekli (ya da gönderme kutusunu kapatın)','er');return}
+  $('bStart').textContent='■ Durdur';$('bStart').className='stop';log('Bot başladı. Bu sekmeyi açık tutun.','ok');pollOnce();timer=setInterval(pollOnce,CFG.poll*1000);
+};
+$('bTest').onclick=async()=>{fromUI();const r=await sendTG('🦅 <b>ANATOLIA botu</b> bağlantı testi ✓');log(r.ok?'Test mesajı gönderildi ✓':'Telegram HATA: '+(r.description||'?')+' → bot token/chat ID doğru mu, bot kanalda yönetici mi?',r.ok?'ok':'er')};
+$('bMan').onclick=async()=>{fromUI();await loadSyms();let s=$('man').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!s.endsWith('USDT'))s+='USDT';if(!SYM.has(s)){log(s+' borsada bulunamadı','er');return}const keep=COOL[s];COOL[s]=0;await handle(s,'manuel','Manuel analiz',0);COOL[s]=keep||0};
+</script></body></html>
