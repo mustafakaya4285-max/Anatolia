@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05070d">
+<meta name="referrer" content="no-referrer">
+<title>SCALPERDAYI TRADING DESK</title><link rel="icon" href="data:image/jpeg;base64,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">
+<style>
+:root{--bg:#05070d;--p:#090d16;--ln:#16202f;--tx:#dbe6f5;--dm:#7488a3;--cy:#4fd1ff;--pu:#8b7cf6;--ye:#f5c542;--bl:#3b82f6;--rd:#ef4458;--gr:#2fd98b;--or:#ff9a3c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:12px/1.4 "SF Mono",Menlo,Consolas,monospace;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#0b101a;border:1px solid var(--ln);padding:5px 10px}
+button.on{background:var(--cy);border-color:var(--cy);color:#000;font-weight:800}
+input,select{background:#0b101a;border:1px solid var(--ln);padding:4px 6px;color:#fff;max-width:100%}
+input[type=number]{width:78px}
+header{display:flex;align-items:center;gap:14px;padding:8px 12px;border-bottom:1px solid var(--ln);background:#070a12;flex-wrap:wrap}
+.logo{width:46px;height:46px;border-radius:10px;object-fit:cover;box-shadow:0 0 0 1px var(--ln)}
+h1{font-size:17px;letter-spacing:.14em}h1 span{color:var(--cy);font-size:12px}
+.sub{color:var(--dm);font-size:10px}
+.kpis{display:flex;gap:6px;flex:1;min-width:280px;justify-content:flex-end;flex-wrap:wrap}
+.kpi{border-top:2px solid var(--c);background:var(--p);padding:4px 10px;min-width:84px}
+.kpi b{display:block;font-size:17px}.kpi small{color:var(--dm);font-size:9px}
+.clock{font-size:19px;font-weight:700;border:1px solid var(--ye);border-radius:20px;padding:4px 12px}
+.bar1{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#070a12;border-bottom:1px solid var(--ln)}
+.bar1 label{color:var(--dm);display:flex;align-items:center;gap:4px}
+.coin{font-weight:800;position:relative}.coin.sel{border-color:var(--gr);color:var(--gr)}.coin.view{box-shadow:0 0 0 2px var(--ye)}
+.coin small{display:block;font-weight:400;font-size:10px;color:var(--tx)}
+#bScan{display:flex;align-items:center;gap:9px;padding:4px 12px;text-align:left;background:#0b101a;border-color:var(--ln);color:var(--tx)}
+#bScan .sw{width:34px;height:18px;border-radius:9px;background:#2a3446;position:relative;flex:none}
+#bScan .sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#7488a3;transition:left .15s}
+#bScan b{display:block;font-size:11px;letter-spacing:.04em}#bScan small{display:block;font-size:10px;color:var(--dm);font-weight:400}
+#bScan.on{background:#0b1f17;border-color:var(--gr);color:var(--tx)}#bScan.on .sw{background:var(--gr)}#bScan.on .sw i{left:18px;background:#fff}#bScan.on small{color:var(--gr)}
+:is(#bScan,#bHelp){display:flex;align-items:center;gap:9px;padding:4px 12px;text-align:left;background:#0b101a;border-color:var(--ln);color:var(--tx)}
+:is(#bScan,#bHelp) .sw{width:34px;height:18px;border-radius:9px;background:#2a3446;position:relative;flex:none}
+:is(#bScan,#bHelp) .sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#7488a3;transition:left .15s}
+:is(#bScan,#bHelp) b{display:block;font-size:11px;letter-spacing:.04em}:is(#bScan,#bHelp) small{display:block;font-size:10px;color:var(--dm);font-weight:400}
+:is(#bScan,#bHelp).on{background:#0b1f17;border-color:var(--gr);color:var(--tx)}:is(#bScan,#bHelp).on .sw{background:var(--gr)}:is(#bScan,#bHelp).on .sw i{left:18px;background:#fff}:is(#bScan,#bHelp).on small{color:var(--gr)}
+#bRekt{display:flex;align-items:center;gap:9px;padding:4px 12px;text-align:left;background:#0b101a;border-color:var(--ln);color:var(--tx)}
+#bRekt .sw{width:34px;height:18px;border-radius:9px;background:#2a3446;position:relative;flex:none}
+#bRekt .sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#7488a3;transition:left .15s}
+#bRekt b{display:block;font-size:11px;letter-spacing:.04em}#bRekt small{display:block;font-size:10px;color:var(--dm);font-weight:400}
+#bRekt.on{background:#0b1f17;border-color:var(--gr)}#bRekt.on .sw{background:var(--gr)}#bRekt.on .sw i{left:18px;background:#fff}#bRekt.on small{color:var(--gr)}
+.scanlbl{color:var(--dm);font-size:10px;margin-left:8px}
+.tf button{padding:3px 7px;font-size:11px}
+.tick{display:flex;gap:22px;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--ln);background:#080b13;padding:5px 12px;font-size:11px}
+.tick .live{background:var(--rd);color:#fff;padding:1px 8px;font-weight:700}.tick .live.ok{background:var(--gr);color:#000}
+.tabs{display:flex;gap:4px;padding:6px 10px;background:#070a12;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:30;overflow-x:auto}
+.tabs button{flex:1 0 auto;min-height:38px;font-weight:700}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;align-items:start}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pan{background:var(--p);border:1px solid var(--ln);overflow:hidden;min-width:0}
+.ph{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--ln);font-size:11px;color:var(--dm);flex-wrap:wrap}
+.ph b{color:#fff}.ph .lv{margin-left:auto;background:var(--ye);color:#000;padding:1px 7px;font-weight:800;font-size:10px}
+.desc{display:none;padding:6px 10px;font-size:11px;color:#a9bdd8;background:#0d1524;border-bottom:1px solid var(--ln)}
+body.help .desc{display:block}
+canvas{display:block;width:100%}
+.wide{margin:6px}
+.an{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px}
+.ac{border:1px solid var(--ln);border-top:2px solid var(--c);background:#0b101a;padding:6px;font-size:10px;min-width:0}
+.ac b{display:block;color:#fff}
+.meter{height:6px;background:#0f1623;position:relative;margin:4px 0}.meter i{position:absolute;top:0;bottom:0;left:0}
+.dbt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 6px 6px}
+.dbx{border:1px solid var(--ln);background:#0b101a;padding:8px;min-width:0}
+.big{font-size:19px;font-weight:800}
+.up{color:var(--gr)}.dn{color:var(--rd)}.wt{color:var(--ye)}.dm{color:var(--dm)}
+.tbl{width:100%;border-collapse:collapse;font-size:11px}.tbl td,.tbl th{padding:4px 6px;border-bottom:1px solid var(--ln);text-align:left}.tbl th{color:var(--dm);font-weight:400}
+.click{cursor:pointer}.click:hover{background:#111a2a}
+.scroll{overflow:auto;max-height:260px}
+.tag{display:inline-block;padding:0 7px;font-weight:800;font-size:10px;color:#001;background:var(--c)}
+.msg{padding:4px 6px;margin-bottom:3px;border-left:3px solid var(--c);background:#0c1220;font-size:10px}
+.st{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px}
+.stn{border:1px solid var(--ln);border-top:2px solid var(--c);padding:6px;min-height:84px;font-size:10px;color:var(--dm);min-width:0}
+.stn.on{background:#10202b;box-shadow:0 0 0 1px var(--c) inset;color:#fff}
+.stn i{display:block;width:22px;height:22px;border-radius:50%;background:var(--c);margin:3px 0}
+/* sinyal ekranı */
+#signals{border:2px solid var(--ye)}
+.sig{margin:6px;border:1px solid var(--ln);border-left:4px solid var(--c);background:#0b101a;padding:8px}
+.sig .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;cursor:pointer}
+.dir{font-size:15px;font-weight:900;padding:1px 10px;background:var(--c);color:#001}
+.lv5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}
+.lv5 div{border:1px solid var(--ln);padding:4px;min-width:0;overflow:hidden}.lv5 small{display:block;color:var(--dm);font-size:9px}.lv5 b{font-size:12px}
+.tfs{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.tfs span{border:1px solid var(--ln);padding:1px 5px;font-size:10px;cursor:pointer;color:var(--dm)}
+.tfs span.L{background:var(--gr);color:#001;font-weight:800}.tfs span.S{background:var(--rd);color:#fff;font-weight:800}.tfs span.v{outline:2px solid var(--ye)}
+/* diğer sekmeler */
+.box{margin:6px;padding:12px;border-radius:12px}
+.g{display:grid;gap:10px;margin-top:10px}.g>div{min-width:0}
+.card{background:#0a0f18;border:1px solid var(--ln);border-radius:10px;padding:10px;min-width:0}
+.ct{color:var(--dm);font-size:11px;margin-bottom:6px}
+.kv{display:flex;justify-content:space-between;gap:8px;margin:3px 0}
+.logl{height:230px;overflow:auto}.logl div{padding:3px 0;border-bottom:1px solid var(--ln)}
+#view_desk{background:#050a07}#view_desk .card{background:#0a130d;border-color:#16301f}
+.dk1{grid-template-columns:220px 1fr 250px}.dk2{grid-template-columns:260px 1fr}.dk3{grid-template-columns:1fr 1fr}
+.wh1{grid-template-columns:160px 1fr 250px}.wh2{grid-template-columns:1fr 360px}
+.form{display:grid;grid-template-columns:160px 1fr;gap:8px;align-items:center;max-width:640px}
+.warn{border:1px solid var(--or);background:#1d1407;padding:10px;margin:8px 0;border-radius:8px}
+pre{white-space:pre-wrap;word-break:break-all;background:#05070d;border:1px solid var(--ln);padding:8px;font-size:11px}
+.guide h3{margin:14px 0 4px;color:var(--cy);font-size:13px}.guide p,.guide li{margin:3px 0;color:#c4d3ea}.guide ul{padding-left:18px}
+.ftr{position:sticky;bottom:0;display:flex;gap:18px;flex-wrap:wrap;padding:6px 12px;background:#070a12;border-top:1px solid var(--ln);color:var(--dm);font-size:10px;z-index:9}
+@media(max-width:1000px){.grid,.dbt,.dk1,.dk2,.dk3,.wh1,.wh2{grid-template-columns:1fr}.an,.st{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.ftr{position:static}.row{grid-template-columns:1fr!important}.an,.st{grid-template-columns:repeat(2,1fr)}.lv5{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}}
+
+.mq{flex:1;min-width:0;overflow:hidden}.tick{align-items:center}
+.mqi{display:inline-block;white-space:nowrap;padding-left:100%;animation:mq var(--d,40s) linear infinite;will-change:transform}
+.mqi>span{margin-right:48px}.mq:hover .mqi{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+.vt1{grid-template-columns:1fr 1fr 1fr}.vtk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
+#view_vt .kpi b{font-size:16px}#view_vt .tbl td,#view_vt .tbl th{white-space:nowrap}#view_vt .form{grid-template-columns:150px 1fr}
+#view_vt label{display:inline-flex;align-items:center;gap:4px;margin-right:10px}
+@media(max-width:1000px){.vt1{grid-template-columns:1fr}}
+</style></head><body class="help">
+<header>
+ <img class="logo" alt="SCALPERDAYI" src="data:image/jpeg;base64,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">
+ <div><h1>SCALPERDAYI <span style="font-size:inherit;color:inherit;letter-spacing:0"><b class="up">▲</b><b class="dn">▼</b></span> TRADING DESK</h1><div class="sub" id="sub">Altı analist ajan · Karar ağacı · Vadeli işlem sinyalleri</div></div>
+ <div class="kpis">
+  <div class="kpi" style="--c:var(--gr)"><small>SANAL KASA</small><b id="kEq">$100</b></div>
+  <div class="kpi" style="--c:var(--cy)"><small>NET KÂR/ZARAR</small><b id="kNet">$0</b></div>
+  <div class="kpi" style="--c:var(--ye)"><small>AÇIK İŞLEM</small><b id="kOpen">0</b></div>
+  <div class="kpi" style="--c:var(--bl)"><small>KAZANAN / KAPANAN</small><b id="kWin">0/0</b></div>
+  <div class="kpi click" style="--c:var(--or)" id="kSigBox"><small>AKTİF SİNYAL ▼</small><b id="kSig">0</b></div>
+ </div>
+ <div class="clock" id="clock">00:00:00</div>
+</header>
+<div class="bar1" id="coinBar"></div>
+<div class="bar1">
+ <label style="display:none">ATR<input id="cAtr" type="number" min="1" max="5" step="0.1"></label><label style="display:none">Kâr al<select id="cTp"><option value="1">TP1 (1R)</option><option value="2">TP2 (2R)</option><option value="3">TP3 (3R)</option></select></label>
+ <div style="display:none"><label>Kasa $<input id="cBank" type="number" min="1" step="10"></label><label>Kaldıraç<input id="cLev" type="number" min="1" max="125" step="1">x</label><label>Borsa<select id="cEx"></select></label><label>Emir<select id="cType"><option value="taker">Piyasa (taker)</option><option value="maker">Limit (maker)</option></select></label><label>Maker %<input id="cMk" type="number" min="0" step="0.001"></label><label>Taker %<input id="cTk" type="number" min="0" step="0.001"></label><label>İşlem başı risk %<input id="cRisk" type="number" min="0.1" max="100" step="0.5"></label><label style="display:none"><input type="checkbox" id="cAuto"></label></div>
+ <button id="bHelp" class="on" style="margin-left:auto"><span class="sw"><i></i></span><span><b>AÇIKLAMALAR</b><small id="bHelpSt">● AÇIK</small></span></button>
+</div>
+<div class="bar1 tf" id="tfBar"></div>
+<nav class="tabs" id="tabs"><button data-tab="main" class="on">◉ ANA PANO</button><button data-tab="desk">▦ İŞLEM MASASI</button><button data-tab="wheel">◎ AJAN ÇARKI</button><button data-tab="vt">💹 SANAL İŞLEM</button><button data-tab="real">⚡ GERÇEK İŞLEM</button><button data-tab="guide">📖 REHBER</button></nav>
+<div class="tick"><span class="live" id="liveTag">● BAĞLANIYOR</span><div class="mq"><div class="mqi" id="tick"></div></div></div>
+
+<main id="view_main">
+<div class="pan wide"><div class="ph"><b>ANALİST KURULU</b><span id="anTitle">—</span><span class="lv" id="anLv">BEKLE</span></div>
+ <div class="desc">Seçili koinin seçili zaman dilimi için altı ayrı bakış açısı oy verir. Yüzde, o analiste göre fiyatın yükselme olasılığı puanıdır (50 = kararsız). En az 4 analist aynı yönde ve ortalama güven %55+ ise, risk yöneticisi de itiraz etmezse sinyal üretilir.</div>
+ <div class="an" id="anBoard"></div><div class="dbt"><div class="dbx" id="anDebate"></div><div class="dbx" id="anRisk"></div><div class="dbx" id="anTrader"></div></div></div>
+<div class="grid" style="padding-top:0">
+ <div class="pan"><div class="ph"><b>PİYASA RADARI</b>son 24 saatin en çok hareket edenleri · tıkla</div><div class="desc">Hacmi yüksek koinler içinde en çok yükselen ve düşenler. Bir satıra tıklarsan o koin açılır.</div><div class="scroll" style="max-height:170px"><table class="tbl"><tbody id="radarTbl"></tbody></table></div></div>
+ <div class="pan"><div class="ph"><b>VERİ AĞI</b>kullanılan kaynaklar</div><div class="desc">Verilerin gelip gelmediğini gösterir. Yeşil nokta: kaynak çalışıyor. Canlı fiyat WebSocket'ten, mumlar Binance Futures'tan gelir.</div><div id="srcBox" style="padding:8px 10px"></div></div>
+</div>
+<div class="grid" style="padding-top:0">
+<div class="col">
+ <div class="pan"><div class="ph"><b>DURUM DEVRESİ</b>göstergeler ve zaman dilimi gökdelenleri</div><div class="desc">Soldaki çubuklar: momentum (hız), oynaklık, alıcı/satıcı baskısı ve ortalamadan uzaklık. Sağdaki sütunlar her zaman dilimini gösterir: yeşil = yükseliş ağırlıklı, kırmızı = düşüş, yüksek sütun = daha güçlü. Alttaki grafik yükselme olasılığının zaman dilimlerine göre değişimidir.</div>
+  <div class="row" style="grid-template-columns:1fr 1.1fr"><div id="feat" style="padding:8px"></div><canvas id="iso" height="200"></canvas></div><canvas id="stream" height="110"></canvas></div>
+ <div class="pan"><div class="ph"><b>AJAN HATTI</b>ajanlar arası mesajlar</div><div class="desc">Halkadaki her dilim bir analisttir; dışındaki çizgiler uzadıkça görüşü daha güçlüdür. Sağda ajanların ne dediği yazar.</div>
+  <div class="row" style="grid-template-columns:1.1fr 1fr"><canvas id="chord" height="300"></canvas><div id="conv" style="height:300px;overflow:hidden;padding:4px"></div></div></div>
+ <div class="pan"><div class="ph"><b>İŞLEM DÖNGÜSÜ</b>altı istasyon</div><div class="desc">Sistemin sırasıyla yaptığı işler: veri alma, gösterge hesaplama, analist oylaması, risk denetimi, kasaya göre miktar belirleme, sanal emir.</div><div class="st" id="stations"></div></div>
+ <div class="pan"><div class="ph"><b>HALKA</b>bir çekirdek, altı ajan</div><div class="desc">Ortadaki çekirdek seçili koindir. Her ajanın rengi ve oku (▲ yükselir / ▼ düşer) o anki oyunu gösterir.</div><canvas id="halo" height="360"></canvas></div>
+ <div class="pan" id="signals"><div class="ph"><b>📡 SİNYAL EKRANI</b>LONG · SHORT · BEKLE<span class="lv" id="sigLv">0 SİNYAL</span></div>
+  <div class="desc">Seçtiğin koinler ve TARAMA sonuçları burada görünür. Giriş, SL (zarar durdur) ve TP (kâr al) fiyatları sinyal doğduğu anda sabitlenir. Zaman dilimi kutusuna tıklayınca o dilimin ayrıntısı açılır.</div>
+  <div id="scanStat" style="padding:6px 10px"></div><div id="sigSel"></div><div id="sigScan"></div></div>
+</div>
+<div class="col">
+ <div class="pan"><div class="ph"><b>SANAL İŞLEM DEFTERİ</b>açık ve kapanan işlemler<button id="bCsv" style="margin-left:auto">⬇ CSV</button><button id="bReset">Sıfırla</button></div><div class="desc">Gerçek para kullanılmaz. Sinyal gelince sanal kasadan işlem açılır, canlı fiyat SL veya TP'ye değince kapanır. Ücretler düşülür; fonlama ücreti ve kayma hesaba katılmaz.</div><div class="scroll"><table class="tbl"><tbody id="book"></tbody></table></div></div>
+ <div class="pan"><div class="ph"><b>KARAR İZİ</b>ağacın izlediği yol</div><div class="desc">Karar ağacı şu anki durumu adım adım sorularla sınıflandırır. En alttaki yeşil kutu vardığı sonuçtur (yükselme olasılığı ve geçmişte kaç benzer örnek olduğu).</div><canvas id="flame" height="180"></canvas></div>
+ <div class="row">
+  <div class="pan"><div class="ph"><b>KORELASYON HARİTASI</b></div><div class="desc">Diğer koinler seçili koinle ne kadar birlikte hareket ediyor? Merkeze yakın = çok benzer. Kırmızı = ters yönde. Tıklanabilir.</div><canvas id="ent" height="250"></canvas></div>
+  <div class="pan"><div class="ph"><b>KARAR AĞACI</b></div><div class="desc">Geçmiş mumlardan öğrenen model. "Sınama isabeti" modelin görmediği son verideki başarısıdır; %50 civarı yazı tura demektir.</div><canvas id="tree" height="250"></canvas></div>
+ </div>
+ <div class="pan"><div class="ph"><b>GRAFİK VE ÖLÇÜMLER</b><span id="chTitle">—</span></div><div class="desc">Mum grafiği (sinyal varsa giriş/SL/TP çizgileri), ısı haritası (yeşil = normalden yüksek, kırmızı = düşük) ve olası fiyat yolları (geçmiş hareketlerden rastgele üretilir; kesin tahmin değildir).</div>
+  <div class="row" style="grid-template-columns:1.5fr 1fr"><canvas id="candle" height="230"></canvas><canvas id="heat" height="230"></canvas></div><canvas id="fan" height="130"></canvas></div>
+ <div class="pan"><div class="ph"><b>SKOR MERDİVENİ</b>dağılım ve kararlar</div><div class="desc">Analiz edilen tüm koin/zaman dilimlerinin güven puanı dağılımı, LONG/SHORT/BEKLE oranı ve en yüksek puanlılar.</div>
+  <div class="row" style="grid-template-columns:1.6fr 1fr"><canvas id="dens" height="140"></canvas><canvas id="don" height="140"></canvas></div><table class="tbl"><tbody id="ladder"></tbody></table></div>
+</div></div>
+</main>
+
+<section id="view_desk" class="box hidden">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div class="big">SCALPERDAYI <span class="up">İşlem Masası</span></div><div class="dm" id="dk_clk"></div></div><div style="text-align:right"><div class="big" style="font-size:28px" id="dk_bal">—</div><div class="dm" id="dk_bsub"></div></div></div>
+ <div class="g dk1">
+  <div class="card"><div class="ct">SİNYAL GÜÇLERİ</div><div class="desc">0-100 arası. 50 üstü güçlü/yüksek demektir.</div><div id="dk_grp"></div><div class="kv" style="border:1px solid #16301f;padding:8px;border-radius:8px"><span class="dm">GÜVEN PUANI</span><b class="up big" id="dk_vibe">—</b></div><div class="dm" id="dk_stats"></div></div>
+  <div class="card"><div class="ct">SİNYAL HALKASI · koin seçmek için tıkla</div><div class="desc">▲ yeşil = LONG, ▼ kırmızı = SHORT, sarı = beklemede.</div><canvas id="dk_ring" height="320"></canvas></div>
+  <div class="card"><div class="ct">CANLI POZİSYON / SİNYAL</div><div id="dk_pos"></div></div>
+ </div>
+ <div class="g dk2"><div class="card"><div class="ct">SİNYAL RADARI · noktaya tıkla</div><div class="desc">Her nokta bir koin/zaman dilimi. Merkeze yakın = güven puanı yüksek.</div><canvas id="dk_radar" height="260"></canvas></div><div class="card"><div class="ct" id="dk_pair">—</div><canvas id="dk_chart" height="260"></canvas></div></div>
+ <div class="g dk3"><div class="card"><div class="ct">BOT GÜNLÜĞÜ <span class="up">● canlı</span></div><div class="logl" id="dk_log"></div></div><div class="card"><div class="ct">KAPANAN SANAL İŞLEMLER</div><div class="logl"><table class="tbl"><tbody id="dk_ent"></tbody></table></div></div></div>
+</section>
+
+<section id="view_wheel" class="box hidden">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="big">SCALPERDAYI <span style="color:#4f8bff">Ajan Çarkı</span></div><div style="text-align:right"><div class="big" style="font-size:28px" id="wh_eq">—</div><div class="dm" id="wh_eqs"></div></div></div>
+ <div class="g wh1">
+  <div class="card" id="wh_stats"></div>
+  <div class="card"><div class="desc">İç halka: sistemin görevleri (yanan = o an çalışan). Dış halka: koinler; tıklayınca o koin açılır.</div><canvas id="wh_wheel" height="430"></canvas></div>
+  <div><div id="wh_act" class="big" style="padding:12px;text-align:center;border-radius:8px">BEKLE</div><div class="card" style="margin-top:10px;border-color:#ff8a1f" id="wh_pos"></div></div>
+ </div>
+ <div class="g wh2"><div class="card"><div class="ct" id="wh_ct"></div><canvas id="wh_chart" height="340"></canvas></div><div class="card"><div class="ct">CANLI KAYIT</div><div class="logl" style="height:340px" id="wh_log"></div></div></div>
+</section>
+
+<section id="view_vt" class="box hidden">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div class="big">💹 Sanal İşlem <span id="vtBadge" class="tag" style="--c:var(--dm)">DURDU</span></div><div class="dm">Sinyal kaynağı: bu panelin 6 analist + risk kapısından geçen sinyalleri (karar ağacı dahil tam analiz) · gerçek emir gönderilmez</div></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button id="vtStart" class="on">▶ Botu Başlat</button><button id="vtCloseAll">Tümünü kapat</button><button id="vtReset">Sıfırla</button></div></div>
+ <div class="g vt1">
+  <div class="card"><div class="ct">AYARLAR</div><div class="form">
+   <span>Borsa</span><select id="vtEx"></select>
+   <span>Fee % (taker, tek yön)</span><input id="vtFee" type="number" step="any" min="0">
+   <span>Kaldıraç</span><input id="vtLev" type="number" min="1" max="125" step="1">
+   <span>SL: ATR çarpanı ×</span><input id="vtAtr" type="number" min="1" max="5" step="0.1">
+   <span>Pozisyon modu</span><select id="vtPos"><option value="hedge">Çift yön (Hedge)</option><option value="oneway">Tek yön (One-way)</option></select>
+   <span>Marjin modu</span><select id="vtMg"><option value="isolated">İzole (Isolated)</option><option value="cross">Çapraz (Cross)</option></select>
+   <span>Başlangıç kasası $</span><input id="vtBank" type="number" min="1" step="any">
+   <span>TP paylaşımı</span><select id="vtTp"><option value="eq">Eşit paylı (TP1…TP3 + kademeli stop)</option><option value="tp1">TP1'de tamamını kapat</option></select>
+   <span>Min güven %</span><input id="vtConf" type="number" min="50" max="99" step="1">
+   <span>Asgari emir $ (borsa)</span><input id="vtMinN" type="number" min="0.1" step="any"></div>
+   <div style="margin-top:8px"><button id="vtSave" class="on">💾 Kaydet</button> <span id="vtSaveSt" class="dm"></span></div><div id="vtNote" class="dm" style="margin-top:8px"></div></div>
+  <div class="card"><div class="ct">İŞLEME GİRİLECEK KOİNLER</div>
+   <label><input type="radio" name="vtCm" value="list"> Seçili koinler</label><label><input type="radio" name="vtCm" value="all"> Tüm sinyaller (taramayı açar)</label>
+   <div id="vtChips" style="margin:8px 0;display:flex;gap:4px;flex-wrap:wrap"></div>
+   <input id="vtAdd" list="allCoins" placeholder="+ koin (örn. AVAX)" size="16"> <button id="vtAddB">Ekle</button>
+   <div class="dm" style="margin-top:8px">Kural: bir koinde aynı yönde açık işlem (TP/SL olmamış) varken, hangi zaman diliminden gelirse gelsin aynı yöndeki sinyale girilmez; ters yöndeki sinyale girilir. İşlem kapanınca aynı yöndeki yeni sinyale tekrar girilir.</div><div class="dm" style="margin-top:6px"><b>REKT kanalı:</b> üstteki REKT düğmesi açıkken t.me/REKTbinance'ten gelen koinler hemen analiz edilir; analizi geçenlere, listede olmasalar bile aynı kurallarla (min güven, aynı yön kuralı, kasa) girilir.</div></div>
+  <div class="card"><div class="ct">TELEGRAM</div><div class="form">
+   <span>Bot token</span><input id="tgTok" type="password" autocomplete="off">
+   <span>Chat / kanal ID</span><input id="tgChat" placeholder="@kanal, -100… (virgülle çoklu)">
+   <span>Bildirim</span><div><label><input type="checkbox" id="tgSig"> sinyaller</label><label><input type="checkbox" id="tgCls"> kapanışlar</label></div>
+   <span>Periyodik özet</span><div><label><input type="checkbox" id="tgH1"> 1 sa</label><label><input type="checkbox" id="tgH4"> 4 sa</label><label><input type="checkbox" id="tgH24"> 24 sa</label></div></div>
+   <div style="margin-top:8px"><button id="tgNow">📨 Özeti şimdi gönder</button> <button id="tgTest">Test</button></div><div id="tgSt" class="dm" style="margin-top:6px"></div>
+   <div class="dm" style="margin-top:6px">Token yalnızca bu tarayıcının yerel hafızasında tutulur.</div></div>
+ </div>
+ <div class="vtk" id="vtSum"></div>
+ <div class="card" style="margin-top:10px"><div class="ct">AKTİF İŞLEMLER <span id="vtOpenN"></span></div><div class="scroll"><table class="tbl"><thead><tr><th>Koin</th><th>Dilim</th><th>Yön</th><th>Giriş</th><th>Anlık</th><th>SL</th><th>TP</th><th>Poz./teminat</th><th>K/Z</th></tr></thead><tbody id="vtOpenB"></tbody></table></div></div>
+ <div class="g dk3"><div class="card"><div class="ct">BİTEN İŞLEMLER <span id="vtClosedN"></span></div><div class="scroll"><table class="tbl"><thead><tr><th>Kapanış</th><th>Koin</th><th>Dilim</th><th>Yön</th><th>Giriş</th><th>Sonuç</th><th>Brüt</th><th>Fee</th><th>Net</th></tr></thead><tbody id="vtClosedB"></tbody></table></div></div>
+ <div class="card"><div class="ct">SANAL İŞLEM GÜNLÜĞÜ</div><div class="logl" id="vtLog"></div></div></div>
+ <div class="dm" style="margin-top:8px">Sanal işlemdir; gerçek emir gönderilmez. Fiyat ve sinyaller Binance Futures verisinden gelir; borsa seçimi fee ve asgari emir tutarını belirler. Sayfa açıkken izlenir; kapalıyken görülen TP/SL, sayfa açılınca 1 dk mumlarından yakalanır.</div>
+</section>
+<section id="view_real" class="box hidden">
+ <div class="big">⚡ Gerçek İşlem Ayarları</div>
+ <div class="warn"><b>Gerçek emir gönderimi bu dosyada BAĞLI DEĞİL. Pozisyon ve marjin modu, Sanal İşlem sekmesindeki bot ile ortaktır.</b> Buraya yazdıkların hiçbir yere gönderilmez ve diske kaydedilmez; sayfa kapanınca silinir. Tarayıcıda açılan bir HTML dosyası API gizli anahtarını güvenle kullanamaz. Gerçek işlem için bilgisayarında veya sunucunda çalışan küçük bir bot programı gerekir.</div>
+ <div class="g dk3">
+  <div class="card"><div class="ct">BORSA BAĞLANTI BİLGİLERİ</div><div class="form" id="rForm"></div><div id="rStat" style="margin-top:8px"></div></div>
+  <div class="card"><div class="ct">BU BİLGİLERİ NASIL ALIRSIN?</div><div id="rHow"></div>
+   <div class="ct" style="margin-top:10px">GÜVENLİK KURALLARI</div><ul style="padding-left:18px"><li>Yalnızca <b>okuma + vadeli işlem</b> izni ver.</li><li><b class="dn">Para çekme (withdraw) iznini asla açma.</b></li><li>API anahtarını botun çalışacağı IP adresine kısıtla.</li><li>Gizli anahtarı kimseyle paylaşma, sohbete veya ekran görüntüsüne koyma.</li><li>Önce borsanın deneme (testnet/demo) hesabıyla dene.</li></ul></div>
+ </div>
+ <div class="card" style="margin-top:10px"><div class="ct">EMİR ÖNİZLEME · seçili koinin güncel sinyali</div><pre id="rOrder"></pre></div>
+</section>
+
+<section id="view_guide" class="box guide hidden">
+ <div class="big">📖 Rehber: Ne ne işe yarıyor?</div>
+ <h3>Nasıl kullanılır?</h3>
+ <ul><li>Üstteki koin düğmesine ilk tıklama koini <b>seçer</b> (yeşil) ve ekrana getirir (sarı çerçeve). Seçili başka bir koine tıklamak onu ekrana getirir. Ekrandaki koine tekrar tıklamak seçimi kaldırır.</li><li><b>TARAMA</b> Binance'teki tüm USDT vadeli koinleri sırayla inceler. İlk tur birkaç dakika sürer.</li><li><b>REKT KANALI</b> açıkken t.me/REKTbinance kanalına düşen her koin (likidasyon) beklemeden analize gönderilir. Analizi geçerse normal tarama sinyali gibi işlem alınır. Sayfa açık olmalıdır.</li><li>Zaman dilimi düğmeleriyle hangi grafiklerin taranacağını seçersin. Grafiklerde gösterilen dilimi "Grafik" listesinden değiştirirsin.</li></ul>
+ <h3>LONG, SHORT, BEKLE</h3><p><b class="up">LONG</b>: fiyat yükselirse kazandırır. <b class="dn">SHORT</b>: fiyat düşerse kazandırır. <b class="wt">BEKLE</b>: şartlar yeterli değil, işlem yok.</p>
+ <h3>Giriş, SL, TP, R</h3><p>Giriş: işleme başlanan fiyat. SL: zararı sınırlayan çıkış. TP: kâr alma hedefi. R: giriş ile SL arasındaki mesafe; TP2 = 2R, yani riske edilenin iki katı hedeflenir (ücretler hariç).</p>
+ <h3>ATR stop</h3><p>ATR, son 14 mumdaki ortalama fiyat salınımıdır. Varsayılan SL = 2 × ATR. Son 20 mumun dibi (LONG) veya tepesi (SHORT) 1.5-2.5 ATR arasında kalıyorsa, daha mantıklı bir nokta olduğu için SL oraya konur ve "Dip/Tepe" yazar.</p>
+ <h3>Kasa, risk, kaldıraç, likidasyon</h3><p>"İşlem başı risk %2" ve kasa 100 $ ise SL çalıştığında yaklaşık 2 $ kaybedilecek büyüklükte pozisyon hesaplanır (ücretler dahil). Kaldıraç kârı ve zararı büyütür, gereken teminatı küçültür. Fiyat likidasyon seviyesine gelirse borsa pozisyonu zorla kapatır ve teminat gider. SL likidasyondan uzaktaysa sinyal verilmez.</p>
+ <h3>Ücret (fee)</h3><p>Maker: deftere yazılan limit emir. Taker: hemen gerçekleşen emir. Borsa değişince standart (VIP 0) oranlar otomatik gelir. Kampanya, ülke ve koine göre farklı olabilir; kutulardan düzeltebilirsin.</p>
+ <h3>Göstergeler</h3><ul><li><b>EMA 9/21/50</b>: yakın, orta ve uzun ortalama fiyat. Sıralanışları trendi gösterir.</li><li><b>RSI</b>: 70 üstü aşırı alınmış, 30 altı aşırı satılmış sayılır.</li><li><b>MACD</b>: trendin hızlanıp yavaşladığını gösterir.</li><li><b>Akış</b>: piyasa emriyle alanların satanlara oranı ve emir defterindeki dengesizlik.</li><li><b>Fonlama (funding)</b>: LONG ve SHORT tutanların birbirine ödediği ücret. Çok yüksekse kalabalık LONG'dur.</li><li><b>Baz (basis)</b>: vadeli fiyat ile endeks fiyatı arasındaki fark.</li><li><b>Korku &amp; Açgözlülük</b>: piyasanın genel ruh hali (0 korku, 100 açgözlülük).</li></ul>
+ <h3>Analistler</h3><ul><li><b>Teknik</b>: EMA, RSI, MACD. <b>Akış/Defter</b>: alıcı-satıcı baskısı. <b>Türev</b>: fonlama ve baz. <b>Duygu</b>: korku/açgözlülük (ters yorumlanır). <b>Kantitatif</b>: karar ağacı. <b>Piyasa yönü</b>: Bitcoin'in trendi.</li></ul>
+ <h3>Önemli</h3><p>Bu sinyallerin kârlı olduğu kanıtlanmış değildir. Gerçek parayla kullanmadan önce uzun süre sanal işlemle sonuçları izle. Yatırım tavsiyesi değildir.</p>
+</section>
+<div class="ftr"><span>● SCALPERDAYI TRADING DESK</span><span id="fNet">bağlanıyor</span><span id="fFee"></span><span>SANAL İŞLEM · GERÇEK EMİR GÖNDERİLMEZ</span></div>
+<script>
+/* ================= yardımcılar ================= */
+const $=id=>document.getElementById(id);
+const C={cy:'#4fd1ff',pu:'#8b7cf6',ye:'#f5c542',bl:'#3b82f6',rd:'#ef4458',gr:'#2fd98b',or:'#ff9a3c',dm:'#7488a3'};
+const TFS=['1m','3m','5m','15m','30m','1h','2h','4h','6h','8h','12h','1d','3d','1w','1M'];
+const TFL={'1m':'1dk','3m':'3dk','5m':'5dk','15m':'15dk','30m':'30dk','1h':'1sa','2h':'2sa','4h':'4sa','6h':'6sa','8h':'8sa','12h':'12sa','1d':'1gün','3d':'3gün','1w':'1hf','1M':'1ay'};
+const TFMS={'1m':6e4,'3m':18e4,'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'2h':72e5,'4h':144e5,'6h':216e5,'8h':288e5,'12h':432e5,'1d':864e5,'3d':2592e5,'1w':6048e5,'1M':2592e6};
+/* standart (VIP 0) USDT vadeli ücretleri, % — Aralık 2026 kontrolü */
+const EXCH={BINANCE:{mk:.02,tk:.05},MEXC:{mk:0,tk:.02},BITGET:{mk:.02,tk:.06},BYBIT:{mk:.02,tk:.055},KUCOIN:{mk:.02,tk:.06},BINGX:{mk:.02,tk:.05}};
+const AG=[['TEK','Teknik',C.cy,1.1],['AKŞ','Akış/Defter',C.pu,1],['TÜR','Türev',C.ye,.7],['DYG','Duygu',C.or,.5],['KNT','Kantitatif',C.gr,1.6],['PYS','Piyasa yönü',C.bl,.8]];
+const DEF={bank:100,lev:5,ex:'BINANCE',mk:.02,tk:.05,type:'taker',risk:2,atr:2,tp:2,auto:1,maxOpen:3,agree:4,minP:55,sel:['BTCUSDT','ETHUSDT'],view:'BTCUSDT',vtf:'15m',tfs:TFS.slice(),extra:[]};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const CFG=Object.assign({},DEF,load('sd_cfg',{}));
+CFG.auto=0;CFG.rekt=Object.assign({on:1,min:0},CFG.rekt||{});const save=()=>store('sd_cfg',CFG);
+const BOOK=Object.assign({open:[],closed:[],used:{}},load('sd_book',{}));
+const saveBook=()=>store('sd_book',BOOK);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f=(n,d=2)=>Number.isFinite(+n)?(+n).toFixed(d):'—';
+const fp=p=>!Number.isFinite(p)?'—':p>=1000?p.toFixed(1):p>=100?p.toFixed(2):p>=1?p.toFixed(4):p>=.01?p.toFixed(5):p.toPrecision(4);
+const usd=n=>(n<0?'-$':'+$')+Math.abs(n).toFixed(2);
+const hm=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+const short=s=>s.replace(/USDT$/,'');
+const pp=s=>short(s)+'USDT.P';
+
+/* ================= ağ: hız sınırlı istek kuyruğu ================= */
+const REST='https://fapi.binance.com';
+const PXY=[u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)];
+const NET={ok:0,fail:0,ws:false,rest:0,lastPrice:0,mode:'—',weight:[],backoff:0,src:{}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function ft(u,ms=8000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,{signal:c.signal,cache:'no-store',credentials:'omit'})}finally{clearTimeout(t)}}
+/* dakikalık ağırlık bütçesi (Binance sınırı 2400, burada 1800) */
+async function budget(w,low){for(;;){const n=Date.now();NET.weight=NET.weight.filter(x=>n-x[0]<6e4);const used=NET.weight.reduce((a,x)=>a+x[1],0);
+  if(n>NET.backoff&&used+w<=(low?1500:1800)){NET.weight.push([n,w]);return}await sleep(300)}}
+/* yalnızca herkese açık piyasa verisi istenir; hiçbir anahtar gönderilmez */
+async function api(path,w=1,low=false,src='Binance Futures'){await budget(w,low);
+  const url=path.startsWith('http')?path:REST+path;
+  try{const r=await ft(url);
+    if(r.status===429||r.status===418){NET.backoff=Date.now()+(+r.headers.get('retry-after')||60)*1000;throw 0}
+    if(r.ok){const j=await r.json();NET.ok++;NET.mode='DOĞRUDAN';NET.src[src]=Date.now();return j}
+    if(r.status>=400&&r.status<500)return null}catch(e){}
+  if(!low)for(const p of PXY){try{const r=await ft(p(url));if(r.ok){const j=await r.json();if(j&&!(j.code<0)){NET.ok++;NET.mode='ARA SUNUCU';NET.src[src]=Date.now();return j}}}catch(e){}}
+  NET.fail++;return null}
+
+/* ================= veri ================= */
+const PX={},T24={},KL={},PREM={},DEPTH={},MINN={};let ALL=[],FNG=null;
+const mapK=k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5],ct:+k[6],n:+k[8],tb:+k[9]});
+const klw=n=>n<100?1:n<500?2:5;
+/* yalnızca veri çekildiğinde kapanmış olan mumlar */
+const done=d=>d.k.filter(x=>x.ct<d.at);
+async function klines(sym,tf,limit,low){const r=await api(`/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=${limit}`,klw(limit),low);
+  if(!Array.isArray(r)||!r.length)return null;const k=r.map(mapK),key=sym+'|'+tf,old=KL[key];
+  if(!old||old.limit<=limit)KL[key]={k,at:Date.now(),limit};return k}
+async function loadMarket(){const info=await api('/fapi/v1/exchangeInfo',1);
+  if(info&&info.symbols){ALL=info.symbols.filter(s=>s.contractType==='PERPETUAL'&&s.quoteAsset==='USDT'&&s.status==='TRADING').map(s=>s.symbol);
+    info.symbols.forEach(s=>{const m=(s.filters||[]).find(x=>x.filterType==='MIN_NOTIONAL');if(m)MINN[s.symbol]=+m.notional})}
+  await load24()}
+async function load24(){const t=await api('/fapi/v1/ticker/24hr',40);if(!Array.isArray(t))return;
+  t.forEach(x=>{if(!/USDT$/.test(x.symbol))return;T24[x.symbol]={ch:+x.priceChangePercent,q:+x.quoteVolume};if(!NET.ws||!PX[x.symbol])PX[x.symbol]=+x.lastPrice})}
+async function loadPrem(){const a=await api('/fapi/v1/premiumIndex',10);if(Array.isArray(a))a.forEach(p=>PREM[p.symbol]={fund:+p.lastFundingRate,basis:+p.markPrice/+p.indexPrice-1})}
+async function loadDepth(s){const d=await api(`/fapi/v1/depth?symbol=${s}&limit=20`,2);if(!d||!d.bids)return;
+  const b=d.bids.reduce((a,x)=>a+ +x[1],0),q=d.asks.reduce((a,x)=>a+ +x[1],0);DEPTH[s]={imb:(b-q)/(b+q||1),at:Date.now()}}
+async function loadFng(){const j=await api('https://api.alternative.me/fng/?limit=1',1,false,'Korku & Açgözlülük');try{FNG=+j.data[0].value}catch(e){}}
+
+/* ---- canlı fiyat: WebSocket, kesilirse REST ---- */
+let ws=null,wsKey='',wsTry=0;
+function wsStreams(){return['!miniTicker@arr',`${CFG.view.toLowerCase()}@kline_${CFG.vtf}`]}
+function connectWS(){const key=wsStreams().join('/');if(ws&&wsKey===key&&ws.readyState<2)return;
+  if(ws){ws.onclose=null;try{ws.close()}catch(e){}}wsKey=key;
+  try{ws=new WebSocket('wss://fstream.binance.com/market/stream?streams='+key)}catch(e){return}
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}const d=m.data;if(!d)return;NET.ws=true;NET.lastPrice=Date.now();NET.src['WebSocket canlı fiyat']=Date.now();wsTry=0;
+    if(Array.isArray(d))d.forEach(x=>{PX[x.s]=+x.c});
+    else if(d.e==='kline'){const k=d.k,s=KL[d.s+'|'+k.i];PX[d.s]=+k.c;if(!s)return;
+      const o={t:k.t,o:+k.o,h:+k.h,l:+k.l,c:+k.c,v:+k.v,ct:k.T,n:k.n,tb:+k.V},last=s.k[s.k.length-1];
+      if(last.t===o.t)s.k[s.k.length-1]=o;else if(o.t>last.t){s.k.push(o);if(s.k.length>600)s.k.shift()}s.at=Date.now()}};
+  ws.onclose=()=>{NET.ws=false;wsKey='';setTimeout(connectWS,Math.min(30000,2000*++wsTry))};
+  ws.onerror=()=>{NET.ws=false}}
+async function restPrices(){if(NET.ws&&Date.now()-NET.lastPrice<6000)return;NET.ws=false;
+  if(ws&&ws.readyState===1&&Date.now()-NET.lastPrice>20000)ws.close();
+  const a=await api('/fapi/v1/ticker/price',2);if(Array.isArray(a)){a.forEach(x=>PX[x.symbol]=+x.price);NET.lastPrice=Date.now()}}
+
+/* ================= göstergeler ================= */
+function ema(a,n){const k=2/(n+1);let e=a[0];return a.map(x=>e=x*k+e*(1-k))}
+function rsiArr(c,n=14){let g=0,l=0;return c.map((v,i)=>{if(!i)return 50;const d=v-c[i-1],m=Math.min(i,n);g=(g*(m-1)+Math.max(d,0))/m;l=(l*(m-1)+Math.max(-d,0))/m;return l?100-100/(1+g/l):g?100:50})}
+function atrArr(k,n=14){let a=k[0].h-k[0].l;return k.map((x,i)=>{if(i){const p=k[i-1].c,tr=Math.max(x.h-x.l,Math.abs(x.h-p),Math.abs(x.l-p)),m=Math.min(i+1,n);a=(a*(m-1)+tr)/m}return a})}
+function series(k){const c=k.map(x=>x.c),e9=ema(c,9),e21=ema(c,21),e50=ema(c,50),rsi=rsiArr(c),atr=atrArr(k),e12=ema(c,12),e26=ema(c,26),
+  macd=c.map((_,i)=>e12[i]-e26[i]),sg=ema(macd,9),hist=macd.map((v,i)=>v-sg[i]);return{c,e9,e21,e50,rsi,atr,hist}}
+/* karar ağacı özellikleri */
+function feats(k,s,i){const a=s.atr[i]||1e-12;let tb=0,v=0;for(let j=i-4;j<=i;j++){tb+=k[j].tb;v+=k[j].v}
+  return[(s.c[i]-s.c[i-5])/a,a/s.c[i]*100,v?tb/v-.5:0,(s.c[i]-s.e21[i])/a]}
+
+/* ================= KARAR AĞACI (Gini / CART) ================= */
+const FN=['momentum','oynaklık','alış akışı','ort. uzaklık'];
+const gini=(u,d)=>{const n=u+d;if(!n)return 0;const a=u/n,b=d/n;return 1-a*a-b*b};
+function build(data,depth,maxD=4,minL=25){const u=data.reduce((s,r)=>s+r.y,0),d=data.length-u,g=gini(u,d),leaf={leaf:1,p:(u+1)/(u+d+2),g,n:data.length};
+  if(depth>=maxD||data.length<minL*2||g<.02)return leaf;let best=null;
+  for(let q=0;q<4;q++){const v=data.map(r=>r.x[q]).sort((a,b)=>a-b);
+    for(let j=1;j<16;j++){const t=v[Math.floor(v.length*j/16)];let lu=0,ld=0,ru=0,rd=0;for(const r of data){if(r.x[q]<=t){r.y?lu++:ld++}else{r.y?ru++:rd++}}
+      if(lu+ld<minL||ru+rd<minL)continue;const w=((lu+ld)*gini(lu,ld)+(ru+rd)*gini(ru,rd))/data.length;if(!best||w<best.w)best={f:q,t,w}}}
+  if(!best||g-best.w<.002)return leaf;
+  return{f:best.f,t:best.t,g,n:data.length,l:build(data.filter(r=>r.x[best.f]<=best.t),depth+1,maxD,minL),r:build(data.filter(r=>r.x[best.f]>best.t),depth+1,maxD,minL)}}
+function treePath(n,x){const p=[n];while(!n.leaf){n=x[n.f]<=n.t?n.l:n.r;p.push(n)}return p}
+const leaves=n=>n.leaf?1:leaves(n.l)+leaves(n.r);
+function model(k,s){const rows=[];for(let i=30;i<k.length-4;i++)rows.push({x:feats(k,s,i),y:k[i+4].c>k[i].c?1:0});
+  if(rows.length<80)return null;const cut=Math.floor(rows.length*.75),t0=build(rows.slice(0,cut-4),0),test=rows.slice(cut);
+  const acc=test.filter(r=>(treePath(t0,r.x).at(-1).p>.5?1:0)===r.y).length/test.length;
+  const tree=build(rows,0),path=treePath(tree,feats(k,s,k.length-1));return{tree,path,p:path.at(-1).p,n:path.at(-1).n,acc,samples:rows.length}}
+
+/* ================= ANALİZ: altı analist + risk kapısı ================= */
+const RES={},FIRED={};
+const fees=()=>{const e=(CFG.type==='maker'?CFG.mk:CFG.tk)/100;return{entry:e,sl:CFG.tk/100,tp:e}};
+function btcTrend(tf){const d=KL['BTCUSDT|'+tf];if(!d)return null;const k=done(d);if(k.length<30)return null;const s=series(k),i=k.length-1;
+  return Math.tanh((s.c[i]-s.e50[i])/(2*s.atr[i]||1)+(s.e21[i]-s.e21[i-5])/(s.atr[i]||1))}
+/* TP planı: fib seviyeleri (son 100 mum aralığı) + yoğun hacim bölgeleri (son 200 mum hacim profili) */
+function tpPlan(k,entry,L,dist,atr){const win=k.slice(-200),rg=k.slice(-100),H=Math.max(...rg.map(q=>q.h)),Lo=Math.min(...rg.map(q=>q.l)),R=H-Lo,C=[];
+  if(R>0)[.382,.5,.618,.786,1,1.272,1.618].forEach(x=>C.push({p:L>0?Lo+R*x:H-R*x,w:'FIB '+x}));
+  const hi=Math.max(...win.map(q=>q.h)),lo=Math.min(...win.map(q=>q.l)),N=48,bs=(hi-lo)/N,v=Array(N).fill(0);
+  if(bs>0){win.forEach(q=>{const a=Math.min(N-1,Math.floor((q.l-lo)/bs)),b=Math.min(N-1,Math.floor((q.h-lo)/bs)),w=q.v/(b-a+1);for(let i=a;i<=b;i++)v[i]+=w});
+    const mean=v.reduce((a,x)=>a+x,0)/N;
+    v.map((x,i)=>[x,i]).filter(([x,i])=>x>=1.25*mean&&x>=(v[i-1]||0)&&x>=(v[i+1]||0)).sort((a,b)=>b[0]-a[0]).slice(0,8).forEach(([x,i])=>{const p=lo+(i+.5)*bs,m=C.find(c=>c.w.startsWith('FIB')&&!c.w.includes('HACİM')&&Math.abs(c.p-p)<=.35*atr);if(m)m.w+=' + HACİM';else C.push({p,w:'HACİM'})})}
+  const ok=C.filter(c=>(c.p-entry)*L>0).map(c=>({...c,d:(c.p-entry)*L})).sort((a,b)=>a.d-b.d),tps=[],why=[];let prev=0;
+  for(const c of ok){const need=tps.length?prev+.5*dist:dist;      /* TP1 en az 1R; sonrakiler öncekinden en az 0.5R ileride; en fazla 6R */
+    if(c.d>=need&&c.d<=6*dist){tps.push(entry+L*c.d);why.push(c.w);prev=c.d;if(tps.length===3)break}}
+  for(let n=tps.length;n<3;n++){const d=Math.max(prev+dist,(n+1)*dist);tps.push(entry+L*d);why.push('R×'+f(d/dist,1));prev=d}
+  return{tps,why}}
+function analyze(sym,tf,raw,full){const k=raw.filter(x=>x.ct<Date.now());if(k.length<60)return null;
+  const s=series(k),i=k.length-1,c=s.c[i],atr=s.atr[i];if(!(atr>0))return null;
+  const x=feats(k,s,i),rsi=s.rsi[i],imb=DEPTH[sym]&&Date.now()-DEPTH[sym].at<6e4?DEPTH[sym].imb:null,pr=PREM[sym];
+  const tech=Math.sign(s.e9[i]-s.e21[i])*.5+Math.sign(s.e21[i]-s.e50[i])*.5+clamp(s.hist[i]/atr*4,-.8,.8)+(rsi-50)/50;
+  const m=full?model(k,s):null,fu=pr?pr.fund*1e4:0,ba=pr?pr.basis*1e4:0,bt=btcTrend(tf);
+  const A=[
+    {p:.5+.22*Math.tanh(tech*.9),t:`EMA ${s.e9[i]>s.e21[i]?'yukarı':'aşağı'} · RSI ${f(rsi,0)} · MACD ${s.hist[i]>0?'+':'−'}`},
+    {p:.5+.2*Math.tanh(8*x[2]+(imb!=null?1.2*imb:0)),t:`alış payı %${f((x[2]+.5)*100,0)}${imb!=null?' · defter %'+f(imb*100,0):''}`},
+    {p:.5+.15*Math.tanh(.4*ba-.25*fu),t:pr?`fonlama %${f(pr.fund*100,4)} · baz ${f(ba,1)}bp`:'veri yok'},
+    {p:FNG==null?.5:.5+.1*Math.tanh((50-FNG)/30),t:FNG==null?'veri yok':'korku/açgözlülük '+FNG},
+    {p:m?clamp(m.p,.22,.78):.5,t:m?`ağaç ${f(m.p)} · ${m.n} benzer · sınama %${f(m.acc*100,0)}`:'ayrıntılı analizde'},
+    {p:bt==null?.5:.5+.18*bt,t:bt==null?'veri yok':'BTC '+(bt>.15?'yükseliş':bt<-.15?'düşüş':'yatay')}];
+  let sw=0,sp=0;A.forEach((a,j)=>{sw+=AG[j][3];sp+=AG[j][3]*a.p});const up=sp/sw,side=up>=.5?'LONG':'SHORT',L=side==='LONG'?1:-1;
+  const agree=A.filter(a=>L>0?a.p>.52:a.p<.48).length,conf=(L>0?up:1-up)*100;
+  /* plan: giriş, SL = ATR katı, TP = fib seviyeleri + yoğun hacim bölgeleri */
+  const entry=PX[sym]||c,last20=k.slice(-20),swing=L>0?Math.min(...last20.map(q=>q.l))-.1*atr:Math.max(...last20.map(q=>q.h))+.1*atr,sd=(entry-swing)*L/atr;
+  const dist=CFG.atr*atr,slWhy='ATR×'+CFG.atr;
+  const sl=entry-L*dist,tpP=tpPlan(k,entry,L,dist,atr),tps=tpP.tps,slPct=dist/entry,fe=fees();
+  const atrs=s.atr.slice(-100).slice().sort((a,b)=>a-b),spike=atr/(atrs[atrs.length>>1]||atr),q=T24[sym]?.q,veto=[];
+  if(agree<CFG.agree)veto.push(`konsensüs ${agree}/6 (en az ${CFG.agree})`);
+  if(conf<CFG.minP)veto.push(`güven %${f(conf,0)} (en az %${CFG.minP})`);
+  if(spike>2.2)veto.push('oynaklık aşırı yüksek');
+  if(q!=null&&q<5e6)veto.push('hacim/likidite düşük');
+  if((L>0&&rsi>80)||(L<0&&rsi<20))veto.push('RSI aşırı bölgede');
+  if(slPct<3*(fe.entry+fe.sl))veto.push('SL çok dar: ücret kazancı yiyor');
+  if(slPct>=1/CFG.lev-.006)veto.push(`SL likidasyonun ötesinde (${CFG.lev}x için kaldıracı düşür)`);
+  if(sl<=0||tps[2]<=0)veto.push('oynaklık bu dilim için çok geniş');
+  return{sym,tf,A,up,side,agree,conf,veto,go:!veto.length,dir:veto.length?'BEKLE':side,entry,sl,tps,tpWhy:tpP.why,slWhy,slPct,atr,rsi,x,m,full,
+    candle:k[i].ct,expires:k[i].ct+TFMS[tf]+1,at:Date.now(),volR:k[i].v/(k.slice(-20).reduce((a,q)=>a+q.v,0)/20||1)}}
+/* sinyal fiyatları doğduğu mumda sabitlenir */
+function keep(r){if(!r)return null;const key=r.sym+'|'+r.tf,old=FIRED[key];
+  if(r.go){if(old&&old.candle===r.candle&&old.side===r.side){r.entry=old.entry;r.sl=old.sl;r.tps=old.tps;r.slWhy=old.slWhy;r.slPct=old.slPct;r.tpWhy=old.tpWhy;r.at=old.at}
+    else{FIRED[key]=r;log(r.side,`${pp(r.sym)} ${TFL[r.tf]} ${r.side} · giriş ${fp(r.entry)} · SL ${fp(r.sl)} · TP ${fp(r.tps[CFG.tp-1])}`)}
+    FIRED[key]=r}else delete FIRED[key];
+  RES[key]=r;return r}
+const equity=()=>CFG.bank+BOOK.closed.reduce((a,t)=>a+t.net,0);
+/* kasaya göre pozisyon büyüklüğü */
+function size(p){const eq=equity(),fe=fees(),lossPct=p.slPct+fe.entry+fe.sl;
+  const free=Math.max(0,eq-BOOK.open.reduce((a,o)=>a+o.margin,0));
+  const notional=Math.max(0,Math.min(eq*CFG.risk/100/lossPct,free*CFG.lev*.98)),qty=notional/p.entry;
+  const L=p.side==='LONG'?1:-1,pnl=px=>{const ex=fe.tp,ox=(px-p.entry)*L>0?ex:fe.sl;return qty*(px-p.entry)*L-notional*fe.entry-qty*px*ox};
+  return{capped:notional<eq*CFG.risk/100/lossPct*.999,notional,qty,margin:notional/CFG.lev,liq:p.entry*(1-L*(1/CFG.lev-.005)),pnlSL:pnl(p.sl),pnlTP:p.tps.map(pnl),min:MINN[p.sym]||5}}
+/* durum: fiyat plandaki seviyelere değdi mi */
+function status(r){const px=PX[r.sym];if(!px)return'';const L=r.side==='LONG'?1:-1;
+  if((px-r.sl)*L<=0)return'SL GÖRÜLDÜ';if((px-r.tps[CFG.tp-1])*L>=0)return'TP GÖRÜLDÜ';
+  if(Math.abs(px-r.entry)>Math.abs(r.entry-r.sl)*.4)return'girişten uzaklaştı';return'giriş bölgesinde'}
+
+/* ================= sanal işlem ================= */
+function openTrade(r){if(!CFG.auto||!r.go||BOOK.open.length>=CFG.maxOpen||BOOK.open.some(o=>o.sym===r.sym))return;
+  const id=r.sym+'|'+r.tf+'|'+r.candle;if(BOOK.used[id]||status(r)!=='giriş bölgesinde'||Date.now()>r.expires)return;
+  const entry=PX[r.sym],L=r.side==='LONG'?1:-1,plan={...r,entry,slPct:Math.abs(entry-r.sl)/entry},z=size(plan);
+  if(z.notional<z.min){if(!BOOK.used[id]){BOOK.used[id]=Date.now();log('BİLGİ',`${pp(r.sym)} için pozisyon $${f(z.notional)} borsa asgarisi $${z.min} altında, açılmadı`)}saveBook();return}
+  BOOK.used[id]=Date.now();BOOK.open.push({sym:r.sym,tf:r.tf,side:r.side,entry,sl:r.sl,tp:r.tps[CFG.tp-1],tpN:CFG.tp,qty:z.qty,notional:z.notional,margin:z.margin,lev:CFG.lev,feeIn:fees().entry,feeSL:fees().sl,feeTP:fees().tp,ex:CFG.ex,t:Date.now(),seen:Date.now()});
+  Object.keys(BOOK.used).forEach(k=>{if(Date.now()-BOOK.used[k]>40*864e5)delete BOOK.used[k]});
+  log(r.side,`SANAL İŞLEM AÇILDI ${pp(r.sym)} ${r.side} $${f(z.notional)} @ ${fp(entry)}`);saveBook()}
+function closeTrade(o,exit,why){const i=BOOK.open.indexOf(o);if(i<0)return;BOOK.open.splice(i,1);const L=o.side==='LONG'?1:-1;
+  const net=o.qty*(exit-o.entry)*L-o.notional*o.feeIn-o.qty*exit*(why==='SL'?o.feeSL:o.feeTP);
+  BOOK.closed.push({sym:o.sym,tf:o.tf,side:o.side,entry:o.entry,exit,why,net,ex:o.ex,lev:o.lev,notional:o.notional,t:Date.now(),open:o.t});
+  log(net>=0?'LONG':'SHORT',`KAPANDI ${pp(o.sym)} ${why} · ${usd(net)}`);saveBook()}
+BOOK.open.forEach(o=>o.catching=0);
+function watchTrades(){[...BOOK.open].forEach(o=>{if(o.catching)return;if(Date.now()-o.seen>9e4){catchUp(o);return}
+  const px=PX[o.sym];if(!px||Date.now()-NET.lastPrice>15000)return;const L=o.side==='LONG'?1:-1;o.seen=Date.now();
+  if((px-o.sl)*L<=0)closeTrade(o,px,'SL');else if((px-o.tp)*L>=0)closeTrade(o,o.tp,'TP'+o.tpN)});
+  if(Date.now()-(watchTrades.saved||0)>15000){watchTrades.saved=Date.now();if(BOOK.open.length)saveBook()}}
+/* sayfa kapalıyken SL/TP görüldü mü: 1 dk mumlarından bak (aynı mumda ikisi de varsa SL sayılır) */
+async function catchUp(o){if(Date.now()<(o.retry||0))return;o.catching=1;let start=Math.ceil(o.seen/6e4)*6e4;const L=o.side==='LONG'?1:-1;
+  while(start<Date.now()-6e4){const r=await api(`/fapi/v1/klines?symbol=${o.sym}&interval=1m&startTime=${start}&limit=1500`,10);
+    if(!r){o.catching=0;o.retry=Date.now()+15000;return}if(!r.length)break;
+    for(const q of r.map(mapK)){const bad=L>0?q.l:q.h,good=L>0?q.h:q.l;if((bad-o.sl)*L<=0){closeTrade(o,o.sl,'SL');return}if((good-o.tp)*L>=0){closeTrade(o,o.tp,'TP'+o.tpN);return}}
+    start=+r[r.length-1][0]+6e4;if(r.length<1500)break}
+  o.seen=Date.now();o.catching=0;saveBook()}
+
+/* ================= günlük ================= */
+const LOG=[];
+function log(tag,msg){LOG.unshift({t:Date.now(),tag,msg});if(LOG.length>60)LOG.pop()}
+
+/* ================= seçili koinlerin analizi ================= */
+let busySel=0;
+async function refreshOne(sym,tf){const key=sym+'|'+tf,d=KL[key],now=Date.now();
+  const old=(q,ms)=>!q||q.limit<499||now-q.at>ms||(now-q.at>3e4&&done(q).at(-1)?.ct+TFMS[tf]+1500<now);
+  if(old(d,9e5))await klines(sym,tf,499,false);
+  const cur=KL[key];if(!cur)return;
+  if(sym!=='BTCUSDT'&&old(KL['BTCUSDT|'+tf],9e5))await klines('BTCUSDT',tf,499,false);
+  const r=keep(analyze(sym,tf,done(cur),true));if(!r)delete RES[key]}
+function openBest(list){list.filter(r=>r&&r.go).sort((a,b)=>b.conf-a.conf).forEach(openTrade)}
+async function cycle(){if(busySel)return;busySel=1;try{
+  const syms=[...new Set([CFG.view,...CFG.sel])];
+  for(const s of syms)if(!DEPTH[s]||Date.now()-DEPTH[s].at>25000)await loadDepth(s);
+  await refreshOne(CFG.view,CFG.vtf);
+  for(const s of syms){const list=CFG.tfs.includes(CFG.vtf)||s!==CFG.view?CFG.tfs:[CFG.vtf,...CFG.tfs];
+    for(let i=0;i<list.length;i+=5)await Promise.all(list.slice(i,i+5).map(tf=>refreshOne(s,tf)));
+    if(CFG.sel.includes(s))openBest(CFG.tfs.map(t=>RES[s+'|'+t]))}
+ }finally{busySel=0}}
+
+/* ================= REKT KANALI: t.me/REKTbinance =================
+   Kanaldan gelen her koin hemen aynı analizden (TARAMA ile aynı kurallar) geçirilir.
+   Analizi geçerse sinyal olur ve Sanal İşlem'de normal tarama sinyali gibi işleme alınır. */
+const REKT={res:{},q:[],busy:0,last:0,px:0,msgs:0,sent:0,passed:0,skip:0,lastOk:0,err:'',cur:'',cool:{},info:{},hist:[],run:0};
+const RXY=[u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];
+async function rektFetch(){const u='https://t.me/s/REKTbinance?_='+Date.now();
+  for(let n=0;n<RXY.length;n++){const i=(REKT.px+n)%RXY.length;
+    try{const r=await ft(RXY[i](u),9000);if(!r.ok)continue;const h=await r.text();if(h.includes('tgme_widget_message')){REKT.px=i;return h}}catch(e){}}
+  return null}
+function rektParse(html){const d=new DOMParser().parseFromString(html,'text/html'),out=[];
+  d.querySelectorAll('.tgme_widget_message[data-post]').forEach(m=>{const id=+String(m.getAttribute('data-post')).split('/')[1];if(!id)return;
+    const te=m.querySelector('.tgme_widget_message_text');if(!te)return;te.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));
+    const tm=m.querySelector('time[datetime]'),t=tm?Date.parse(tm.getAttribute('datetime')):Date.now();
+    out.push({id,t:Number.isFinite(t)?t:Date.now(),text:te.textContent})});return out}
+/* satır biçimi: "QUSDT SELL 6071 @ 0.0621982"  (SELL = long tasfiyesi, BUY = short tasfiyesi) */
+function rektIngest(msgs){const now=Date.now();
+  msgs.sort((a,b)=>a.id-b.id).forEach(m=>{if(m.id<=REKT.last)return;REKT.last=m.id;REKT.msgs++;
+    if(now-m.t>15e4)return;                                  /* eski mesaj: işleme alma */
+    const agg={},rx=/([A-Z0-9]{1,24}?)(USDT|USDC)\s+(BUY|SELL)\s+([\d.]+)\s*@\s*([\d.]+)/g;let mt;
+    while((mt=rx.exec(m.text))){const sym=mt[1]+'USDT';if(ALL.length&&!ALL.includes(sym))continue;
+      const v=(+mt[4])*(+mt[5]);if(!(v>0))continue;const a=agg[sym]||(agg[sym]={long:0,short:0});mt[3]==='SELL'?a.long+=v:a.short+=v}
+    Object.entries(agg).forEach(([sym,a])=>rektQueue(sym,a))})}
+function rektQueue(sym,a){const c=CFG.rekt,now=Date.now(),o=REKT.info[sym],keep=o&&now-o.at<6e5;
+  const i=REKT.info[sym]={long:(keep?o.long:0)+a.long,short:(keep?o.short:0)+a.short,at:now};
+  if(!c.on||i.long+i.short<c.min)return;
+  if(REKT.q.includes(sym)||now-(REKT.cool[sym]||0)<9e4)return;   /* aynı koin 90 sn içinde tekrar analize girmez */
+  REKT.q.push(sym);rektRun()}
+function rektRun(){while(REKT.q.length&&REKT.busy<2){const sym=REKT.q.shift();REKT.busy++;
+  rektCoin(sym).catch(()=>{}).finally(()=>{REKT.busy--;REKT.cur='';rektRun()})}}
+async function rektCoin(sym){if(!CFG.rekt.on)return;REKT.cool[sym]=Date.now();
+  const note=(w)=>{REKT.hist.unshift({sym,t:Date.now(),w});if(REKT.hist.length>12)REKT.hist.pop()};
+  if(T24[sym]&&(T24[sym].q||0)<5e6){REKT.skip++;note('hacim düşük');log('BİLGİ',`REKT: ${pp(sym)} hacmi 5M$ altında, analiz dışı`);return}
+  REKT.sent++;REKT.cur=sym;log('BİLGİ',`REKT: ${pp(sym)} kanaldan geldi → analize gönderildi`);
+  const tfs=CFG.tfs.slice();let pass=0;
+  for(let j=0;j<tfs.length;j+=5){await Promise.all(tfs.slice(j,j+5).map(async tf=>{const key=sym+'|'+tf;
+    if(!KL['BTCUSDT|'+tf]||Date.now()-KL['BTCUSDT|'+tf].at>TFMS[tf])await klines('BTCUSDT',tf,499,false);
+    const r0=await api(`/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=99`,1,false);if(!Array.isArray(r0))return;
+    const a=analyze(sym,tf,r0.map(mapK),false);if(!a)return;
+    if(a.agree<CFG.agree-1){delete REKT.res[key];return}
+    const r1=await api(`/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=499`,2,false);if(!Array.isArray(r1))return;
+    const r=analyze(sym,tf,r1.map(mapK),true);
+    if(r&&r.go){r.src='REKT';const old=REKT.res[key];if(!(old&&old.candle===r.candle&&old.side===r.side)){REKT.res[key]=r;pass++;log(r.side,`REKT: ${pp(sym)} ${TFL[tf]} ${r.side} güven %${f(r.conf,0)}`)}}else delete REKT.res[key]}))}
+  if(pass)REKT.passed++;note(pass?pass+' sinyal':'şart yok');
+  openBest(tfs.map(t=>REKT.res[sym+'|'+t]))}
+async function rektLoop(){if(REKT.run)return;REKT.run=1;
+  for(;;){if(CFG.rekt.on){try{const h=await rektFetch();
+    if(!h)REKT.err='kanala ulaşılamadı (ara sunucu yanıt vermedi)';
+    else{const m=rektParse(h);if(m.length){REKT.lastOk=Date.now();REKT.err='';rektIngest(m)}else REKT.err='kanaldan mesaj okunamadı'}}catch(e){REKT.err='okuma hatası'}}
+    await sleep(4000)}}
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n.toFixed(0);
+const rektLiq=s=>{const i=REKT.info[s];return i?` · likid. long $${kfmt(i.long)} / short $${kfmt(i.short)}`:''};
+function rektStat(){const c=CFG.rekt;if(!c.on)return'<div class="dm" style="padding:4px 10px">📡 REKT kanalı kapalı.</div>';
+  const ok=REKT.lastOk&&Date.now()-REKT.lastOk<25000;
+  return `<div style="padding:4px 10px"><span class="wt">📡 REKT</span> <span class="dm">t.me/REKTbinance · ${ok?'<b class="up">bağlı</b> · son okuma '+Math.round((Date.now()-REKT.lastOk)/1e3)+' sn önce':(REKT.err||'bağlanıyor…')} · ${REKT.msgs} mesaj · ${REKT.sent} koin analize gönderildi · ${REKT.passed} koin sinyal verdi${REKT.skip?' · '+REKT.skip+' hacim düşük':''}${REKT.cur?' · <b class="wt">şimdi: '+pp(REKT.cur)+'</b>':''}${REKT.q.length?' · sırada '+REKT.q.length:''}</span></div>`}
+function rektHtml(L){if(!CFG.rekt.on)return'';const a=(L.rekt||[]).slice().sort((x,y)=>y.conf-x.conf).slice(0,40);
+  const h=REKT.hist.length?`<div class="dm" style="padding:2px 10px 6px">Kanaldan son gelenler: ${REKT.hist.slice(0,8).map(x=>`${short(x.sym)} <span class="${x.w.includes('sinyal')?'up':''}">(${x.w})</span>`).join(' · ')}</div>`:'';
+  return(a.length?`<div style="padding:4px 10px" class="wt">REKT SİNYALLERİ (${a.length})</div>`+a.map(r=>sigCard(r,'REKT'+rektLiq(r.sym))).join(''):'<div class="sig" style="--c:var(--ye)"><span class="dir">BEKLE</span> REKT kanalından gelen koinlerden şu an analizi geçen yok.</div>')+h}
+/* ================= TARAMA: tüm USDT vadeli koinler ================= */
+const SCAN={on:false,i:0,n:0,cur:'',res:{},round:0,started:0,done:0,run:0};
+async function scanLoop(){const run=++SCAN.run;
+  while(SCAN.on&&run===SCAN.run){if(!ALL.length){await loadMarket();if(!ALL.length){await sleep(5000);continue}}
+    const list=[...ALL].sort((a,b)=>(T24[b]?.q||0)-(T24[a]?.q||0));SCAN.n=list.length;SCAN.i=0;SCAN.started=Date.now();SCAN.round++;
+    for(const sym of list){if(!SCAN.on||run!==SCAN.run)return;SCAN.cur=sym;SCAN.i++;
+      if((T24[sym]?.q||0)<5e6)continue;                 /* likidite şartını zaten geçemez */
+      const tfs=CFG.tfs.slice();
+      for(let j=0;j<tfs.length;j+=5){await Promise.all(tfs.slice(j,j+5).map(async tf=>{const key=sym+'|'+tf;
+        if(!KL['BTCUSDT|'+tf]||Date.now()-KL['BTCUSDT|'+tf].at>TFMS[tf])await klines('BTCUSDT',tf,499,true);
+        const r0=await api(`/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=99`,1,true);if(!Array.isArray(r0)||!SCAN.on)return;
+        const a=analyze(sym,tf,r0.map(mapK),false);if(!a)return;
+        if(a.agree<CFG.agree-1){delete SCAN.res[key];return}
+        const r1=await api(`/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=499`,2,true);if(!Array.isArray(r1))return;
+        const r=analyze(sym,tf,r1.map(mapK),true);
+        if(r&&r.go){const old=SCAN.res[key];if(!(old&&old.candle===r.candle&&old.side===r.side)){SCAN.res[key]=r;log(r.side,`TARAMA: ${pp(sym)} ${TFL[tf]} ${r.side} güven %${f(r.conf,0)}`)}}else delete SCAN.res[key]}))}
+      openBest(tfs.map(t=>SCAN.res[sym+'|'+t]))}
+    SCAN.done=Date.now();await load24();await sleep(20000)}}
+function liveSignals(){const now=Date.now();Object.keys(SCAN.res).forEach(k=>{if(SCAN.res[k].expires<now)delete SCAN.res[k]});
+  const sel=CFG.sel.flatMap(s=>CFG.tfs.map(t=>RES[s+'|'+t])).filter(r=>r&&r.go&&r.expires+3000>now);
+  const scan=SCAN.on?Object.values(SCAN.res).filter(r=>!CFG.sel.includes(r.sym)):[];
+  Object.keys(REKT.res).forEach(k=>{if(REKT.res[k].expires<now)delete REKT.res[k]});
+  const rekt=CFG.rekt.on?Object.entries(REKT.res).filter(([k,r])=>!CFG.sel.includes(r.sym)&&!(SCAN.on&&SCAN.res[k]&&SCAN.res[k].candle===r.candle&&SCAN.res[k].side===r.side)).map(x=>x[1]):[];
+  return{sel,scan,rekt,all:[...sel,...scan,...rekt]}}
+/* ================= arayüz ================= */
+const OPEN_ALL={};
+let TAB='main',FR=0,HITS={},CORR=[],corrAt=0;
+const V=()=>RES[CFG.view+'|'+CFG.vtf];
+const vk=()=>KL[CFG.view+'|'+CFG.vtf]?.k;
+function setView(s,tf){if(tf)CFG.vtf=tf;CFG.view=s;save();corrAt=0;CORR=[];connectWS();buildBars();render();refreshOne(CFG.view,CFG.vtf).then(render).then(cycle)}
+function coinClick(s){const sel=CFG.sel.includes(s);
+  if(!sel){CFG.sel.push(s);setView(s)}else if(CFG.view!==s)setView(s);
+  else{CFG.sel=CFG.sel.filter(x=>x!==s);setView(CFG.sel[0]||s)}}
+function coinList(){return[...new Set(['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT',...CFG.extra,...CFG.sel,CFG.view])]}
+function buildBars(){
+  $('coinBar').innerHTML=coinList().map(s=>`<button class="coin ${CFG.sel.includes(s)?'sel':''} ${CFG.view===s?'view':''}" data-coin="${s}">${CFG.sel.includes(s)?'✓ ':''}${pp(s)}<small data-px="${s}">${fp(PX[s])}</small></button>`).join('')+
+    `<span class="scanlbl">TARAMA:</span><button id="bScan" class="${SCAN.on?'on':''}" title="Kapalıyken yalnızca yeşil ✓ işaretli koinler analiz edilir. Açıkken tüm USDT vadeli koinler taranır."><span class="sw"><i></i></span><span><b>TÜM KOİN TARAMASI</b><small id="bScanSt">${SCAN.on?'● AÇIK':'○ KAPALI · başlatmak için tıkla'}</small></span></button><button id="bRekt" class="${CFG.rekt.on?'on':''}" title="t.me/REKTbinance kanalındaki likidasyon koinleri gelir gelmez analize gönderilir; analizi geçenlerde normal tarama gibi işlem alınır."><span class="sw"><i></i></span><span><b>REKT KANALI</b><small id="bRektSt">${CFG.rekt.on?'● AÇIK · koinler anında analize':'○ KAPALI'}</small></span></button><span class="scanlbl">REKT min $:</span><input id="rMin" type="number" min="0" step="any" value="${CFG.rekt.min}" style="width:70px" title="Bir koinde son 10 dk toplam likidasyon bu tutarın altındaysa analize gönderilmez (0 = hepsi)"><span class="scanlbl">KOİN EKLE:</span><input id="addCoin" list="allCoins" placeholder="örn. AVAX" size="12"><datalist id="allCoins">${ALL.map(s=>`<option value="${s}">`).join('')}</datalist>`;
+  $('tfBar').innerHTML=`<span class="dm">Taranan zaman dilimleri:</span>`+TFS.map(t=>`<button data-tf="${t}" class="${CFG.tfs.includes(t)?'on':''}">${TFL[t]}</button>`).join('')+`<button data-tf="all">TÜMÜ</button><label style="margin-left:auto">Grafik<select id="cVtf">${TFS.map(t=>`<option value="${t}" ${t===CFG.vtf?'selected':''}>${TFL[t]}</option>`).join('')}</select></label>`;
+  $('bScan').onclick=()=>{SCAN.on=!SCAN.on;if(SCAN.on){log('BİLGİ','Tarama başladı');scanLoop()}else{SCAN.res={};log('BİLGİ','Tarama durdu')}buildBars();render();if(SCAN.on&&TAB==='main')$('signals').scrollIntoView({behavior:'smooth'})};
+  $('bRekt').onclick=()=>{CFG.rekt.on=CFG.rekt.on?0:1;save();log('BİLGİ',CFG.rekt.on?'REKT kanalı açıldı':'REKT kanalı kapandı');if(!CFG.rekt.on)REKT.res={};buildBars();render()};
+  $('rMin').onchange=e=>{const v=parseFloat(e.target.value);CFG.rekt.min=Number.isFinite(v)&&v>0?v:0;save()};
+  $('addCoin').onchange=e=>{let s=e.target.value.trim().toUpperCase().replace(/\.P$/,'').replace(/[^A-Z0-9]/g,'');if(!s)return;if(!s.endsWith('USDT'))s+='USDT';
+    if(ALL.length&&!ALL.includes(s)){alert(s+' Binance USDT vadeli listesinde yok.');return}if(!CFG.extra.includes(s))CFG.extra.push(s);if(!CFG.sel.includes(s))CFG.sel.push(s);setView(s)};
+  $('cVtf').onchange=e=>setView(CFG.view,e.target.value)}
+function bindControls(){
+  $('cEx').innerHTML=Object.keys(EXCH).map(k=>`<option>${k}</option>`).join('');
+  const map={cBank:['bank',1,1e9],cLev:['lev',1,125],cMk:['mk',0,1],cTk:['tk',0,1],cRisk:['risk',.1,100],cAtr:['atr',1,5]};
+  const sync=()=>{Object.entries(map).forEach(([id,[k]])=>$(id).value=CFG[k]);$('cEx').value=CFG.ex;$('cType').value=CFG.type;$('cTp').value=CFG.tp;$('cAuto').checked=!!CFG.auto};
+  const redo=()=>{save();sync();Object.keys(FIRED).forEach(k=>delete FIRED[k]);SCAN.res={};REKT.res={};
+    Object.keys(RES).forEach(k=>{const d=KL[k];if(d){const[s,t]=k.split('|'),r=keep(analyze(s,t,done(d),true));if(!r)delete RES[k]}});render()};
+  Object.entries(map).forEach(([id,[k,a,b]])=>$(id).onchange=e=>{const v=parseFloat(e.target.value);CFG[k]=Number.isFinite(v)?clamp(v,a,b):DEF[k];redo()});
+  $('cEx').onchange=e=>{CFG.ex=e.target.value;CFG.mk=EXCH[CFG.ex].mk;CFG.tk=EXCH[CFG.ex].tk;redo();buildReal()};
+  $('cType').onchange=e=>{CFG.type=e.target.value;redo()};$('cTp').onchange=e=>{CFG.tp=+e.target.value;redo()};
+  $('cAuto').onchange=e=>{CFG.auto=e.target.checked?1:0;save()};
+  $('bHelp').onclick=()=>{const on=document.body.classList.toggle('help');$('bHelp').classList.toggle('on',on);$('bHelpSt').textContent=on?'● AÇIK':'○ KAPALI'};
+  $('bReset').onclick=()=>{if(confirm('Tüm sanal işlem geçmişi ve açık işlemler silinsin mi?')){BOOK.open=[];BOOK.closed=[];BOOK.used={};saveBook();render()}};
+  $('bCsv').onclick=()=>{const h=['acilis','kapanis','koin','dilim','yon','giris','cikis','neden','kaldirac','pozisyon_usd','net_usd','borsa'];
+    const rows=BOOK.closed.map(t=>[new Date(t.open).toISOString(),new Date(t.t).toISOString(),t.sym,t.tf,t.side,t.entry,t.exit,t.why,t.lev,f(t.notional),f(t.net,4),t.ex].join(','));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+h.join(',')+'\n'+rows.join('\n')],{type:'text/csv'}));a.download='sanal_islemler.csv';a.click()};
+  document.addEventListener('click',e=>{const c=e.target.closest('[data-coin]'),t=e.target.closest('[data-tf]'),g=e.target.closest('[data-go]'),tb=e.target.closest('[data-tab]'),mo=e.target.closest('[data-more]');
+    if(mo){OPEN_ALL[mo.dataset.more]^=1;render()}
+    else if(c)coinClick(c.dataset.coin);
+    else if(t){const v=t.dataset.tf;if(v==='all')CFG.tfs=TFS.slice();else if(CFG.tfs.includes(v)){if(CFG.tfs.length>1)CFG.tfs=CFG.tfs.filter(x=>x!==v)}else CFG.tfs=TFS.filter(x=>x===v||CFG.tfs.includes(x));
+      Object.keys(SCAN.res).forEach(k=>{if(!CFG.tfs.includes(k.split('|')[1]))delete SCAN.res[k]});Object.keys(REKT.res).forEach(k=>{if(!CFG.tfs.includes(k.split('|')[1]))delete REKT.res[k]});save();buildBars();render();cycle().then(render)}
+    else if(g){const[s,tf]=g.dataset.go.split('|');setView(s,tf)}
+    else if(tb){TAB=tb.dataset.tab;['main','desk','wheel','vt','real','guide'].forEach(k=>$('view_'+k).classList.toggle('hidden',k!==TAB));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b===tb));render()}});
+  $('kSigBox').onclick=()=>{document.querySelector('[data-tab="main"]').click();$('signals').scrollIntoView({behavior:'smooth'})};
+  ['ent','dk_ring','dk_radar','wh_wheel'].forEach(id=>$(id).addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let b=null,bd=600;
+    (HITS[id]||[]).forEach(([x,y,s,tf])=>{const d=(x-mx)**2+(y-my)**2;if(d<bd){bd=d;b=[s,tf]}});if(b)setView(b[0],b[1])}));
+  sync()}
+/* ---- sinyal ekranı ---- */
+const colOf=d=>d==='LONG'?C.gr:d==='SHORT'?C.rd:C.ye;
+function levels(r){const z=size(r),n=CFG.tp-1;return`<div class="lv5"><div><small>GİRİŞ</small><b>${fp(r.entry)}</b></div><div><small>SL · ${r.slWhy}</small><b class="dn">${fp(r.sl)}</b></div>${r.tps.map((t,i)=>`<div style="${i===n?'border-color:var(--gr)':''}"><small>TP${i+1} · ${r.tpWhy?r.tpWhy[i]+' · ':''}${f(Math.abs(t-r.entry)/Math.abs(r.entry-r.sl),1)}R</small><b class="up">${fp(t)}</b></div>`).join('')}</div>
+  <div class="dm" style="margin-top:5px">Pozisyon <b style="color:#fff">$${f(z.notional)}</b> · teminat $${f(z.margin)} · ${CFG.lev}x · miktar ${fp(z.qty)} · SL olursa <span class="dn">${usd(z.pnlSL)}</span> · TP${CFG.tp} olursa <span class="up">${usd(z.pnlTP[n])}</span> · likidasyon ≈ ${fp(z.liq)}${z.capped?' · <span class="wt">açık işlemler teminat kullandığı/kaldıraç yetmediği için küçültüldü</span>':''}${z.notional<z.min?` <span class="wt">⚠ borsa asgari emri $${z.min}: bu kasa/riskle açılamaz</span>`:''}</div>`}
+const sigCard=(r,src)=>`<div class="sig" style="--c:${colOf(r.side)}"><div class="h" data-go="${r.sym}|${r.tf}"><span class="dir">${r.side}</span><b>${pp(r.sym)}</b><span>${TFL[r.tf]}</span><span>güven %${f(r.conf,0)} · ${r.agree}/6</span><span class="wt">${status(r)}</span><span class="dm" style="margin-left:auto">${src} · ${hm(r.at)} · anlık ${fp(PX[r.sym])}</span></div>${levels(r)}</div>`;
+function renderSignals(){const L=liveSignals(),by=(a,b)=>b.conf-a.conf;
+  $('kSig').textContent=L.all.length;$('sigLv').textContent=L.all.length+' SİNYAL';
+  if(SCAN.on){const pct=SCAN.n?SCAN.i/SCAN.n:0,fin=SCAN.done>SCAN.started;
+    $('scanStat').innerHTML=`<span class="wt">🔎 TARAMA ${fin?'turu bitti, yeni tur birazdan':`${SCAN.i}/${SCAN.n||'…'} · ${SCAN.cur?pp(SCAN.cur):''}`}</span> <span class="dm">${SCAN.round}. tur · hacmi 5M$ altındakiler atlanır</span><div class="meter"><i style="width:${fin?100:pct*100}%;background:var(--or)"></i></div>`}
+  else $('scanStat').innerHTML='<span class="dm">TARAMA kapalı. Tüm koinler için yukarıdaki TARAMA düğmesine bas.</span>';
+  $('scanStat').innerHTML+=rektStat();
+  $('sigSel').innerHTML=CFG.sel.length?CFG.sel.map(s=>{const sg=L.sel.filter(r=>r.sym===s).sort(by),have=CFG.tfs.filter(t=>RES[s+'|'+t]).length;
+    const strip=`<div class="tfs">${CFG.tfs.map(t=>{const r=RES[s+'|'+t],d=r&&r.go?r.side[0]:'';return`<span class="${d} ${CFG.view===s&&CFG.vtf===t?'v':''}" data-go="${s}|${t}">${TFL[t]} ${r?(d==='L'?'▲':d==='S'?'▼':'•'):'…'}</span>`}).join('')}</div>`;
+    const head=`<div class="sig" style="--c:${sg.length?colOf(sg[0].side):C.ye}"><div class="h" data-go="${s}|${CFG.vtf}"><b>${pp(s)}</b><span>${fp(PX[s])}</span>${sg.length?`<span class="up">${sg.filter(r=>r.side==='LONG').length} LONG</span><span class="dn">${sg.filter(r=>r.side==='SHORT').length} SHORT</span>`:'<span class="dir">BEKLE</span>'}<span class="dm" style="margin-left:auto">${have}/${CFG.tfs.length} dilim incelendi</span></div>${strip}${!sg.length?`<div class="dm" style="margin-top:5px">${RES[s+'|'+CFG.vtf]?TFL[CFG.vtf]+': '+RES[s+'|'+CFG.vtf].veto.join(' · '):have?'Hiçbir dilimde şartlar sağlanmadı.':'Veri bekleniyor…'}</div>`:''}</div>`;
+    return head+(OPEN_ALL[s]?sg:sg.slice(0,3)).map(r=>sigCard(r,'seçili')).join('')+(sg.length>3?`<div style="padding:0 6px"><button data-more="${s}">${OPEN_ALL[s]?'▲ yalnızca en güçlü 3':'▼ '+pp(s)+' tüm sinyaller ('+sg.length+')'}</button></div>`:'')}).join(''):'<div class="sig" style="--c:var(--ye)">Seçili koin yok. Yukarıdan bir koin seç.</div>';
+  $('sigScan').innerHTML=rektHtml(L)+(SCAN.on?(L.scan.length?`<div style="padding:4px 10px" class="wt">TARAMA SONUÇLARI (${L.scan.length})${L.scan.length>40?' · en güçlü 40':''}</div>`+L.scan.sort(by).slice(0,40).map(r=>sigCard(r,'tarama')).join(''):'<div class="sig" style="--c:var(--ye)"><span class="dir">BEKLE</span> Taramada şu an şartları sağlayan başka koin yok.</div>'):'')}
+/* ---- ana pano ---- */
+function renderMain(){const r=V(),eq=equity();
+  $('anTitle').textContent=pp(CFG.view)+' · '+TFL[CFG.vtf];$('chTitle').textContent=pp(CFG.view)+' · '+TFL[CFG.vtf];
+  if(r){$('anBoard').innerHTML=r.A.map((a,i)=>{const col=a.p>.52?C.gr:a.p<.48?C.rd:C.ye;return`<div class="ac" style="--c:${AG[i][2]}"><b>${AG[i][1]}</b><div style="color:${col};font-weight:800;font-size:13px">${a.p>.52?'▲ YÜKSELİR':a.p<.48?'▼ DÜŞER':'● KARARSIZ'} ${f(a.p*100,0)}</div><div class="meter"><i style="width:${a.p*100}%;background:${col}"></i></div><div class="dm">${a.t}</div></div>`}).join('');
+    const bull=r.A.reduce((s,a,i)=>s+AG[i][3]*Math.max(0,a.p-.5),0),bear=r.A.reduce((s,a,i)=>s+AG[i][3]*Math.max(0,.5-a.p),0),b=bull/(bull+bear||1)*100;
+    $('anDebate').innerHTML=`<div class="dm">BOĞA (alıcı) – AYI (satıcı) TARTIŞMASI</div><div class="meter" style="height:10px;background:var(--rd)"><i style="width:${b}%;background:var(--gr)"></i></div><span class="up">BOĞA %${f(b,0)}</span> · <span class="dn">AYI %${f(100-b,0)}</span>`;
+    $('anRisk').innerHTML=`<div class="dm">RİSK YÖNETİCİSİ</div><div class="big ${r.veto.length?'dn':'up'}">${r.veto.length?'İZİN YOK':'ONAY'}</div><div>${r.veto.length?r.veto.join('<br>'):'Tüm şartlar uygun.'}</div>`;
+    $('anTrader').innerHTML=`<div class="dm">KARAR</div><div class="big" style="color:${colOf(r.dir)}">${r.dir}</div><div>güven %${f(r.conf,0)} · ${r.agree}/6 oy</div>${r.go?`<div>giriş ${fp(r.entry)} · SL ${fp(r.sl)} · TP${CFG.tp} ${fp(r.tps[CFG.tp-1])}</div>`:''}`;
+    $('anLv').textContent=r.dir;$('anLv').style.background=colOf(r.dir);
+    const nm=['Momentum','Oynaklık %','Alış akışı','Ort. uzaklık'],sc=[r.x[0]/3,r.x[1]/3,r.x[2]*5,r.x[3]/3];
+    $('feat').innerHTML=nm.map((n,i)=>{const v=clamp(sc[i],-1,1),w=Math.abs(v)*50;return`<div style="display:grid;grid-template-columns:84px 1fr 48px;gap:6px;align-items:center;margin:6px 0"><span>${n}</span><div class="meter"><i style="left:${v<0?50-w:50}%;width:${w}%;background:${v<0?C.rd:C.gr}"></i></div><b class="${r.x[i]<0?'dn':'up'}">${f(r.x[i])}</b></div>`}).join('')+
+      `<div class="row" style="margin-top:8px"><div class="dbx"><div class="dm">YÜKSELME PUANI</div><b class="big ${r.up>.5?'up':'dn'}">${f(r.up*100,0)}</b></div><div class="dbx"><div class="dm">RSI</div><b class="big">${f(r.rsi,0)}</b></div></div>`;
+    $('conv').innerHTML=r.A.map((a,i)=>`<div class="msg" style="--c:${AG[i][2]}"><div class="dm">${AG[i][1]} → hat</div>${a.p>.52?'Yükseliş görüyorum':a.p<.48?'Düşüş görüyorum':'Kararsızım'}: ${a.t}</div>`).join('')+`<div class="msg" style="--c:${colOf(r.dir)}"><b>KURUL: ${r.dir}</b></div>`}
+  else{$('anBoard').innerHTML='<div class="dm">Veri bekleniyor… (çok yeni koinlerde uzun dilimler için yeterli mum olmayabilir)</div>';$('anDebate').innerHTML=$('anRisk').innerHTML=$('anTrader').innerHTML=$('feat').innerHTML=$('conv').innerHTML='';$('anLv').textContent='BEKLE';$('anLv').style.background=C.ye}
+  /* radar */
+  const top=Object.keys(T24).filter(s=>T24[s].q>3e7&&(!ALL.length||ALL.includes(s))).sort((a,b)=>Math.abs(T24[b].ch)-Math.abs(T24[a].ch)).slice(0,10);
+  $('radarTbl').innerHTML=top.map(s=>`<tr class="click" data-go="${s}|${CFG.vtf}"><td><b>${pp(s)}</b></td><td>${fp(PX[s])}</td><td class="${T24[s].ch>=0?'up':'dn'}">${T24[s].ch>=0?'▲':'▼'} %${f(Math.abs(T24[s].ch))}</td><td class="dm">hacim $${f(T24[s].q/1e6,0)}M</td></tr>`).join('')||'<tr><td class="dm">Veri bekleniyor…</td></tr>';
+  const all=Object.values(RES),go=all.filter(x=>x.go).length;
+  $('srcBox').innerHTML=['Binance Futures','WebSocket canlı fiyat','Korku & Açgözlülük'].map(n=>{const ok=NET.src[n]&&Date.now()-NET.src[n]<(n[0]==='W'?8000:9e5);return`<div class="${ok?'up':'dn'}">${ok?'●':'○'} ${n}</div>`}).join('')+`<div class="dm" style="margin-top:6px">${NET.ok} başarılı / ${NET.fail} hatalı istek · ${NET.mode}<br>İncelenen ${all.length} koin-dilim · ${go} geçti · ${all.length-go} elendi<br>Borsa seçimi ücret ve emir biçimini değiştirir; fiyat ve sinyaller Binance Futures verisidir.</div>`;
+  /* istasyonlar */
+  const stn=[['VERİ','mumlar alınıyor',C.cy],['GÖSTERGE','EMA·RSI·ATR',C.pu],['ANALİST','6 oy',C.ye],['RİSK','veto denetimi',C.bl],['KASA','miktar hesabı',C.rd],['SANAL EMİR',BOOK.open.length+' açık',C.gr]],a=Math.floor(Date.now()/1000)%6;
+  $('stations').innerHTML=stn.map((s,i)=>`<div class="stn ${i===a?'on':''}" style="--c:${s[2]}">0${i+1}<i></i><b style="color:#fff">${s[0]}</b><br>${s[1]}</div>`).join('');
+  /* defter */
+  $('book').innerHTML=(BOOK.open.map(o=>{const px=PX[o.sym]||o.entry,L=o.side==='LONG'?1:-1,u=o.qty*(px-o.entry)*L-o.notional*o.feeIn-o.qty*px*o.feeSL;return`<tr class="click" data-go="${o.sym}|${o.tf}"><td class="wt">AÇIK</td><td>${pp(o.sym)} ${TFL[o.tf]}</td><td class="${L>0?'up':'dn'}">${o.side} ${o.lev}x</td><td>${fp(o.entry)} → ${fp(px)}<br><span class="dm">SL ${fp(o.sl)} · TP ${fp(o.tp)}</span></td><td class="${u>=0?'up':'dn'}">${usd(u)}</td></tr>`}).join('')+
+    BOOK.closed.slice(-12).reverse().map(t=>`<tr class="click" data-go="${t.sym}|${t.tf}"><td class="dm">${hm(t.t)}</td><td>${pp(t.sym)} ${TFL[t.tf]}</td><td class="${t.side==='LONG'?'up':'dn'}">${t.side} ${t.lev}x</td><td>${fp(t.entry)} → ${fp(t.exit)} <span class="dm">${t.why}</span></td><td class="${t.net>=0?'up':'dn'}">${usd(t.net)}</td></tr>`).join(''))||'<tr><td class="dm">Henüz sanal işlem yok. Şartlar sağlanınca otomatik açılır.</td></tr>';
+  /* merdiven */
+  const lad=[...new Map([...all,...Object.values(SCAN.res),...Object.values(REKT.res)].map(x=>[x.sym+x.tf,x])).values()].sort((a,b)=>(b.go-a.go)||(b.conf-a.conf)).slice(0,8);
+  $('ladder').innerHTML=lad.map(l=>`<tr class="click" data-go="${l.sym}|${l.tf}"><td><b style="color:${colOf(l.dir)}">${f(l.conf,0)}</b></td><td>${pp(l.sym)} ${TFL[l.tf]}</td><td><span class="tag" style="--c:${colOf(l.dir)}">${l.dir}</span></td><td class="dm">${l.go?'şartlar uygun':l.veto[0]}</td></tr>`).join('');
+  renderSignals()}
+/* ---- ortak: günlük, pozisyon kutusu ---- */
+const logHtml=()=>LOG.map(l=>`<div><span class="dm">${hm(l.t)}</span> <b class="${l.tag==='LONG'?'up':l.tag==='SHORT'?'dn':'wt'}">${l.tag}</b> ${esc(l.msg)}</div>`).join('')||'<div class="dm">Kayıt yok</div>';
+const kv=(k,v)=>`<div class="kv"><span class="dm">${k}</span><span>${v}</span></div>`;
+function posHtml(){const o=BOOK.open.find(p=>p.sym===CFG.view),r=V();
+  if(o){const px=PX[o.sym]||o.entry,L=o.side==='LONG'?1:-1,u=o.qty*(px-o.entry)*L-o.notional*(o.feeIn+o.feeSL);
+    return`<div class="big">${pp(o.sym)} <span class="${L>0?'up':'dn'}">${o.side}</span></div><div class="wt">Açık sanal işlem</div>${kv('Kaldıraç',o.lev+'x')+kv('Pozisyon','$'+f(o.notional))+kv('Giriş',fp(o.entry))+kv('Anlık',fp(px))+kv('SL',fp(o.sl))+kv('TP',fp(o.tp))}<div class="big ${u>=0?'up':'dn'}">${usd(u)}</div>`}
+  if(!r)return'<div class="dm">Veri bekleniyor…</div>';
+  return`<div class="big">${pp(r.sym)} <span style="color:${colOf(r.dir)}">${r.dir}</span></div><div class="dm">${TFL[r.tf]} · güven %${f(r.conf,0)}</div>${kv('Anlık',fp(PX[r.sym]))}${r.go?kv('Giriş',fp(r.entry))+kv('SL',fp(r.sl))+r.tps.map((t,i)=>kv('TP'+(i+1),fp(t))).join(''):`<div class="dm">${r.veto.join('<br>')}</div>`}`}
+function groups(r){return[['RSI',r.rsi],['HACİM',clamp(r.volR*50,0,100)],['MOMENTUM',clamp(50+r.x[0]*16,0,100)],['TREND',clamp(50+r.x[3]*16,0,100)],['GÜVEN',r.conf]]}
+function balInfo(){const eq=equity();return{eq,t:`$${f(CFG.bank)} başlangıç · ${BOOK.closed.length} işlem · ${CFG.ex} · ${CFG.lev}x`}}
+function renderDesk(){const r=V(),b=balInfo(),g=r?groups(r):[],w=BOOK.closed.filter(t=>t.net>0).length;
+  $('dk_clk').textContent=new Date().toLocaleString('tr-TR')+' · '+TFL[CFG.vtf];$('dk_bal').textContent='$'+f(b.eq);$('dk_bal').className='big '+(b.eq>=CFG.bank?'up':'dn');$('dk_bsub').textContent=b.t;
+  $('dk_grp').innerHTML=g.map(([k,v])=>`<div class="kv"><span>${k}</span><span>${f(v,0)}</span></div><div class="meter"><i style="width:${v}%;background:${v<30?C.rd:v<60?C.ye:C.gr}"></i></div>`).join('')||'<div class="dm">Veri bekleniyor…</div>';
+  $('dk_vibe').textContent=r?f(r.conf,0):'—';$('dk_stats').innerHTML=`taranan ${SCAN.on?SCAN.i+'/'+SCAN.n:'kapalı'}<br>aktif sinyal ${liveSignals().all.length}<br>kazanan ${w} · kaybeden ${BOOK.closed.length-w}`;
+  $('dk_pos').innerHTML=posHtml();$('dk_pair').textContent=pp(CFG.view)+' · BINANCE · '+TFL[CFG.vtf]+' · '+fp(PX[CFG.view]);$('dk_log').innerHTML=logHtml();
+  $('dk_ent').innerHTML=BOOK.closed.slice(-30).reverse().map(t=>`<tr class="click" data-go="${t.sym}|${t.tf}"><td class="dm">${hm(t.t)}</td><td>${short(t.sym)}</td><td>${t.side}</td><td>${fp(t.entry)}</td><td>${t.why}</td><td class="${t.net>=0?'up':'dn'}">${usd(t.net)}</td></tr>`).join('')||'<tr><td class="dm">Henüz kapanan sanal işlem yok</td></tr>'}
+function renderWheel(){const r=V(),b=balInfo(),w=BOOK.closed.filter(t=>t.net>0).length;
+  $('wh_eq').textContent='$'+f(b.eq);$('wh_eq').className='big '+(b.eq>=CFG.bank?'up':'dn');$('wh_eqs').textContent=b.t;
+  $('wh_stats').innerHTML=[['taranan',SCAN.on?SCAN.i+'/'+SCAN.n:'—'],['aktif sinyal',liveSignals().all.length],['açık pozisyon',BOOK.open.length],['SL sayısı',BOOK.closed.filter(t=>t.why==='SL').length],['kazanan işlem',w+' / '+BOOK.closed.length]].map(([k,v])=>`<div class="dm">${k}</div><div class="big" style="margin-bottom:8px">${v}</div>`).join('');
+  const d=r?r.dir:'BEKLE';$('wh_act').textContent=pp(CFG.view)+' → '+d;$('wh_act').style.background=colOf(d);$('wh_act').style.color='#001';
+  $('wh_pos').innerHTML=posHtml();$('wh_ct').textContent=pp(CFG.view)+' · '+TFL[CFG.vtf]+' · anlık '+fp(PX[CFG.view]);$('wh_log').innerHTML=logHtml()}
+/* ---- gerçek işlem sekmesi (bilgiler yalnızca bellekte) ---- */
+const SECRETS={};
+const RF={BINANCE:{f:['API Key','Secret Key'],how:'Binance → Profil → API Yönetimi → API oluştur. "Enable Futures" (vadeli işlem) iznini aç. Önce vadeli hesabın açık olmalı.'},
+ MEXC:{f:['Access Key','Secret Key'],how:'MEXC → Kullanıcı Merkezi → API Yönetimi. Vadeli emir izni için kimlik doğrulaması (KYC) gerekir.'},
+ BITGET:{f:['API Key','Secret Key','Passphrase (API parolası)'],how:'Bitget → API Keys → Create. Passphrase\'i sen belirlersin; anahtarla birlikte sakla. "Futures" iznini aç.'},
+ BYBIT:{f:['API Key','API Secret'],how:'Bybit → API → Create New Key → "System-generated". Contract için "Orders" ve "Positions" izinlerini aç.'},
+ KUCOIN:{f:['API Key','API Secret','Passphrase (API parolası)'],how:'KuCoin → API Management → Create API. Passphrase\'i sen belirlersin. "Futures Trading" iznini aç.'},
+ BINGX:{f:['API Key','Secret Key'],how:'BingX → API Management → Create API. "Perpetual Futures Trading" iznini aç.'}};
+const exSym=(ex,s)=>{const b=short(s);return ex==='MEXC'?b+'_USDT':ex==='KUCOIN'?(b==='BTC'?'XBT':b)+'USDTM':ex==='BINGX'?b+'-USDT':s};
+function buildReal(){const ex=CFG.ex,v=SECRETS[ex]||{};
+  $('rForm').innerHTML=`<span>Borsa</span><select id="rEx">${Object.keys(EXCH).map(k=>`<option ${k===ex?'selected':''}>${k}</option>`).join('')}</select>`+
+   RF[ex].f.map((n,i)=>`<span>${n}</span><input type="password" autocomplete="new-password" data-sec="${i}" value="${esc(v[i]||'')}">`).join('')+
+   `<span>Hesap türü</span><select><option>Deneme (testnet/demo)</option><option>Gerçek hesap</option></select><span>SL: ATR çarpanı ×</span><input id="rAtr" type="number" min="1" max="5" step="0.1"><span>Pozisyon modu</span><select id="rPos"><option value="hedge">Çift yön (Hedge)</option><option value="oneway">Tek yön (One-way)</option></select><span>Marjin modu</span><select id="rMg"><option value="isolated">İzole (Isolated)</option><option value="cross">Çapraz (Cross)</option></select><span>Günlük en fazla zarar $</span><input type="number" min="1" value="${f(CFG.bank*.05,0)}"><span></span><div><button id="rShow">Göster/Gizle</button> <button id="rClear">Temizle</button></div>`;
+  vtSync();$('rAtr').onchange=e=>vtSetAtr(e.target.value);$('rPos').onchange=e=>vtSetMode('pos',e.target.value);$('rMg').onchange=e=>vtSetMode('margin',e.target.value);
+  $('rEx').onchange=e=>vtSetEx(e.target.value);
+  document.querySelectorAll('[data-sec]').forEach(i=>i.oninput=()=>{(SECRETS[ex]=SECRETS[ex]||{})[i.dataset.sec]=i.value;realStat()});
+  $('rShow').onclick=()=>document.querySelectorAll('[data-sec]').forEach(i=>i.type=i.type==='password'?'text':'password');
+  $('rClear').onclick=()=>{delete SECRETS[ex];buildReal()};
+  $('rHow').innerHTML=`<p>${RF[ex].how}</p>`;realStat()}
+function realStat(){const n=RF[CFG.ex].f.length,d=Object.values(SECRETS[CFG.ex]||{}).filter(Boolean).length;
+  $('rStat').innerHTML=`<span class="${d===n?'up':'dm'}">${d}/${n} alan dolu</span> · <span class="wt">bağlantı kurulmaz, emir gönderilmez</span>`}
+function renderReal(){const r=V();
+  if(!r||!r.go){$('rOrder').textContent=`${pp(CFG.view)} ${TFL[CFG.vtf]}: ${r?'BEKLE, gönderilecek emir yok.':'veri bekleniyor.'}`;return}
+  const z=size(r);$('rOrder').textContent=JSON.stringify({borsa:CFG.ex,sembol:exSym(CFG.ex,r.sym),yon:r.side,emirTipi:CFG.type==='maker'?'LIMIT':'MARKET',giris:+fp(r.entry),miktar_koin:+fp(z.qty),pozisyon_usdt:+f(z.notional),kaldirac:CFG.lev,stopLoss:+fp(r.sl),takeProfit:+fp(r.tps[CFG.tp-1]),makerFee_yuzde:CFG.mk,takerFee_yuzde:CFG.tk,pozisyonModu:VT.cfg.pos==='hedge'?'HEDGE':'ONE-WAY',positionSide:VT.cfg.pos==='hedge'?r.side:'BOTH',marjinModu:VT.cfg.margin==='cross'?'CROSSED':'ISOLATED',bot:{durum:VT.cfg.running?'çalışıyor':'durdu',asgariPozisyon_usdt:vtMinN(r.sym),teminat_usdt:+f(vtMinN(r.sym)/VT.cfg.lev,2),kaldirac:VT.cfg.lev}},null,2)+
+   (CFG.ex==='MEXC'||CFG.ex==='KUCOIN'?`\n\nNot: ${CFG.ex} miktarı koin değil "kontrat adedi" olarak ister; bot bunu kontrat büyüklüğüne göre çevirmelidir.`:'')}
+let DOWN=0;addEventListener('pointerdown',()=>DOWN=Date.now());['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>setTimeout(()=>DOWN=0,60)));
+function render(){if(Date.now()-DOWN<1500)return;const eq=vtEq(),net=eq-VT.acct.start,w=VT.acct.wins;
+  $('kEq').textContent='$'+f(eq);$('kNet').textContent=usd(net);$('kNet').className=net>=0?'up':'dn';$('kOpen').textContent=VT.open.length;$('kWin').textContent=w+' / '+(VT.acct.wins+VT.acct.losses);
+  $('clock').textContent=new Date().toLocaleTimeString('tr-TR');
+  {const e=$('bScanSt');if(e)e.textContent=SCAN.on?`● AÇIK · ${SCAN.done>SCAN.started?'tur bitti, yenisi başlıyor':SCAN.i+'/'+(SCAN.n||'…')+' koin taranıyor'}`:'○ KAPALI · başlatmak için tıkla'}
+  document.querySelectorAll('[data-px]').forEach(e=>e.textContent=fp(PX[e.dataset.px]));
+  const age=(Date.now()-NET.lastPrice)/1000,live=NET.ws&&age<6;
+  $('liveTag').textContent=live?'● CANLI':NET.lastPrice&&age<15?'● YEDEK (3 sn)':'● VERİ YOK';$('liveTag').className='live'+(live?' ok':'');
+  $('fNet').textContent=NET.lastPrice?`son fiyat ${f(age,0)} sn önce`:'Binance verisine ulaşılamıyor — internet/VPN/erişim kontrol et';
+  $('fFee').textContent=`${CFG.ex} maker %${CFG.mk} · taker %${CFG.tk}`;
+  {const th=LOG.slice(0,24).map(l=>`<span><b class="${l.tag==='LONG'?'up':l.tag==='SHORT'?'dn':'wt'}">${l.tag}</b> ${esc(l.msg)}</span>`).join('')||'<span class="dm">Sinyal taraması bekleniyor…</span>';
+  if(th!==render.tk){render.tk=th;$('tick').innerHTML=th;$('tick').style.setProperty('--d',Math.max(30,Math.min(24,LOG.length)*7)+'s')}}
+  if(TAB==='main')renderMain();else{const L=liveSignals();$('kSig').textContent=L.all.length;
+    if(TAB==='desk')renderDesk();else if(TAB==='wheel')renderWheel();else if(TAB==='real')renderReal();else if(TAB==='vt')vtRender()}}
+/* ================= çizimler ================= */
+function fit(id){const c=$(id),w=c.clientWidth||300,h=+c.getAttribute('height'),d=devicePixelRatio||1;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=w*d;c.height=h*d}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+function txt(x,s,px,py,col=C.dm,sz=10,al='left',b=''){x.fillStyle=col;x.font=`${b} ${sz}px Menlo,Consolas,monospace`;x.textAlign=al;x.fillText(s,px,py);x.textAlign='left'}
+const dot=(x,px,py,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill()};
+const line=(x,a,b,c,d,col,w=1)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+const T=()=>performance.now()/1000;
+function face(x,cx,cy,s){x.fillStyle='#000';[-1,1].forEach(d=>{x.save();x.translate(cx+d*s,cy);x.rotate(.12);x.beginPath();x.ellipse(0,0,s*.28,s*.66,0,0,7);x.fill();x.restore()})}
+function candleChart(id,full){const[x,W,H]=fit(id),k=vk(),r=V(),t=BOOK.open.find(o=>o.sym===CFG.view);
+  if(!k){txt(x,'Mum verisi bekleniyor…',12,30);return}const d=k.slice(-(W<420?50:90)),pw=W-68,vh=H*.14,ph=H-vh-10;
+  const plan=t?{entry:t.entry,sl:t.sl,tps:[t.tp]}:r&&r.go?r:null;let hi=Math.max(...d.map(q=>q.h)),lo=Math.min(...d.map(q=>q.l));
+  if(plan){const v=[plan.entry,plan.sl,...plan.tps].filter(p=>p<hi*1.15&&p>lo*.85);hi=Math.max(hi,...v);lo=Math.min(lo,...v)}
+  const Y=v=>8+(hi-v)/(hi-lo||1)*(ph-12),bw=pw/d.length,mv=Math.max(...d.map(q=>q.v))||1;
+  for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;line(x,0,Y(v),pw,Y(v),'#111a28');txt(x,fp(v),pw+4,Y(v)+3)}
+  d.forEach((q,i)=>{const col=q.c>=q.o?C.gr:C.rd,cx=i*bw+bw/2;line(x,cx,Y(q.h),cx,Y(q.l),col);x.fillStyle=col;x.fillRect(i*bw+1,Y(Math.max(q.o,q.c)),Math.max(1,bw-2),Math.max(1,Math.abs(Y(q.o)-Y(q.c))));x.globalAlpha=.3;x.fillRect(i*bw+1,H-q.v/mv*vh,Math.max(1,bw-2),q.v/mv*vh);x.globalAlpha=1});
+  const c=k.map(q=>q.c);[[9,C.cy],[21,C.ye],[50,C.pu]].forEach(([n,col])=>{const e=ema(c,n).slice(-d.length);x.strokeStyle=col;x.lineWidth=1.2;x.beginPath();e.forEach((v,i)=>x[i?'lineTo':'moveTo'](i*bw+bw/2,Y(v)));x.stroke()});
+  txt(x,'EMA9',6,12,C.cy);txt(x,'EMA21',44,12,C.ye);txt(x,'EMA50',88,12,C.pu);
+  if(plan){x.setLineDash([5,4]);[[plan.entry,C.ye,'GİRİŞ'],[plan.sl,C.rd,'SL'],...plan.tps.map((v,i)=>[v,C.gr,plan.tps.length>1?'TP'+(i+1):'TP'])].forEach(([v,col,n])=>{if(v>hi||v<lo)return;line(x,0,Y(v),pw,Y(v),col);txt(x,n+' '+fp(v),pw-4,Y(v)-3,col,10,'right','bold')});x.setLineDash([])}
+  const px=PX[CFG.view]||d.at(-1).c,up=px>=d.at(-1).o;x.fillStyle=up?C.gr:C.rd;x.fillRect(pw,Y(px)-8,68,16);txt(x,fp(px),pw+3,Y(px)+4,'#000',10,'left','bold')}
+function dIso(){const[x,w,h]=fit('iso'),list=CFG.tfs,cols=5,bw=Math.min(24,w/13),t=T(),rows=Math.ceil(list.length/cols);
+  list.forEach((tf,n)=>{const i=n%cols,j=Math.floor(n/cols),r=RES[CFG.view+'|'+tf],px=w/2+(i-j-(cols-rows)/2)*bw*1.25,py=50+(i+j)*bw*.72+30,hh=r?10+Math.abs(r.up-.5)*240:4,col=!r?'#223':r.up>.52?C.gr:r.up<.48?C.rd:C.ye,b=hh+Math.sin(t*2+n)*1.5,d=bw*.55;
+    x.fillStyle=col;x.beginPath();x.moveTo(px,py-b-d);x.lineTo(px+bw,py-b);x.lineTo(px,py-b+d);x.lineTo(px-bw,py-b);x.fill();
+    x.fillStyle=col+'99';x.beginPath();x.moveTo(px-bw,py-b);x.lineTo(px,py-b+d);x.lineTo(px,py+d);x.lineTo(px-bw,py);x.fill();
+    x.fillStyle=col+'55';x.beginPath();x.moveTo(px+bw,py-b);x.lineTo(px,py-b+d);x.lineTo(px,py+d);x.lineTo(px+bw,py);x.fill();txt(x,TFL[tf],px,py-b+3,'#001',8,'center','bold')});
+  txt(x,pp(CFG.view)+' · dilim gücü',8,12)}
+function dStream(){const[x,w,h]=fit('stream'),list=CFG.tfs,pts=list.map((t,i)=>[20+i*(w-40)/Math.max(1,list.length-1),RES[CFG.view+'|'+t]?.up]).filter(p=>p[1]!=null),Y=v=>h-18-clamp((v-.3)/.4,0,1)*(h-34);
+  txt(x,'YÜKSELME PUANI · zaman dilimlerine göre (orta çizgi = 50)',8,12);x.setLineDash([3,3]);line(x,8,Y(.5),w-8,Y(.5),'#345');x.setLineDash([]);
+  if(pts.length>1){x.fillStyle='rgba(79,209,255,.18)';x.beginPath();x.moveTo(pts[0][0],Y(.5));pts.forEach(p=>x.lineTo(p[0],Y(p[1])));x.lineTo(pts.at(-1)[0],Y(.5));x.fill();x.strokeStyle=C.cy;x.lineWidth=1.5;x.beginPath();pts.forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0],Y(p[1])));x.stroke();
+    const n=Math.floor(T()*2)%pts.length;dot(x,pts[n][0],Y(pts[n][1]),3,'#fff')}
+  list.forEach((t,i)=>txt(x,TFL[t],20+i*(w-40)/Math.max(1,list.length-1),h-4,C.dm,8,'center'))}
+function dChord(){const[x,w,h]=fit('chord'),cx=w/2,cy=h/2,R=Math.max(40,Math.min(w,h)/2-28),t=T(),r=V(),act=Math.floor(t)%6,A=r?r.A:[];
+  for(let i=0;i<6;i++){const a0=i*1.0472+.06+t*.05,a1=a0+.93,col=AG[i][2],str=A[i]?Math.abs(A[i].p-.5)*2:0;x.lineWidth=12;x.strokeStyle=col;x.beginPath();x.arc(cx,cy,R,a0,a1);x.stroke();
+    const am=(a0+a1)/2;txt(x,AG[i][0],cx+Math.cos(am)*(R-22),cy+Math.sin(am)*(R-22)+3,'#fff',10,'center','bold');
+    for(let k=0;k<14;k++){const a=a0+k/14*.93,l=2+str*40*(.6+.4*Math.abs(Math.sin(t*3+k+i)));line(x,cx+Math.cos(a)*(R+7),cy+Math.sin(a)*(R+7),cx+Math.cos(a)*(R+7+Math.min(l,20)),cy+Math.sin(a)*(R+7+Math.min(l,20)),col,1.5)}}
+  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const same=A[i]&&A[j]&&(A[i].p-.5)*(A[j].p-.5)>0&&Math.abs(A[i].p-.5)>.02&&Math.abs(A[j].p-.5)>.02;if(!same)continue;
+    const a=(i+.5)*1.0472+t*.05,b=(j+.5)*1.0472+t*.05,q=R-34;x.strokeStyle=(A[i].p>.5?C.gr:C.rd)+(i===act||j===act?'ee':'55');x.lineWidth=i===act||j===act?2:1;x.beginPath();x.moveTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q);x.quadraticCurveTo(cx,cy,cx+Math.cos(b)*q,cy+Math.sin(b)*q);x.stroke()}
+  dot(x,cx,cy,32,'#05070d');txt(x,short(CFG.view).slice(0,7),cx,cy,'#fff',11,'center','bold');txt(x,r?r.dir:'…',cx,cy+14,colOf(r?r.dir:'BEKLE'),10,'center','bold')}
+function dHalo(){const[x,w,h]=fit('halo'),cx=w/2,cy=h/2,t=T(),r=V(),R=Math.min(70,w*.14);
+  for(let i=0;i<120;i++){const a=i*2.4+t*.05*(i%3+1),q=80+((i*37)%150);x.fillStyle='rgba(120,150,200,.35)';x.fillRect(cx+Math.cos(a)*q*1.4,cy+Math.sin(a)*q*.8,1.5,1.5)}
+  AG.forEach((a,i)=>{const an=t*.15+i*1.0472,nx=cx+Math.cos(an)*Math.min(w*.38,230),ny=cy+Math.sin(an)*h*.34,col=a[2],p=r?r.A[i].p:.5;
+    for(let k=0;k<3;k++){x.strokeStyle=col+(k?'44':'aa');x.lineWidth=k?1:2;x.beginPath();x.moveTo(nx,ny);x.bezierCurveTo(nx,cy+(k-1)*50,cx+(k-1)*40,ny,cx,cy);x.stroke()}
+    const u=(t*(.3+Math.abs(p-.5)*4)+i*.3)%1;dot(x,nx+(cx-nx)*u,ny+(cy-ny)*u,3,'#fff');dot(x,nx,ny,20,col);txt(x,p>.52?'▲':p<.48?'▼':'●',nx,ny+5,'#001',14,'center','bold');txt(x,a[1],nx,ny+34,col,10,'center','bold')});
+  x.shadowColor=colOf(r?r.dir:'BEKLE');x.shadowBlur=35;dot(x,cx,cy,R+Math.sin(t*2)*2,'#e6eaf2');x.shadowBlur=0;face(x,cx,cy-14,R*.26);
+  txt(x,short(CFG.view),cx,cy+R*.42,'#001',13,'center','bold');txt(x,r?r.dir:'…',cx,cy+R*.68,r&&r.go?(r.side==='LONG'?'#0a7':'#c12'):'#96700a',12,'center','bold')}
+function dFlame(){const[x,w,h]=fit('flame'),r=V(),W=Math.max(120,w-16),bh=26;
+  if(!r||!r.m){txt(x,'Model için veri bekleniyor…',10,24);return}txt(x,`${pp(r.sym)} ${TFL[r.tf]} · ${r.m.samples} örnekle eğitildi`,8,12);
+  r.m.path.forEach((n,d)=>{const wd=W*(1-d*.14),x0=8+(W-wd)/2,y=20+d*(bh+4);x.fillStyle=n.leaf?C.gr:[C.cy,C.pu,C.ye,C.or][d%4];x.fillRect(x0,y,wd,bh);
+    const q=n.leaf?`SONUÇ: yükselme %${f(n.p*100,0)} (${n.n} benzer)`:`${FN[n.f]} ≤ ${f(n.t)} ? ${r.x[n.f]<=n.t?'EVET':'HAYIR'}`;txt(x,q,x0+wd/2,y+17,'#001',10,'center','bold')});
+  x.fillStyle='#ffffff55';x.fillRect((T()*120)%w,16,2,r.m.path.length*(bh+4))}
+function dTree(){const[x,w,h]=fit('tree'),r=V();if(!r||!r.m){txt(x,'Veri bekleniyor…',10,24);return}const on=new Set(r.m.path);
+  txt(x,`${leaves(r.m.tree)} yaprak · sınama isabeti %${f(r.m.acc*100,0)}`,8,14,r.m.acc>.53?C.gr:C.ye,10,'left','bold');
+  (function lay(n,d,x0,x1){const xm=(x0+x1)/2,y=34+d*44;if(!n.leaf){[[n.l,x0,xm],[n.r,xm,x1]].forEach(([c,a,b])=>{const cm=(a+b)/2,hot=on.has(n)&&on.has(c);line(x,xm,y,cm,y+44,hot?C.ye:'#2a3a52',hot?2:1);lay(c,d+1,a,b)})}
+    const hot=on.has(n);x.globalAlpha=hot?1:.45;if(n.leaf){x.fillStyle=n.p>.5?C.gr:C.rd;x.fillRect(xm-5,y-5,10,10)}else dot(x,xm,y,hot?6+Math.sin(T()*4):4,C.cy);x.globalAlpha=1;
+    if(hot&&!n.leaf)txt(x,FN[n.f],xm,y-9,'#fff',9,'center')})(r.m.tree,0,8,w-8)}
+function calcCorr(){if(Date.now()-corrAt<(CORR.length?60000:4000))return;corrAt=Date.now();const tf=CFG.vtf,base=CFG.view;
+  const syms=[...new Set(['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT',...CFG.sel])].filter(s=>s!==base).slice(0,9);
+  Promise.all(syms.map(async s=>{let d=KL[s+'|'+tf];if(!d||Date.now()-d.at>Math.max(6e4,TFMS[tf]))await klines(s,tf,99,false);d=KL[s+'|'+tf];const b=KL[base+'|'+tf];if(!d||!b)return null;
+    const m=new Map(b.k.map(q=>[q.t,Math.log(q.c/q.o)])),P=d.k.slice(-90).filter(q=>m.has(q.t)).map(q=>[m.get(q.t),Math.log(q.c/q.o)]);if(P.length<20)return null;
+    const mx=P.reduce((a,p)=>a+p[0],0)/P.length,my=P.reduce((a,p)=>a+p[1],0)/P.length;let sxy=0,sx=0,sy=0;P.forEach(([a,b])=>{sxy+=(a-mx)*(b-my);sx+=(a-mx)**2;sy+=(b-my)**2});return{s,c:sxy/Math.sqrt(sx*sy||1)}})).then(a=>{if(base===CFG.view&&tf===CFG.vtf)CORR=a.filter(Boolean)})}
+function dEnt(){const[x,w,h]=fit('ent'),cx=w/2,cy=h/2,R=Math.min(w,h)/2-22,t=T();HITS.ent=[];calcCorr();
+  CORR.forEach((o,i)=>{const a=i/CORR.length*6.283+t*.08,q=34+(1-Math.abs(o.c))*(R-34),px=cx+Math.cos(a)*q,py=cy+Math.sin(a)*q,col=o.c>=0?C.gr:C.rd;line(x,cx,cy,px,py,col+'66',1+Math.abs(o.c)*3);dot(x,px,py,5,col);txt(x,short(o.s)+' '+f(o.c),px,py-9,'#cdd9ee',9,'center');HITS.ent.push([px,py,o.s])});
+  dot(x,cx,cy,24,C.cy);txt(x,short(CFG.view).slice(0,6),cx,cy+4,'#001',10,'center','bold')}
+function dHeat(){const[x,w,h]=fit('heat'),k=vk();txt(x,'ISI HARİTASI · son 14 mum',6,11);if(!k||k.length<60)return;
+  const rows=[['Getiri',q=>Math.log(q.c/q.o)],['Aralık',q=>Math.log(q.h/q.l)],['Akış',q=>q.v?q.tb/q.v-.5:0],['Hacim',q=>q.v],['İşlem',q=>q.n],['Gövde',q=>q.h>q.l?(q.c-q.o)/(q.h-q.l):0],['Fiyat',q=>q.c]],cw=(w-54)/14,rh=(h-20)/7,src=k.slice(-100);
+  rows.forEach(([n,fn],i)=>{const a=src.map(fn),mu=a.reduce((s,v)=>s+v,0)/a.length,sd=Math.sqrt(a.reduce((s,v)=>s+(v-mu)**2,0)/a.length)||1e-9;txt(x,n,4,18+i*rh+rh/2+3);
+    a.slice(-14).forEach((v,j)=>{const z=clamp((v-mu)/sd,-3,3);x.fillStyle=z>0?`rgba(47,217,139,${Math.min(.95,z*.4+.05)})`:`rgba(239,68,88,${Math.min(.95,-z*.4+.05)})`;x.fillRect(50+j*cw,16+i*rh,cw-1.5,rh-1.5)})})}
+let FAN=null;
+function dFan(){const[x,w,h]=fit('fan'),k=vk(),r=V();txt(x,'OLASI YOLLAR · sonraki 20 mum · geçmiş hareketlerden',8,11);if(!k||k.length<80)return;
+  const key=CFG.view+CFG.vtf+k.at(-1).t;if(!FAN||FAN.key!==key){const R=[];for(let i=Math.max(1,k.length-300);i<k.length;i++)R.push(Math.log(k[i].c/k[i-1].c));const p0=k.at(-1).c;
+    FAN={key,p0,paths:Array.from({length:60},()=>{let p=p0;return[p0,...Array.from({length:20},()=>p*=Math.exp(R[Math.floor(Math.random()*R.length)]))]})}}
+  const W=w-120,all=FAN.paths.flat(),mn=Math.min(...all),mx=Math.max(...all),Y=v=>h-8-(v-mn)/(mx-mn||1)*(h-26),X=i=>8+i/20*W,show=Math.floor(T()*12)%34;
+  FAN.paths.forEach(a=>{x.strokeStyle=(a[20]>=FAN.p0?C.gr:C.rd)+'55';x.lineWidth=1;x.beginPath();a.slice(0,Math.min(21,show+4)).forEach((v,i)=>x[i?'lineTo':'moveTo'](X(i),Y(v)));x.stroke()});
+  x.setLineDash([4,3]);line(x,8,Y(FAN.p0),8+W,Y(FAN.p0),C.ye);x.setLineDash([]);const up=FAN.paths.filter(a=>a[20]>=FAN.p0).length/60*100;txt(x,'yukarıda %'+f(up,0),W+14,h/2-4,C.gr,11);txt(x,'aşağıda %'+f(100-up,0),W+14,h/2+12,C.rd,11)}
+const allRes=()=>[...new Map([...Object.values(RES),...Object.values(SCAN.res),...Object.values(REKT.res)].map(r=>[r.sym+'|'+r.tf,r])).values()];
+function dDens(){const[x,w,h]=fit('dens'),a=allRes(),bins=Array(16).fill(0);a.forEach(r=>bins[clamp(Math.floor((r.conf-50)/2),0,15)]++);
+  const mx=Math.max(1,...bins),bw=(w-20)/16;bins.forEach((v,i)=>{x.fillStyle=50+i*2>=CFG.minP?C.gr:C.or;const hh=v/mx*(h-40);x.fillRect(10+i*bw,h-18-hh,bw-2,hh)});
+  txt(x,`GÜVEN DAĞILIMI · ${a.length} inceleme`,8,12);[50,60,70,80].forEach(v=>txt(x,v,10+(v-50)/32*(w-20),h-5,C.dm,9,'center'));
+  const gx=10+(CFG.minP-50)/32*(w-20);line(x,gx,18,gx,h-18,C.cy,1.5);txt(x,'eşik',gx+3,28,C.cy,9)}
+function dDon(){const[x,w,h]=fit('don'),a=allRes(),n=a.length||1,cx=w/2,cy=h/2-6,R=Math.min(42,w/2-10);let s=-1.57;
+  const seg=[['LONG',C.gr],['SHORT',C.rd],['BEKLE',C.ye]].map(([d,c])=>[d,c,a.filter(r=>r.dir===d).length]);
+  seg.forEach(([d,c,v])=>{if(!v)return;x.lineWidth=14;x.strokeStyle=c;x.beginPath();x.arc(cx,cy,R,s,s+v/n*6.283);x.stroke();s+=v/n*6.283});txt(x,a.length,cx,cy+5,'#fff',15,'center','bold');
+  seg.forEach(([d,c,v],i)=>txt(x,d+' '+v,w/6+i*w/3,h-4,c,9,'center'))}
+/* ---- işlem masası ---- */
+function coinsFor(n){const L=liveSignals().all.slice().sort((a,b)=>b.conf-a.conf),m=new Map();
+  CFG.sel.forEach(s=>m.set(s,L.find(r=>r.sym===s)||RES[s+'|'+CFG.vtf]));L.forEach(r=>{if(!m.has(r.sym))m.set(r.sym,r)});return[...m].slice(0,n)}
+function dRingDesk(){const[x,w,h]=fit('dk_ring'),cx=w/2,cy=h/2,R=Math.min(w,h)*.29,L=coinsFor(12),t=T(),r=V();HITS.dk_ring=[];
+  for(let i=0;i<70;i++){const a=i/70*6.283+t*.12;x.strokeStyle=`rgba(74,222,128,${.1+.18*Math.abs(Math.sin(i+t))})`;x.lineWidth=1;x.beginPath();x.ellipse(cx,cy,R+Math.sin(a*3+t*3)*6,R*.95+Math.cos(a*2+t*2)*6,a,0,7);x.stroke()}
+  dot(x,cx,cy,R*.5,'#07140b');txt(x,short(CFG.view),cx,cy,'#d1fae5',13,'center','bold');txt(x,r?r.dir:'…',cx,cy+16,colOf(r?r.dir:'BEKLE'),11,'center','bold');
+  L.forEach(([s,q],i)=>{const a=i/L.length*6.283-1.57,nx=cx+Math.cos(a)*R*1.5,ny=cy+Math.sin(a)*R*1.4,on=s===CFG.view,d=q?q.dir:'BEKLE',col=colOf(d);HITS.dk_ring.push([nx,ny,s,q&&q.tf]);
+    if(on)for(let j=0;j<7;j++){x.strokeStyle=col+'77';x.beginPath();x.moveTo(nx,ny);x.quadraticCurveTo(cx+Math.sin(t*3+j)*30,cy+Math.cos(t*2+j)*30,cx+Math.cos(j)*R,cy+Math.sin(j)*R);x.stroke()}
+    dot(x,nx,ny,on?8:5,col);txt(x,short(s),nx,ny-11,on?'#fff':'#9ab',10,'center');txt(x,d==='LONG'?'▲':d==='SHORT'?'▼':'●',nx,ny+19,col,10,'center')})}
+function dRadar(){const[x,w,h]=fit('dk_radar'),cx=w/2,cy=h/2,R=Math.min(w,h)*.45,sw=T()*1.4;HITS.dk_radar=[];x.lineWidth=1;[1,.66,.33].forEach(k=>{x.strokeStyle='#16301f';x.beginPath();x.arc(cx,cy,R*k,0,7);x.stroke()});
+  if(x.createConicGradient){const g=x.createConicGradient(sw-.6,cx,cy);g.addColorStop(0,'rgba(74,222,128,0)');g.addColorStop(.1,'rgba(74,222,128,.35)');g.addColorStop(.101,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill()}
+  const list=allRes().slice(0,80),top=new Set([...list].filter(r=>r.go).sort((a,b)=>b.conf-a.conf).slice(0,7));list.forEach(r=>{let hsh=0;for(const ch of r.sym+r.tf)hsh=(hsh*31+ch.charCodeAt(0))%6283;const a=hsh/1000,q=R*clamp(1-(r.conf-50)/25,.08,.95),px=cx+Math.cos(a)*q,py=cy+Math.sin(a)*q,on=r.sym===CFG.view&&r.tf===CFG.vtf;
+    dot(x,px,py,on?6:r.go?4:2.5,on?'#fff':colOf(r.dir));if(top.has(r)||on)txt(x,short(r.sym)+' '+TFL[r.tf],px,py-7,'#cfe',8,'center');HITS.dk_radar.push([px,py,r.sym,r.tf])})}
+/* ---- ajan çarkı ---- */
+const JOBS=[['VERİ','#2f9bff'],['GÖST','#ffd23f'],['AĞAÇ','#a970ff'],['AKIŞ','#19c3ff'],['KURUL','#22d36b'],['RİSK','#ff3b5c'],['SANAL','#ff8a1f'],['TARA','#ff4fa3']];
+function dWheel(){const[x,W,H]=fit('wh_wheel'),cx=W/2,cy=H/2,R=Math.min(W,H)*.41,t=T(),act=SCAN.on&&Math.floor(t)%2?7:Math.floor(t)%7;HITS.wh_wheel=[];
+  x.lineWidth=10;x.strokeStyle='#16351f';x.beginPath();x.arc(cx,cy,R*.82,0,7);x.stroke();x.strokeStyle='#22d36b';for(let i=0;i<24;i++){if((i*7+Math.floor(t*4))%3)continue;x.beginPath();x.arc(cx,cy,R*.82,i*.2618,i*.2618+.2);x.stroke()}
+  x.lineWidth=1;x.strokeStyle='#3a3f9a';x.beginPath();x.arc(cx,cy,R*.3,0,7);x.stroke();dot(x,cx,cy,R*.21,'#fff');face(x,cx,cy-R*.05,R*.07);txt(x,short(CFG.view).slice(0,6),cx,cy+R*.13,'#001',11,'center','bold');
+  JOBS.forEach((j,i)=>{const a=i/JOBS.length*6.283-1.57,px=cx+Math.cos(a)*R*.55,py=cy+Math.sin(a)*R*.55,on=i===act;if(on){x.setLineDash([4,4]);line(x,cx,cy,px,py,j[1]);x.setLineDash([])}
+    x.shadowColor=j[1];x.shadowBlur=on?28:8;dot(x,px,py,on?21:18,on?j[1]:'#0d1320');x.strokeStyle=j[1];x.lineWidth=2;x.stroke();x.shadowBlur=0;txt(x,j[0],px,py+3,on?'#000':j[1],9,'center','bold')});
+  const L=coinsFor(14);L.forEach(([s,q],i)=>{const a=i/L.length*6.283-1.2,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R,on=s===CFG.view,col=colOf(q?q.dir:'BEKLE');HITS.wh_wheel.push([px,py,s,q&&q.tf]);
+    x.shadowColor=col;x.shadowBlur=on?25:6;dot(x,px,py,on?15:11,col);x.shadowBlur=0;txt(x,short(s),px,py+(on?28:23),on?'#fff':'#cdd',10,'center')})}
+const DRAW={main:()=>[dIso,dStream,dChord,dHalo,dFlame,dTree,dEnt,()=>candleChart('candle'),dHeat,dFan,dDens,dDon],desk:()=>[dRingDesk,dRadar,()=>candleChart('dk_chart')],wheel:()=>[dWheel,()=>candleChart('wh_chart')]};
+let lastDraw=0;
+function frame(ts){requestAnimationFrame(frame);if(ts-lastDraw<50||!DRAW[TAB])return;lastDraw=ts;
+  DRAW[TAB]().forEach(fn=>{try{fn()}catch(e){console.error(e)}})}
+
+/* ================= başlat ================= */
+async function boot(){bindControls();buildBars();buildReal();render();requestAnimationFrame(frame);
+  log('BİLGİ','Binance Futures verisine bağlanılıyor…');connectWS();
+  setInterval(()=>{watchTrades();render()},1000);setInterval(restPrices,3000);
+  await loadMarket();buildBars();await Promise.all([loadPrem(),loadFng()]);
+  if(!ALL.length)log('BİLGİ','Borsa listesi alınamadı, tekrar denenecek');
+  await cycle();render();
+  rektLoop();setInterval(cycle,5000);setInterval(load24,60000);setInterval(loadPrem,60000);setInterval(loadFng,18e5);setInterval(()=>{if(!ALL.length)loadMarket().then(buildBars)},15000)}
+/* ================= SANAL İŞLEM (VT) ================= */
+const VTK='sd_vt',MMR=.005,VTW=[['1 SAAT',36e5],['4 SAAT',144e5],['24 SAAT',864e5]];
+const VTD=()=>({cfg:{ex:'BINANCE',fees:Object.fromEntries(Object.entries(EXCH).map(([k,v])=>[k,v.tk])),minN:Object.fromEntries(Object.keys(EXCH).map(k=>[k,5])),lev:5,pos:'hedge',margin:'isolated',tpMode:'eq',minConf:60,all:0,
+  coins:['BTCUSDT','ETHUSDT','SOLUSDT','AVAXUSDT','XRPUSDT'],running:0,tg:{token:'',chat:'',sig:0,cls:0,h1:0,h4:0,h24:0,last:{}}},
+  acct:{start:100,cash:100,fees:0,gross:0,wins:0,losses:0,liqs:0},open:[],closed:[],snaps:[],seen:[],sent:[],log:[]});
+const VT=(()=>{const d=VTD(),s=load(VTK,null);if(!s)return d;const c=Object.assign(d.cfg,s.cfg||{});c.tg=Object.assign(VTD().cfg.tg,c.tg||{});return Object.assign(d,s,{cfg:c})})();
+let vtDirty=0;
+const vtSave=()=>{store(VTK,VT);vtDirty=0};
+const vtLog=(m,tag='BİLGİ')=>{VT.log.unshift({t:Date.now(),m});VT.log.length=Math.min(VT.log.length,60);log(tag,m);vtDirty=1};
+const vtUnreal=p=>p.rem*p.notional*(p.dir==='LONG'?1:-1)*(p.last-p.entry)/p.entry;
+const vtEq=()=>VT.acct.cash+VT.open.reduce((a,p)=>a+vtUnreal(p),0);
+const vtUsed=()=>VT.open.reduce((a,p)=>a+p.margin*p.rem,0);
+/* seçili borsada koinin asgari emir tutarı: Binance canlı (exchangeInfo), diğerleri ayarlanabilir varsayılan */
+const vtMinN=s=>VT.cfg.ex==='BINANCE'&&MINN[s]?MINN[s]:(VT.cfg.minN[VT.cfg.ex]||5);
+const sigId=r=>r.sym+'|'+r.tf+'|'+r.candle+'|'+r.side;
+
+/* ---- pozisyon yönetimi (Anatolia mantığı: eşit paylı + kademeli stop / TP1'de tamamı) ---- */
+function vtExit(p,frac,price,why){const s=p.dir==='LONG'?1:-1,gross=s*(price-p.entry)/p.entry*p.notional*frac,fee=p.notional*frac*(price/p.entry)*p.fee;
+  VT.acct.cash+=gross-fee;VT.acct.fees+=fee;VT.acct.gross+=gross;p.g+=gross;p.f+=fee;p.rem=Math.max(0,p.rem-frac);if(p.rem<=1e-9)vtFinal(p,why)}
+function vtLiq(p){const loss=p.margin*p.rem;VT.acct.cash-=loss;VT.acct.gross-=loss;p.g-=loss;p.rem=0;VT.acct.liqs++;vtFinal(p,'LİKİDASYON')}
+function vtFinal(p,why){const net=p.g-p.f;net>0?VT.acct.wins++:VT.acct.losses++;VT.open=VT.open.filter(x=>x.id!==p.id);
+  VT.closed.unshift({id:p.id,sym:p.sym,tf:p.tf,dir:p.dir,entry:p.entry,why,g:p.g,f:p.f,net,t:Date.now()});VT.closed=VT.closed.slice(0,300);
+  vtLog(`${net>0?'✅':'❌'} ${pp(p.sym)} ${p.dir} kapandı (${why}) · net ${usd(net)}`,net>0?'LONG':'SHORT');
+  if(VT.cfg.tg.cls)vtTgQ(`${net>0?'✅':'❌'} <b>SANAL İŞLEM KAPANDI</b>\n${pp(p.sym)} ${p.dir} · ${TFL[p.tf]}\nSonuç: ${esc(why)}\nNet: <b>${usd(net)} USDT</b>\nNET kasa: <code>${f(vtEq(),4)}</code> USDT`);vtDirty=1}
+function vtStep(p,price){const L=p.dir==='LONG';p.last=price;
+  const lq=p.cross?(L?-Infinity:Infinity):p.liq,adv=L?Math.max(p.sl,lq):Math.min(p.sl,lq);          /* girişe en yakın olan önce tetiklenir */
+  if(L?price<=adv:price>=adv){if(L?p.sl>=lq:p.sl<=lq)vtExit(p,p.rem,p.sl,p.hits===0?'SL':p.hits===1?'STOP (giriş)':`STOP (TP${p.hits-1})`);else vtLiq(p);return}
+  while(p.hits<p.alloc.length){const tp=p.tps[p.hits];if(!(L?price>=tp:price<=tp))break;
+    const last=p.hits===p.alloc.length-1,fr=last?p.rem:Math.min(p.rem,p.alloc[p.hits]);p.hits++;
+    vtExit(p,fr,tp,last?`TP${p.hits} (tamamı)`:`TP${p.hits}`);if(p.rem<=1e-9)return;
+    p.sl=p.hits>=2?p.tps[p.hits-2]:p.entry}}                      /* kademeli stop: TP1→giriş, TP2→TP1, TP3→TP2 */
+/* sayfa kapalıyken görülen TP/SL: 1 dk mumlarından (LONG'da önce dip, SHORT'ta önce tepe = temkinli) */
+async function vtCatch(p){if(p.cat)return;p.cat=1;try{let s=Math.ceil((p.seen||p.t)/6e4)*6e4;const L=p.dir==='LONG';
+  while(s<Date.now()-6e4&&VT.open.includes(p)){const r=await api(`/fapi/v1/klines?symbol=${p.sym}&interval=1m&startTime=${s}&limit=1500`,10);if(!Array.isArray(r)||!r.length)break;
+    for(const q of r.map(mapK)){for(const v of(L?[q.l,q.h]:[q.h,q.l])){if(!VT.open.includes(p))break;vtStep(p,v)}}
+    s=+r[r.length-1][0]+6e4;if(r.length<1500)break}
+  if(VT.open.includes(p))p.seen=Date.now()}finally{p.cat=0;vtDirty=1}}
+
+/* ---- sinyal → giriş ---- */
+function vtEnter(r){const c=VT.cfg,L=r.side==='LONG',px=PX[r.sym],id=sigId(r);
+  if(!px||Date.now()-NET.lastPrice>15000||Date.now()>r.expires||status(r)!=='giriş bölgesinde'||VT.seen.includes(id))return;
+  if(VT.open.some(p=>p.sym===r.sym&&p.dir===r.side))return;       /* aynı yönde aktif işlem: pas (görülmedi işaretlenmez) */
+  VT.seen.push(id);if(VT.seen.length>3000)VT.seen=VT.seen.slice(-3000);
+  const lev=c.lev,notional=vtMinN(r.sym),margin=notional/lev,fee=(c.fees[c.ex]??0)/100,useT=c.tpMode==='tp1'?[r.tps[0]]:r.tps.slice(),dist=Math.max(1/lev-MMR,.001);
+  if(L?!(r.sl<px):!(r.sl>px)){vtLog(`⏭ ${pp(r.sym)}: SL yönü tutarsız, atlandı`);return}
+  if(c.pos==='oneway')VT.open.filter(p=>p.sym===r.sym&&p.dir!==r.side).forEach(p=>vtExit(p,p.rem,px,'TERS SİNYAL (tek yön)'));
+  if(VT.acct.cash-vtUsed()<margin+notional*fee){vtLog(`⏭ ${pp(r.sym)}: serbest bakiye yetersiz (teminat $${f(margin)})`);return}
+  const p={id,sym:r.sym,tf:r.tf,dir:r.side,ex:c.ex,entry:px,sl:r.sl,tps:useT,alloc:useT.map(()=>1/useT.length),hits:0,margin,lev,notional,fee,cross:c.margin==='cross',
+    liq:L?px*(1-dist):px*(1+dist),rem:1,g:0,f:0,last:px,t:Date.now(),seen:Date.now(),conf:r.conf};
+  VT.acct.cash-=notional*fee;VT.acct.fees+=notional*fee;p.f+=notional*fee;VT.open.push(p);
+  vtLog(`SANAL İŞLEM AÇILDI ${pp(r.sym)} ${r.side} ${TFL[r.tf]} · $${f(notional)} (${lev}x, teminat $${f(margin)}) @ ${fp(px)} · SL ${fp(r.sl)} · TP1 ${fp(useT[0])}`,r.side);vtSave()}
+const vtOk=r=>r.conf>=VT.cfg.minConf&&(VT.cfg.all||VT.cfg.coins.includes(r.sym)||r.src==='REKT');
+function vtCfgSync(){const c=VT.cfg;CFG.ex=c.ex;CFG.lev=c.lev;CFG.mk=EXCH[c.ex].mk;CFG.tk=c.fees[c.ex];CFG.bank=VT.acct.start;CFG.auto=0;CFG.tp=1}
+function vtSetEx(v){const c=VT.cfg;c.ex=v;c.fees[v]=EXCH[v].tk;vtCfgSync();vtSave();if($('vtEx')){$('vtEx').value=v;$('vtFee').value=c.fees[v];$('vtMinN').value=c.minN[v]}vtNote();buildReal()}
+function vtLoop(){vtCfgSync();const now=Date.now(),c=VT.cfg,fresh=now-NET.lastPrice<15000;
+  VT.open.slice().forEach(p=>{if(now-(p.seen||p.t)>9e4){vtCatch(p);return}const px=PX[p.sym];if(fresh&&px){p.seen=now;vtStep(p,px)}});
+  const cr=VT.open.filter(p=>p.cross);if(cr.length&&vtEq()<=cr.reduce((a,p)=>a+p.notional*p.rem*MMR,0)){cr.forEach(p=>{VT.acct.liqs++;vtExit(p,p.rem,p.last,'LİKİDASYON (cross)')});VT.acct.cash=Math.max(0,VT.acct.cash)}
+  if(c.running||c.tg.sig){const L=liveSignals().all.filter(vtOk).sort((a,b)=>b.conf-a.conf);
+    L.forEach(r=>{if(c.tg.sig&&c.tg.token&&c.tg.chat&&!VT.sent.includes(sigId(r))){VT.sent.push(sigId(r));if(VT.sent.length>500)VT.sent.shift();vtTgQ(vtSigMsg(r));vtDirty=1}
+      if(c.running)vtEnter(r)})}
+  if(now-(vtLoop.sn||0)>=6e4){vtLoop.sn=now;VT.snaps.push([now,vtEq()]);VT.snaps=VT.snaps.filter(s=>s[0]>=now-26*36e5);vtDirty=1}
+  if(now-(vtLoop.tg||0)>=3e4){vtLoop.tg=now;[1,4,24].forEach(h=>{if(c.tg['h'+h]&&now-(c.tg.last[h]||0)>=h*36e5){c.tg.last[h]=now;vtTgQ(vtSummary(h+' saatlik'));vtDirty=1}})}
+  if(vtDirty&&now-(vtLoop.sv||0)>=5000){vtLoop.sv=now;vtSave()}}
+function vtCover(){const c=VT.cfg;
+  if(c.all){if(!SCAN.on){SCAN.on=true;log('BİLGİ','Tarama başladı (Sanal İşlem: tüm sinyaller)');scanLoop();buildBars()}}
+  else{let ch=0;c.coins.forEach(s=>{if(!CFG.sel.includes(s)){CFG.sel.push(s);if(!CFG.extra.includes(s))CFG.extra.push(s);ch=1}});if(ch){save();buildBars();cycle().then(render)}}}
+
+/* ---- Telegram (Anatolia kodundan uyarlandı) ---- */
+const tgN=s=>{s=String(s||'').trim();const p=s.match(/t\.me\/c\/(\d+)/i);if(p)return'-100'+p[1];const u=s.match(/t\.me\/([A-Za-z]\w{3,})/i);if(u)return'@'+u[1];return/^[A-Za-z]\w{4,}$/.test(s)?'@'+s:s};
+const tgHint=r=>{const d=r.description||'?';return/chat not found/i.test(d)?d+' → Chat ID/@kanal yanlış veya bot eklenmemiş.':/not enough rights|forbidden/i.test(d)?d+' → Botu kanala yönetici yap.':r.error_code===401?d+' → Token hatalı.':d};
+async function vtTgSend(text){const t=VT.cfg.tg,tok=String(t.token).trim(),chats=[...new Set(String(t.chat).split(/[\n,;\s]+/).map(tgN).filter(Boolean))];
+  if(!tok||!chats.length)return{ok:false,description:'Token / chat ID eksik'};let ok=0,err=null;
+  for(const ch of chats){const url=`https://api.telegram.org/bot${tok}/sendMessage?`+new URLSearchParams({chat_id:ch,text,parse_mode:'HTML',disable_web_page_preview:'true'});
+    try{let r=await(await fetch(url,{cache:'no-store'})).json();if(!r.ok&&r.error_code===429){await sleep((r.parameters?.retry_after||5)*1000+500);r=await(await fetch(url,{cache:'no-store'})).json()}r.ok?ok++:err=r}
+    catch(e){try{await fetch(url,{mode:'no-cors'});ok++}catch(e2){err={description:'Ağ hatası'}}}
+    await sleep(600)}
+  return ok?{ok:true}:err||{ok:false,description:'Gönderilemedi'}}
+const TGQ=[];let tgBusy=0;
+async function vtTgQ(text){TGQ.push(text);if(TGQ.length>30)TGQ.shift();if(tgBusy)return;tgBusy=1;
+  try{while(TGQ.length){const r=await vtTgSend(TGQ.shift());$('tgSt').textContent=r.ok?'Telegram ✓ '+new Date().toLocaleTimeString('tr-TR'):'Telegram HATA: '+tgHint(r);await sleep(1100)}}finally{tgBusy=0}}
+const vtSigMsg=r=>['<b>SCALPERDAYI TRADING DESK</b>',`Coin:${pp(r.sym)}`,`Periyod:${TFL[r.tf]}`,`İşlem:<b>${r.side}</b>`,`Güven: %${f(r.conf,0)} · ${r.agree}/6 analist`,'',`💰 Entry: ${fp(r.entry)}`,`🚪 STOP: ${fp(r.sl)}`,...r.tps.map((p,i)=>`🎯 TP${i+1}: ${fp(p)}${r.tpWhy?' ('+r.tpWhy[i]+')':''}`),'',`Grafiği TradingView de aç (https://www.tradingview.com/chart/?symbol=BINANCE:${pp(r.sym)})`,'','⚠️ Yatırım tavsiyesi değildir.'].join('\n');
+function vtCh(ms){const now=Date.now(),eq=vtEq();let b=null;for(let i=VT.snaps.length-1;i>=0;i--)if(VT.snaps[i][0]<=now-ms){b=VT.snaps[i];break}
+  if(!b)b=VT.snaps[0];if(!b)return{d:0,p:0,span:0,full:0};const d=eq-b[1];return{d,p:b[1]?d/b[1]*100:0,span:now-b[0],full:now-b[0]>=ms*.98}}
+function vtSummary(lbl){const A=VT.acct,c=VT.cfg,eq=vtEq(),net=eq-A.start,p=A.start?net/A.start*100:0,ic=n=>n>0?'🟢':n<0?'🔴':'⚪',sg=n=>n>0?'+':'',dec=A.wins+A.losses;
+  let t=`💹 <b>SCALPERDAYI TRADING DESK — Sanal İşlem Özeti</b>${lbl?' ('+lbl+')':''}\n🏦 ${c.ex} · fee %${c.fees[c.ex]} · ${c.lev}x · ${c.pos==='hedge'?'Hedge':'One-way'} · ${c.margin==='cross'?'Cross':'Isolated'} · borsa asgari emir tutarı\n\nBaşlangıç kasası: <code>${f(A.start,4)}</code> USDT\nToplam fee: <code>−${f(A.fees,4)}</code>\n<b>NET kasa: <code>${f(eq,4)}</code> USDT</b>\n${ic(net)} Net: <b>${sg(net)}${f(net,4)} USDT (${sg(p)}${f(p,2)}%)</b>\n\n📊 <b>Net kasa değişimi</b>\n`;
+  VTW.forEach(([n,ms])=>{const d=vtCh(ms);t+=`${ic(d.d)} ${n}: <b>${sg(d.d)}${f(d.d,4)} USDT (${sg(d.p)}${f(d.p,2)}%)</b>${d.full?'':' <i>(kısmi)</i>'}\n`});
+  return t+`\nAçık: ${VT.open.length} · ✅ ${A.wins} · ❌ ${A.losses}${A.liqs?' · 💀 '+A.liqs:''} · Başarı: ${dec?f(A.wins/dec*100,0)+'%':'—'}\n<i>Sanal işlemdir, gerçek para kullanılmaz.</i>`}
+
+/* ---- arayüz ---- */
+function vtReset(start){VT.acct={start,cash:start,fees:0,gross:0,wins:0,losses:0,liqs:0};VT.open=[];VT.closed=[];VT.seen=[];VT.sent=[];VT.snaps=[[Date.now(),start]];VT.log=[];vtLog('Hesap sıfırlandı · başlangıç kasası $'+start);vtSave()}
+function vtSetMode(k,v){const c=VT.cfg;
+  if(k==='pos'&&v!==c.pos&&VT.open.length){alert('Açık sanal işlem varken pozisyon modu değiştirilemez (borsadaki gibi). Önce işlemleri kapat.');vtSync();return}
+  c[k]=v;vtSave();vtSync();vtNote();vtLog(`Mod: ${c.pos==='hedge'?'Çift yön (Hedge)':'Tek yön (One-way)'} · ${c.margin==='cross'?'Cross':'Isolated'} (yeni işlemler için)`)}
+function vtSetAtr(v){v=parseFloat(v);if(!Number.isFinite(v))v=CFG.atr;v=Math.min(5,Math.max(1,v));$('cAtr').value=v;$('cAtr').onchange({target:$('cAtr')});vtSync();vtNote();vtLog('SL ATR çarpanı ×'+v+' (yeni sinyaller için)')}
+function vtSync(){const c=VT.cfg;[['vtAtr',CFG.atr],['rAtr',CFG.atr],['vtPos',c.pos],['rPos',c.pos],['vtMg',c.margin],['rMg',c.margin]].forEach(([i,v])=>{if($(i))$(i).value=v})}
+function vtNote(){const c=VT.cfg;$('vtNote').innerHTML=`Her işlem, <b>${c.ex}</b> borsasında koinin asgari emir tutarıyla açılır; teminat = tutar ÷ ${c.lev}x. Fee: taker %${c.fees[c.ex]} (giriş + çıkış). SL: <b>ATR × ${CFG.atr}</b>, TP: <b>Fib + hacim bölgeleri</b>. Mod: <b>${c.pos==='hedge'?'Çift yön (Hedge)':'Tek yön (One-way)'}</b> · <b>${c.margin==='cross'?'Cross':'Isolated'}</b>. `+
+  (c.all?'Tüm sinyaller modunda her koin kendi asgari tutarıyla girer.':c.coins.map(s=>`${short(s)} $${f(vtMinN(s),0)} → teminat $${f(vtMinN(s)/c.lev,2)}`).join(' · '))+
+  (c.ex==='BINANCE'?'<br>Binance asgari tutarları canlı borsa verisinden gelir.':'<br>⚠️ Binance dışı borsalarda koin bazlı asgari tutar canlı alınamaz; yukarıdaki "Asgari emir $" varsayılandır, borsandan kontrol edip değiştir.')}
+function vtChips(){$('vtChips').innerHTML=VT.cfg.coins.map(s=>`<button class="coin sel" data-vtrm="${s}">${short(s)} ✕</button>`).join('')||'<span class="dm">Koin yok</span>';
+  document.querySelectorAll('input[name=vtCm]').forEach(r=>r.checked=r.value===(VT.cfg.all?'all':'list'));$('vtChips').style.opacity=VT.cfg.all?.4:1}
+function vtFill(){const c=VT.cfg,t=c.tg;$('vtEx').innerHTML=Object.keys(EXCH).map(k=>`<option>${k}</option>`).join('');$('vtEx').value=c.ex;$('vtFee').value=c.fees[c.ex];$('vtMinN').value=c.minN[c.ex];
+  $('vtLev').value=c.lev;$('vtAtr').value=CFG.atr;$('vtPos').value=c.pos;$('vtMg').value=c.margin;$('vtBank').value=VT.acct.start;$('vtTp').value=c.tpMode;$('vtConf').value=c.minConf;$('tgTok').value=t.token;$('tgChat').value=t.chat;
+  $('tgSig').checked=!!t.sig;$('tgCls').checked=!!t.cls;[1,4,24].forEach(h=>$('tgH'+h).checked=!!t['h'+h]);vtChips();vtNote()}
+function vtInit(){vtCfgSync();vtFill();if(!VT.snaps.length)VT.snaps.push([Date.now(),vtEq()]);const c=VT.cfg,t=c.tg,st=m=>$('vtSaveSt').textContent=m;
+  $('vtEx').onchange=e=>{c.ex=e.target.value;c.fees[c.ex]=EXCH[c.ex].tk;$('vtFee').value=c.fees[c.ex];$('vtMinN').value=c.minN[c.ex];vtSave();vtNote();st(`${c.ex} seçildi · fee %${c.fees[c.ex]} otomatik geldi (yeni işlemler için)`)};
+  $('vtSave').onclick=()=>{const lev=+$('vtLev').value,fee=+$('vtFee').value,bank=+$('vtBank').value,mn=+$('vtMinN').value,cf=+$('vtConf').value;
+    if(!(lev>=1&&lev<=125)||!(fee>=0)||!(bank>=1)||!(mn>0)||!(cf>=50&&cf<=99)){st('⚠️ Geçersiz değer (kaldıraç 1–125, kasa ≥ 1, güven 50–99)');return}
+    c.lev=Math.round(lev);c.fees[c.ex]=fee;c.minN[c.ex]=mn;c.tpMode=$('vtTp').value;c.minConf=cf;
+    if(bank!==VT.acct.start){if((VT.open.length||VT.closed.length)&&!confirm(`Başlangıç kasası $${bank} olursa hesap SIFIRLANIR (tüm işlemler silinir). Devam?`)){$('vtBank').value=VT.acct.start;return}vtReset(bank)}
+    vtSave();vtNote();st('Kaydedildi ✓ · yeni ayarlar yeni işlemler için geçerli')};
+  $('vtStart').onclick=()=>{c.running=c.running?0:1;if(c.running)vtCover();vtLog(c.running?`▶ Bot başlatıldı · ${c.ex} · ${c.lev}x · ${c.all?'tüm sinyaller':c.coins.map(short).join(',')}`:'⏸ Bot durduruldu (açık işlemler izlenmeye devam eder)');vtSave();vtRender()};
+  $('vtCloseAll').onclick=()=>{if(VT.open.length&&confirm(VT.open.length+' açık işlem son fiyattan kapatılsın mı?')){VT.open.slice().forEach(p=>vtExit(p,p.rem,PX[p.sym]||p.last,'MANUEL'));vtSave();vtRender()}};
+  $('vtReset').onclick=()=>{if(confirm('Sanal hesap sıfırlansın mı? Tüm açık/biten işlemler silinir.')){vtReset(+$('vtBank').value>=1?+$('vtBank').value:VT.acct.start);vtFill();vtRender()}};
+  document.querySelectorAll('input[name=vtCm]').forEach(r=>r.onchange=()=>{c.all=r.value==='all'?1:0;vtSave();vtChips();vtNote();if(c.running)vtCover()});
+  $('vtAddB').onclick=()=>{let s=$('vtAdd').value.trim().toUpperCase().replace(/\.P$/,'').replace(/[^A-Z0-9]/g,'');if(!s)return;if(!s.endsWith('USDT'))s+='USDT';
+    if(ALL.length&&!ALL.includes(s)){alert(s+' Binance USDT vadeli listesinde yok.');return}if(!c.coins.includes(s))c.coins.push(s);$('vtAdd').value='';vtSave();vtChips();vtNote();if(c.running)vtCover()};
+  $('vtChips').addEventListener('click',e=>{const b=e.target.closest('[data-vtrm]');if(!b)return;c.coins=c.coins.filter(x=>x!==b.dataset.vtrm);vtSave();vtChips();vtNote()});
+  $('tgTok').onchange=e=>{t.token=e.target.value.trim();vtSave()};$('tgChat').onchange=e=>{t.chat=e.target.value.trim();vtSave()};
+  $('tgSig').onchange=e=>{t.sig=e.target.checked?1:0;vtSave()};$('tgCls').onchange=e=>{t.cls=e.target.checked?1:0;vtSave()};
+  [1,4,24].forEach(h=>$('tgH'+h).onchange=e=>{t['h'+h]=e.target.checked?1:0;if(t['h'+h])t.last[h]=Date.now();vtSave()});
+  $('tgNow').onclick=()=>{t.token=$('tgTok').value.trim();t.chat=$('tgChat').value.trim();vtSave();vtTgQ(vtSummary('manuel'))};
+  $('tgTest').onclick=()=>{t.token=$('tgTok').value.trim();t.chat=$('tgChat').value.trim();vtSave();vtTgQ('✅ <b>SCALPERDAYI TRADING DESK</b> Telegram bağlantısı çalışıyor.')};
+  $('vtAtr').onchange=e=>vtSetAtr(e.target.value);$('vtPos').onchange=e=>vtSetMode('pos',e.target.value);$('vtMg').onchange=e=>vtSetMode('margin',e.target.value);setInterval(vtLoop,1000)}
+function vtRender(){const A=VT.acct,eq=vtEq(),net=eq-A.start,unr=eq-A.cash,used=vtUsed(),dec=A.wins+A.losses,sg=n=>n>=0?'+':'−',cl=n=>n>=0?'up':'dn',ab=n=>f(Math.abs(n),4),
+  b=(l,v,s,c,k)=>`<div class="kpi" style="--c:var(--${c})"><small>${l}</small><b class="${k||''}">${v}</b>${s?`<small style="display:block">${s}</small>`:''}</div>`;
+  $('vtBadge').textContent=VT.cfg.running?'● ÇALIŞIYOR':'DURDU';$('vtBadge').style.setProperty('--c',VT.cfg.running?'var(--gr)':'var(--dm)');$('vtStart').textContent=VT.cfg.running?'⏸ Botu Durdur':'▶ Botu Başlat';
+  $('vtSum').innerHTML=b('BAŞLANGIÇ KASASI','$'+f(A.start),'','bl')+b('NET KASA (fee düşülmüş)','$'+f(eq,4),`serbest $${f(Math.max(0,A.cash-used),2)} · teminatta $${f(used,2)}`,'gr',cl(net))+
+    b('NET K/Z',`${sg(net)}$${ab(net)}`,`${sg(net)}${f(Math.abs(A.start?net/A.start*100:0),2)}% · anlık ${sg(unr)}$${ab(unr)}`,'cy',cl(net))+b('TOPLAM FEE','−$'+f(A.fees,4),'giriş + çıkış','or','dn')+
+    b('BAŞARI',dec?'%'+f(A.wins/dec*100,0):'—',`✅ ${A.wins} · ❌ ${A.losses}${A.liqs?' · 💀 '+A.liqs:''} · açık ${VT.open.length}`,'ye')+
+    VTW.map(([n,ms])=>{const d=vtCh(ms);return b(n+' DEĞİŞİM',`${sg(d.d)}$${ab(d.d)}`,`${sg(d.p)}${f(Math.abs(d.p),2)}%${d.full?'':' · kısmi'}`,'pu',cl(d.d))}).join('');
+  $('vtOpenN').textContent=`(${VT.open.length})`;$('vtClosedN').textContent=`(${A.wins+A.losses})`;
+  $('vtOpenB').innerHTML=VT.open.map(p=>{const u=vtUnreal(p);return`<tr><td><b>${short(p.sym)}</b></td><td>${TFL[p.tf]}</td><td class="${p.dir==='LONG'?'up':'dn'}">${p.dir}</td><td>${fp(p.entry)}</td><td>${fp(p.last)}</td><td class="dn">${fp(p.sl)}${p.hits?' <span class="dm">(kademeli)</span>':''}</td><td>${p.tps.map((t,i)=>`<span class="${i<p.hits?'up':'dm'}">TP${i+1} ${fp(t)}</span>`).join(' · ')}</td><td>$${f(p.notional)} / $${f(p.margin)} · ${p.lev}x ${p.cross?'Cross':'Isolated'}</td><td class="${cl(u)}">${usd(u)}</td></tr>`}).join('')||'<tr><td colspan="9" class="dm">Aktif işlem yok</td></tr>';
+  $('vtClosedB').innerHTML=VT.closed.slice(0,40).map(c=>`<tr><td class="dm">${new Date(c.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td><b>${short(c.sym)}</b></td><td>${TFL[c.tf]}</td><td class="${c.dir==='LONG'?'up':'dn'}">${c.dir}</td><td>${fp(c.entry)}</td><td>${esc(c.why)}</td><td class="${cl(c.g)}">${usd(c.g)}</td><td class="dn">−${f(c.f,4)}</td><td class="${cl(c.net)}"><b>${usd(c.net)}</b></td></tr>`).join('')||'<tr><td colspan="9" class="dm">Biten işlem yok</td></tr>';
+  $('vtLog').innerHTML=VT.log.map(l=>`<div><span class="dm">${hm(l.t)}</span> ${esc(l.m)}</div>`).join('')||'<div class="dm">Kayıt yok. Botu başlat.</div>'}
+
+vtInit();boot();
+</script></body></html>
