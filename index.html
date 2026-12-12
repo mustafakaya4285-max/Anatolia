@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>🦅 ANATOLIA 1071 — Ana Sayfa</title>
+<style>
+:root{--bg:#05070d;--card:#0d1322;--line:#1e293b;--tx:#e2e8f0;--mut:#94a3b8;--gold:#facc15;--grn:#22c55e;--cy:#4fd1ff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px Inter,system-ui,sans-serif;min-height:100vh;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+/* ===== arka plan: Trading Desk simülasyon ekranları ===== */
+#bg{position:fixed;inset:0;z-index:-2;display:grid;grid-template-columns:1fr 1.15fr 1fr;pointer-events:none;overflow:hidden}
+#bg canvas{width:100%;height:100%;display:block;opacity:.62}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,7,13,.25) 0%,rgba(5,7,13,.78) 100%)}
+@media(max-width:899px){#bg{grid-template-columns:1fr;grid-template-rows:1.2fr 1fr}#cvRing{display:none}}
+main{max-width:940px;margin:auto;position:relative}
+header{text-align:center;padding:22px 0 12px}
+h1{font-size:24px;color:var(--gold);margin:0 0 6px;letter-spacing:.6px;text-shadow:0 2px 18px #000}
+header p{margin:0;color:var(--mut);font-size:13px;text-shadow:0 1px 8px #000}
+h2{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin:22px 0 8px;padding-left:8px;border-left:3px solid var(--gold);text-shadow:0 1px 8px #000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.card{display:flex;align-items:center;gap:12px;background:rgba(13,19,34,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:12px;padding:12px;min-height:62px;color:var(--tx);text-decoration:none;transition:.15s}
+.card:hover,.card:active{border-color:var(--gold);transform:translateY(-2px)}
+.card.hl{border-color:#facc1566;background:linear-gradient(135deg,rgba(26,22,8,.85),rgba(13,19,34,.8))}
+.card.cy{border-color:#4fd1ff66;background:linear-gradient(135deg,rgba(8,24,34,.85),rgba(13,19,34,.8))}
+.ic{font-size:26px}
+.tx{display:flex;flex-direction:column;flex:1;min-width:0}
+.tx b{font-size:13px;color:var(--gold)}.cy .tx b{color:var(--cy)}
+.tx small{color:var(--mut);font-size:11px;margin-top:2px}
+.tag{font:700 9px monospace;color:#000;background:var(--gold);border-radius:6px;padding:3px 6px;white-space:nowrap}
+.tag.new{background:var(--grn)}.tag.mob{background:var(--cy)}
+footer{text-align:center;color:var(--mut);font-size:11px;margin-top:24px;text-shadow:0 1px 8px #000}
+</style></head><body>
+
+<div id="bg" aria-hidden="true"><canvas id="cvRing"></canvas><canvas id="cvWheel"></canvas><canvas id="cvRadar"></canvas></div>
+
+<main>
+<header><h1>🦅 ANATOLIA 1071</h1><p>Trading Desk · Raporlar · Tarayıcılar · Terminaller · Scalp</p></header>
+
+<h2>📈 Scalperdayı Trading Desk</h2>
+<section class="grid">
+  <a class="card cy" href="SCALPERDAYI_TRADING_DESK.html">
+    <span class="ic">📈</span>
+    <span class="tx"><b>SCALPERDAYI TRADING DESK</b><small>Tüm USDT vadeli koin taraması, REKT kanalı, sanal işlem ve Telegram uyarıları</small></span>
+    <span class="tag new">MASAÜSTÜ</span>
+  </a>
+  <a class="card cy" href="SCALPERDAYI_TRADING_DESK_MOBIL.html">
+    <span class="ic">📱</span>
+    <span class="tx"><b>TRADING DESK MOBİL</b><small>Telefon için: ekranı açık tutar, uygulamaya dönünce bağlantıyı yeniler</small></span>
+    <span class="tag mob">MOBİL</span>
+  </a>
+</section>
+
+<h2>🤖 1071 V10 · Sanal İşlem</h2>
+<section class="grid">
+  <a class="card hl" href="ANATOLIA_1071_V10.html">
+    <span class="ic">🤖</span>
+    <span class="tx"><b>ANATOLIA 1071 V10</b><small>Terminal + CoinSonar + Sanal İşlem (Hedge / One-way, Isolated / Cross) ve başarı raporu</small></span>
+    <span class="tag new">V10</span>
+  </a>
+  <a class="card hl" href="ANATOLIA_1071_V10_MOBIL.html">
+    <span class="ic">📱</span>
+    <span class="tx"><b>ANATOLIA 1071 V10 MOBİL</b><small>V10'un telefon için kart görünümlü, tek satır sekmeli sürümü</small></span>
+    <span class="tag mob">MOBİL</span>
+  </a>
+</section>
+
+<h2>🔍 Tarayıcılar</h2>
+<section class="grid">
+  <a class="card" href="ANATOLIA_1071%20L%C4%B0TE_TARAYICI.html">
+    <span class="ic">🔎</span>
+    <span class="tx"><b>1071 LİTE TARAYICI</b><small>Anatolia 1071 tarayıcının hafif sürümü</small></span>
+    <span class="tag">TARAYICI</span>
+  </a>
+</section>
+
+<h2>🦅 Terminaller</h2>
+<section class="grid">
+  <a class="card" href="ANATOLIA%20SUPER%20TEMINAL.HTML">
+    <span class="ic">🦅</span>
+    <span class="tx"><b>ANATOLIA SUPER TERMİNAL</b><small>Ana süper terminal — tüm Anatolia modülleri tek ekranda</small></span>
+    <span class="tag">TERMİNAL</span>
+  </a>
+  <a class="card" href="ANATOLIA_SUPER_TERMINAL_MOBIL.html">
+    <span class="ic">📱</span>
+    <span class="tx"><b>SUPER TERMİNAL MOBİL</b><small>Süper terminalin mobil uyumlu sürümü</small></span>
+    <span class="tag mob">MOBİL</span>
+  </a>
+</section>
+
+<h2>⚡ Scalp</h2>
+<section class="grid">
+  <a class="card" href="ANATOLIA%20L%C4%B0TE%20_MARJIN_SCALP_TERMINALI.html">
+    <span class="ic">🪶</span>
+    <span class="tx"><b>LİTE MARJİN SCALP TERMİNALİ</b><small>Marjin scalp terminalinin hafif sürümü</small></span>
+    <span class="tag">SCALP</span>
+  </a>
+</section>
+
+<footer>⚠️ Yatırım tavsiyesi değildir. Arka plandaki ekranlar canlı veri değil, Trading Desk simülasyonunun örneğidir.</footer>
+</main>
+
+<script>
+/* Trading Desk'teki SİNYAL HALKASI, RADAR ve AJAN ÇARKI simülasyonları; veri uydurmadır, ağ isteği yapmaz */
+(()=>{
+const C={gr:'#2fd98b',rd:'#ef4458',ye:'#f5c542'},colOf=d=>d==='LONG'?C.gr:d==='SHORT'?C.rd:C.ye;
+const COINS=['BTC','ETH','SOL','BNB','XRP','DOGE','AVAX','LINK','ADA','SUI','TON','ARB','INJ','OP'];
+const JOBS=[['VERİ','#2f9bff'],['GÖST','#ffd23f'],['AĞAÇ','#a970ff'],['AKIŞ','#19c3ff'],['KURUL','#22d36b'],['RİSK','#ff3b5c'],['SANAL','#ff8a1f'],['TARA','#ff4fa3']];
+let seed=1071;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const DIRS=['LONG','SHORT','BEKLE'],dir={};COINS.forEach(c=>dir[c]=DIRS[Math.floor(rnd()*3)]);
+const PTS=Array.from({length:80},(_,i)=>({a:rnd()*6.283,c:50+rnd()*25,d:DIRS[Math.floor(rnd()*3)],ph:rnd()*6}));
+let flipAt=0;
+const dot=(x,px,py,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill()};
+const line=(x,a,b,c,d,col,w=1)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+const txt=(x,s,px,py,col,sz,al='left',b='')=>{x.fillStyle=col;x.font=`${b} ${sz}px Menlo,Consolas,monospace`;x.textAlign=al;x.fillText(s,px,py);x.textAlign='left'};
+const face=(x,cx,cy,s)=>{x.fillStyle='#000';[-1,1].forEach(d=>{x.save();x.translate(cx+d*s,cy);x.rotate(.12);x.beginPath();x.ellipse(0,0,s*.28,s*.66,0,0,7);x.fill();x.restore()})};
+const cv={ring:document.getElementById('cvRing'),wheel:document.getElementById('cvWheel'),radar:document.getElementById('cvRadar')};
+function fit(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return null;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+
+function ring(t,view){const f=fit(cv.ring);if(!f)return;const[x,w,h]=f,cx=w/2,cy=h/2,R=Math.min(w,h)*.29;
+  for(let i=0;i<70;i++){const a=i/70*6.283+t*.12;x.strokeStyle=`rgba(74,222,128,${.1+.18*Math.abs(Math.sin(i+t))})`;x.lineWidth=1;x.beginPath();x.ellipse(cx,cy,R+Math.sin(a*3+t*3)*6,R*.95+Math.cos(a*2+t*2)*6,a,0,7);x.stroke()}
+  dot(x,cx,cy,R*.5,'#07140b');txt(x,view,cx,cy,'#d1fae5',13,'center','bold');txt(x,dir[view],cx,cy+16,colOf(dir[view]),11,'center','bold');
+  const L=COINS.slice(0,12);L.forEach((s,i)=>{const a=i/L.length*6.283-1.57,nx=cx+Math.cos(a)*R*1.5,ny=cy+Math.sin(a)*R*1.4,on=s===view,d=dir[s],col=colOf(d);
+    if(on)for(let j=0;j<7;j++){x.strokeStyle=col+'77';x.beginPath();x.moveTo(nx,ny);x.quadraticCurveTo(cx+Math.sin(t*3+j)*30,cy+Math.cos(t*2+j)*30,cx+Math.cos(j)*R,cy+Math.sin(j)*R);x.stroke()}
+    dot(x,nx,ny,on?8:5,col);txt(x,s,nx,ny-11,on?'#fff':'#9ab',10,'center');txt(x,d==='LONG'?'▲':d==='SHORT'?'▼':'●',nx,ny+19,col,10,'center')})}
+
+function radar(t,view){const f=fit(cv.radar);if(!f)return;const[x,w,h]=f,cx=w/2,cy=h/2,R=Math.min(w,h)*.45,sw=t*1.4;x.lineWidth=1;
+  [1,.66,.33].forEach(k=>{x.strokeStyle='#16301f';x.beginPath();x.arc(cx,cy,R*k,0,7);x.stroke()});
+  if(x.createConicGradient){const g=x.createConicGradient(sw-.6,cx,cy);g.addColorStop(0,'rgba(74,222,128,0)');g.addColorStop(.1,'rgba(74,222,128,.35)');g.addColorStop(.101,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill()}
+  PTS.forEach((p,i)=>{const c=p.c+Math.sin(t*.4+p.ph)*4,q=R*Math.max(.08,Math.min(.95,1-(c-50)/25)),px=cx+Math.cos(p.a)*q,py=cy+Math.sin(p.a)*q,go=c>62;
+    dot(x,px,py,go?4:2.5,colOf(p.d));if(go&&i%9===0)txt(x,COINS[i%COINS.length]+' 15d',px,py-7,'#cfe',8,'center')})}
+
+function wheel(t,view){const f=fit(cv.wheel);if(!f)return;const[x,W,H]=f,cx=W/2,cy=H/2,R=Math.min(W,H)*.41,act=Math.floor(t)%2?7:Math.floor(t)%7;
+  x.lineWidth=10;x.strokeStyle='#16351f';x.beginPath();x.arc(cx,cy,R*.82,0,7);x.stroke();x.strokeStyle='#22d36b';
+  for(let i=0;i<24;i++){if((i*7+Math.floor(t*4))%3)continue;x.beginPath();x.arc(cx,cy,R*.82,i*.2618,i*.2618+.2);x.stroke()}
+  x.lineWidth=1;x.strokeStyle='#3a3f9a';x.beginPath();x.arc(cx,cy,R*.3,0,7);x.stroke();dot(x,cx,cy,R*.21,'#fff');face(x,cx,cy-R*.05,R*.07);txt(x,view.slice(0,6),cx,cy+R*.13,'#001',11,'center','bold');
+  JOBS.forEach((j,i)=>{const a=i/JOBS.length*6.283-1.57,px=cx+Math.cos(a)*R*.55,py=cy+Math.sin(a)*R*.55,on=i===act;
+    if(on){x.setLineDash([4,4]);line(x,cx,cy,px,py,j[1]);x.setLineDash([])}
+    x.shadowColor=j[1];x.shadowBlur=on?28:8;dot(x,px,py,on?21:18,on?j[1]:'#0d1320');x.strokeStyle=j[1];x.lineWidth=2;x.stroke();x.shadowBlur=0;txt(x,j[0],px,py+3,on?'#000':j[1],9,'center','bold')});
+  COINS.forEach((s,i)=>{const a=i/COINS.length*6.283-1.2,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R,on=s===view,col=colOf(dir[s]);
+    x.shadowColor=col;x.shadowBlur=on?25:6;dot(x,px,py,on?15:11,col);x.shadowBlur=0;txt(x,s,px,py+(on?28:23),on?'#fff':'#cdd',10,'center')})}
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=0;
+function frame(ts){requestAnimationFrame(frame);if(document.hidden||ts-last<(still?1000:50))return;last=ts;
+  const t=ts/1000,view=COINS[Math.floor(t/5)%COINS.length];
+  if(t-flipAt>4){flipAt=t;const c=COINS[Math.floor(rnd()*COINS.length)];dir[c]=DIRS[Math.floor(rnd()*3)]}
+  ring(t,view);wheel(t,view);radar(t,view)}
+requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
