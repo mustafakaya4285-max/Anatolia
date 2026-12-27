@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>if(window.AbortSignal&&!AbortSignal.timeout)AbortSignal.timeout=function(ms){var c=new AbortController();setTimeout(function(){c.abort()},ms);return c.signal};
+window.AudioContext=window.AudioContext||window.webkitAudioContext;</script>
+<html lang="tr"><head><title>SCALPERDAYI DESK – Sinyal Terminali</title><style>
+:root{color-scheme:dark;--bg:#0c1420;--p:#131e2e;--ln:#26364c;--tx:#e8eef6;--mu:#8da0ba;--l:#2fd38a;--s:#ff5d6c;--g:#e9b949}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:16px}h1{font-size:20px;color:var(--g);margin:0 0 12px}h2{font-size:18px;margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+button,select,input{font:inherit;background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:7px 10px}
+button{cursor:pointer}button.on,.go{background:var(--g);color:#111;font-weight:700}input[type=number]{width:80px}input[type=checkbox]{width:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}.L{--c:var(--l)}.S{--c:var(--s)}
+.two h2,.sym{color:var(--c)}.sig{background:var(--p);border-left:5px solid var(--c);padding:10px 12px;margin-bottom:8px;border-radius:4px}
+.sym{font-size:22px;font-weight:800}.mu,.hidden+x{color:var(--mu)}.lv{font-variant-numeric:tabular-nums;word-break:break-word}
+.hidden{display:none!important}details{margin-bottom:10px}label{display:inline-flex;gap:6px;align-items:center;margin:3px 10px 3px 0}
+#progressContainer{margin-bottom:10px}.track{height:6px;background:var(--p)}#progressBar,#btfBar{height:6px;width:0;background:var(--g)}
+.wrap{overflow:auto;max-height:60vh}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid var(--ln);text-align:left}
+.g{color:var(--l)}.r{color:var(--s)}.btcard{display:inline-block;background:var(--p);padding:8px 12px;margin:4px;border-radius:6px}
+</style></head><body><main>
+<h1>SCALPERDAYI DESK · Long / Short Sinyalleri</h1>
+<div class="bar"><button id="tabS" class="on">Sinyaller</button><button id="tabB">Backtest</button><button id="tabA">Ayarlar</button></div>
+<div class="bar"><button class="go" id="run">Tarama &amp; Backtest</button><span class="mu" id="st">Henüz taranmadı.</span></div>
+<section id="vS"><div class="bar"><input id="q" placeholder="Koin ara"></div><div class="two"><div class="L"><h2 id="hL">LONG</h2><div id="listL"></div></div><div class="S"><h2 id="hS">SHORT</h2><div id="listS"></div></div></div></section>
+<section id="vB" class="hidden"><h2>Filtreyi geçenler</h2><div class="wrap"><table><thead><tr><th>Koin</th><th>Periyot</th><th>Yön</th><th>İşlem</th><th>Başarı</th><th>Net</th></tr></thead><tbody id="bt"></tbody></table></div></section>
+<section id="vA" class="hidden"><h2>Periyotlar</h2><div id="tfs"></div><h2>Tarama</h2><div class="bar"><label>Koin sayısı (0 = tümü) <input id="topN" type="number" step="any"></label><label>Min. hacim (milyon $) <input id="minQM" type="number" step="any"></label><label>Backtest mum sayısı <input id="candles" type="number" step="any"></label><label>Otomatik tekrar, dk (0 = kapalı) <input id="repeat" type="number" step="any"></label></div>
+<h2>Filtreler</h2><div class="bar"><label>Min. oy (/6) <input id="minVote" type="number" step="any"></label><label>Min. güven <input id="minConf" type="number" step="any"></label><label>Stop ATR <select id="atr"><option>1.5</option><option>2</option><option>3</option></select></label><label>Min. başarı % <input id="minWin" type="number" step="any"></label><label>Min. işlem <input id="minN" type="number" step="any"></label><label><input id="btcF" type="checkbox"> BTC filtresi</label><label><input id="ethF" type="checkbox"> ETH filtresi</label><label><input id="onlyBt" type="checkbox"> Sadece backtest filtresini geçen sinyaller</label></div></section>
+<p class="mu">Yalnızca sinyal gösterir; emir göndermez, hesap bağlamaz. Yatırım tavsiyesi değildir.</p></main>
+<script>
+const tgSignal=()=>{},tgRec=()=>{},uiDirty=()=>{};
+/* ================= 1. ÇEKİRDEK: ayarlar, saklama, ağ, borsa verisi ================= */
+const $=id=>document.getElementById(id);
+const EXS=['BINANCE','MEXC'],EXN={BINANCE:'Binance',MEXC:'MEXC'};
+const TFS=['1m','3m','5m','15m','30m','1h','2h','4h','1d'];
+const TFL={'1m':'1dk','3m':'3dk','5m':'5dk','15m':'15dk','30m':'30dk','1h':'1sa','2h':'2sa','4h':'4sa','1d':'1gün'};
+const TFMS={'1m':6e4,'3m':18e4,'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'2h':72e5,'4h':144e5,'1d':864e5};
+const NEXT=Object.fromEntries(TFS.map((t,i)=>[t,TFS[i+1]||null]));
+NEXT['15m']='1h';                                   /* 30dk eklendi; 15dk teyidi yine 1sa */
+const ATR_OPTS=[1.5,2,3],TPM=['eq','eqfix','tp1'];
+const TPN={eq:'Eşit paylı + kademeli stop',eqfix:'Eşit paylı, stop sabit',tp1:'Tamamı TP1\'de'};
+const SRC={onerilen:'⭐ Önerilen ayarlar ve koinler',uygun:'✅ Backtestten geçen tüm koinler',top10:'🏆 Backtest en kazançlı 10',tarama:'📡 Tüm tarama sinyalleri (backtest şartsız)',ozel:'🎛 Kendi ayarlarım (periyot bazlı)'};
+const SRCD={onerilen:'Her backtestten sonra yenilenir. Koin listesi, min. güven, min. oy, SL mesafesi, TP paylaşımı ve BTC/ETH filtreleri otomatik seçilir. Periyot ve yön seçimi size aittir.',
+ uygun:'Backtestte (tüm periyotlar birlikte) başarı ve işlem sayısı eşiklerinizi geçen ve kâr eden koinlerin sinyallerine girer. Periyot, yön ve TP paylaşımını siz seçersiniz.',
+ top10:'Backtestte toplam USDT kazancı en yüksek 10 koinin sinyallerine girer. Periyot, yön ve TP paylaşımını siz seçersiniz.',
+ tarama:'Taramadan geçen her sinyale girer. Geçmiş başarıya bakılmadığı için en riskli seçenektir.',
+ ozel:'Önerilen ayarlar tamamen devre dışı kalır. Her periyot için TP paylaşımını, min. TP1 mesafesini ve BTC/ETH filtresini siz seçersiniz. Koin listesi şartı yoktur: seçtiğiniz periyotlardaki tüm sinyaller alınır.'};
+
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f=(n,d=2)=>Number.isFinite(+n)?(+n).toFixed(d):'—';
+const fp=p=>!Number.isFinite(p)?'—':p>=1000?p.toFixed(1):p>=100?p.toFixed(2):p>=1?p.toFixed(4):p>=.01?p.toFixed(5):p.toPrecision(4);
+const usd=n=>(n<0?'-$':'+$')+Math.abs(n).toFixed(n!==0&&Math.abs(n)<.01?4:2);
+const dm_=t=>new Date(t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const short=s=>String(s).replace(/USDT$/,'');
+const pp=s=>short(s)+'USDT.P';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const durT=ms=>{const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),p=x=>String(x).padStart(2,'0');return(d?d+'g ':'')+p(Math.floor(s/3600)%24)+':'+p(Math.floor(s/60)%60)+':'+p(s%60)};
+
+/* ---------- tek ayar nesnesi ---------- */
+const MODE_DEF={src:'onerilen',tfs:TFS.slice(),sides:['LONG','SHORT'],tpMode:'eq',lev:5,mrg:10,pos:'hedge',margin:'isolated',maxOpen:10,dayLoss:20,dual:0,coinLev:{},per:{}};
+const perOf=(mode,tf)=>Object.assign({on:0,tp:'eq',tpd:0,btc:0,eth:0},CFG[mode].per[tf]);
+const CFG=(()=>{const s=load('sd3_cfg',null),old=load('sd2_ui',{});
+  const d={ex:'BINANCE',page:'sig',setTab:'scan',srcTab:'sim',accTab:'sim',anTab:'live',
+    scan:{tfs:TFS.slice(),topN:0,minQM:0,candles:1000,repeat:0},
+    filt:{minVote:4,minConf:51,minWin:55,minN:5,atr:2,btcF:0,ethF:0,dom:0},
+    fee:{BINANCE:{mk:.02,tk:.05},MEXC:{mk:.06,tk:.08}},
+    sim:Object.assign({bank:1000},JSON.parse(JSON.stringify(MODE_DEF))),live:Object.assign({persist:0},JSON.parse(JSON.stringify(MODE_DEF))),
+    rep:{win:'86400000',autoLive:0,autoSim:0,autoSig:0,sum:0,last:{}},brw:0};
+  if(s)for(const k in d){if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))d[k]=Object.assign(d[k],s[k]||{});else d[k]=s[k]??d[k]}
+  if(!EXS.includes(d.ex))d.ex='BINANCE';
+  return d})();
+const saveCfg=()=>store('sd3_cfg',CFG);
+
+/* ---------- borsa bazlı tarama / backtest verisi (IndexedDB: büyük veri) ---------- */
+const emptyEx=()=>({signals:[],wait:[],scanAt:0,scanN:0,bt:null,rec:null});
+const D={BINANCE:emptyEx(),MEXC:emptyEx()};
+let idb=null;
+const idbOpen=()=>new Promise(res=>{try{const r=indexedDB.open('sd3',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const idbGet=k=>new Promise(res=>{if(!idb)return res(load('sd3_'+k,null));const q=idb.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)});
+const idbSet=(k,v)=>{if(!idb){store('sd3_'+k,v);return}try{idb.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){log('HATA','Veri saklanamadı: '+e.message)}};
+const dirtyD=new Set();
+const saveD=(ex,part)=>{dirtyD.add(ex+'.'+(part||'sig'))};
+function flushD(){dirtyD.forEach(k=>{const[ex,p]=k.split('.'),x=D[ex];if(p==='bt')idbSet('bt_'+ex,{bt:x.bt,rec:x.rec});else idbSet('sig_'+ex,{signals:x.signals,wait:x.wait,scanAt:x.scanAt,scanN:x.scanN})});dirtyD.clear()}
+async function loadD(){idb=await idbOpen();for(const ex of EXS){const a=await idbGet('sig_'+ex),b=await idbGet('bt_'+ex);if(a)Object.assign(D[ex],a);if(b)Object.assign(D[ex],b);if(D[ex].bt&&D[ex].bt.v!==2){D[ex].bt=null;D[ex].rec=null}
+  if(D[ex].rec&&!D[ex].rec.sim)computeRec(ex);       /* eski biçim */}}
+
+/* ---------- günlük ---------- */
+const LOG=load('sd3_log',[]);
+function log(tag,msg){LOG.unshift({t:Date.now(),tag,msg});if(LOG.length>150)LOG.length=150;store('sd3_log',LOG)}
+const EVL=load('sd3_events',{sim:[],live:[]});           /* işlem olay kaydı: açılış, kapanış, neden açılamadı */
+function ev(mode,tag,msg){const L=EVL[mode];L.unshift({t:Date.now(),tag,msg});if(L.length>300)L.length=300;store('sd3_events',EVL)}
+
+/* ================= ağ ================= */
+const KT='__KOPRU_TOKEN__';
+const BR=location.protocol.startsWith('http')&&KT.length>30;      /* köprü (kopru.py) üzerinden mi açıldı */
+const NET={weight:[],backoff:0,px:{BINANCE:0,MEXC:0}};
+async function ft(u,ms=8000,o){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,Object.assign({signal:c.signal,cache:'no-store',credentials:'omit'},o))}finally{clearTimeout(t)}}
+async function viaBridge(url){try{const r=await ft('/api/veri?u='+encodeURIComponent(url),12000,{headers:{'X-Token':KT}});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+/* Binance dakikalık ağırlık bütçesi (sınır 2400) */
+async function budget(w){for(;;){const n=Date.now();NET.weight=NET.weight.filter(x=>n-x[0]<6e4);if(n>=NET.backoff&&NET.weight.reduce((a,x)=>a+x[1],0)+w<=1700){NET.weight.push([n,w]);return}await sleep(300)}}
+const BN='https://fapi.binance.com',MX='https://api.mexc.com';
+async function bnGet(path,w=1){const url=BN+path;await budget(w);
+  try{const r=await ft(url,/exchangeInfo|ticker/.test(path)?20000:9000);
+    if(r.status===429||r.status===418){NET.backoff=Date.now()+(+r.headers.get('retry-after')||60)*1000;return null}
+    if(r.ok)return await r.json();
+    if(r.status>=400&&r.status<500&&r.status!==403&&r.status!==451)return null}catch(e){}
+  if(BR){const j=await viaBridge(url);if(j&&!(j.code<0)&&!j.error)return j}
+  return null}
+let mxNext=0;                                            /* MEXC sınırı: 2 saniyede 20 istek; ~7/sn kullanılır */
+async function mxGet(path){const url=MX+path;
+  for(let n=0;n<3;n++){const at=Math.max(Date.now(),mxNext);mxNext=at+140;await sleep(at-Date.now());let j=null;
+    if(BR)j=await viaBridge(url);
+    else try{const r=await ft(url,12000);if(r.ok)j=await r.json()}catch(e){}
+    if(j&&j.code===510){mxNext=Date.now()+2500;continue}
+    if(j&&!j.error)return j;
+    if(n)break;mxNext=Date.now()+1500}
+  return null}
+
+/* ================= borsa evreni: yalnız seçilen borsanın kendi verisi ================= */
+const UNI={BINANCE:{list:[],info:{},at:0},MEXC:{list:[],info:{},at:0}};
+const PX={BINANCE:{},MEXC:{}},PXAT={BINANCE:{},MEXC:{}};
+const setPx=(ex,s,p)=>{if(p>0){PX[ex][s]=p;PXAT[ex][s]=Date.now()}};
+const pxOf=(ex,s)=>Date.now()-(PXAT[ex][s]||0)<20000?PX[ex][s]:undefined;
+const mxSym=s=>short(s)+'_USDT';
+const uniBusy={};
+function loadUni(ex,force){const U=UNI[ex];if(!force&&U.list.length&&Date.now()-U.at<6e5)return Promise.resolve(true);
+  return uniBusy[ex]||(uniBusy[ex]=(ex==='BINANCE'?uniBinance():uniMexc()).finally(()=>delete uniBusy[ex]))}
+async function uniBinance(){const info=await bnGet('/fapi/v1/exchangeInfo',1),t=await bnGet('/fapi/v1/ticker/24hr',40);
+  if(!info||!info.symbols||!Array.isArray(t))return false;
+  const vol={};t.forEach(x=>{vol[x.symbol]=+x.quoteVolume;setPx('BINANCE',x.symbol,+x.lastPrice)});
+  const I={},list=[];info.symbols.forEach(s=>{if(s.contractType!=='PERPETUAL'||s.quoteAsset!=='USDT'||s.status!=='TRADING')return;
+    const fl=n=>(s.filters||[]).find(x=>x.filterType===n)||{};
+    I[s.symbol]={cs:1,step:+fl('LOT_SIZE').stepSize||0,minQty:+fl('LOT_SIZE').minQty||0,minCost:+fl('MIN_NOTIONAL').notional||5,maxLev:125};
+    list.push({sym:s.symbol,vol:vol[s.symbol]||0})});
+  list.sort((a,b)=>b.vol-a.vol);Object.assign(UNI.BINANCE,{list,info:I,at:Date.now()});NET.px.BINANCE=Date.now();return true}
+async function uniMexc(){const d=await mxGet('/api/v1/contract/detail'),t=await mxGet('/api/v1/contract/ticker');
+  if(!d||!Array.isArray(d.data)||!t||!Array.isArray(t.data))return false;
+  const tk={};t.data.forEach(x=>tk[x.symbol]=x);
+  const I={},list=[];d.data.forEach(x=>{if(!/_USDT$/.test(x.symbol)||x.settleCoin&&x.settleCoin!=='USDT'||x.state!==0||x.apiAllowed===false)return;
+    const sym=x.symbol.replace('_',''),k=tk[x.symbol];if(!k)return;
+    I[sym]={cs:+x.contractSize||1,step:+x.volUnit||1,minQty:+x.minVol||1,minCost:0,maxLev:+x.maxLeverage||20};
+    setPx('MEXC',sym,+k.lastPrice);list.push({sym,vol:+k.amount24||0})});
+  list.sort((a,b)=>b.vol-a.vol);Object.assign(UNI.MEXC,{list,info:I,at:Date.now()});NET.px.MEXC=Date.now();return true}
+async function pollPrices(ex){
+  if(ex==='BINANCE'){const a=await bnGet('/fapi/v1/ticker/price',2);if(Array.isArray(a)){a.forEach(x=>setPx(ex,x.symbol,+x.price));NET.px[ex]=Date.now()}}
+  else{const j=await mxGet('/api/v1/contract/ticker');if(j&&Array.isArray(j.data)){j.data.forEach(x=>setPx(ex,x.symbol.replace('_',''),+x.lastPrice));NET.px[ex]=Date.now()}}}
+
+/* ---------- mumlar ---------- */
+const MXI={'1m':'Min1','5m':'Min5','15m':'Min15','30m':'Min30','1h':'Min60','4h':'Hour4','1d':'Day1'};
+const bnK=k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5],ct:+k[6]});
+/* MEXC'de 3dk ve 2sa yok: 1dk ve 1sa mumlarından birleştirilir (borsanın saat dilimlerine hizalı) */
+function merge(k,tf){const ms=TFMS[tf],out=[];let cur=null;
+  for(const q of k){const t=Math.floor(q.t/ms)*ms;
+    if(!cur||cur.t!==t){if(cur)out.push(cur);cur={t,o:q.o,h:q.h,l:q.l,c:q.c,v:q.v,ct:t+ms-1}}
+    else{cur.h=Math.max(cur.h,q.h);cur.l=Math.min(cur.l,q.l);cur.c=q.c;cur.v+=q.v}}
+  if(cur)out.push(cur);
+  if(out.length&&k.length&&k[0].t>out[0].t)out.shift();
+  return out}
+async function mxK(sym,tf,limit,start){const ms=TFMS[tf];let end=Math.floor(Date.now()/1000);if(start)end=Math.min(end,Math.floor((start+ms*limit)/1000));
+  let need=limit,all=[];
+  while(need>0){const n=Math.min(need,1990),from=end-Math.ceil(ms/1000*n);
+    const r=await mxGet(`/api/v1/contract/kline/${mxSym(sym)}?interval=${MXI[tf]}&start=${from}&end=${end}`),d=r&&r.data;
+    if(!d||!Array.isArray(d.time)||!d.time.length)break;
+    all=d.time.map((t,i)=>({t:t*1000,o:+d.open[i],h:+d.high[i],l:+d.low[i],c:+d.close[i],v:+d.vol[i],ct:t*1000+ms-1})).concat(all);
+    need-=n;end=from-1;if(d.time.length<n*.5)break}
+  return all.length?all:null}
+/* yalnız seçilen borsanın mumları; dönen dizinin son elemanı henüz kapanmamış olabilir */
+async function klines(ex,sym,tf,limit,start){
+  if(ex==='BINANCE'){const r=await bnGet(`/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=${Math.min(limit,1500)}`+(start?`&startTime=${Math.floor(start)}`:''),limit<100?1:limit<500?2:limit<=1000?5:10);return Array.isArray(r)&&r.length?r.map(bnK):null}
+  if(MXI[tf])return mxK(sym,tf,limit,start);
+  const base=tf==='3m'?'1m':'1h',k=await mxK(sym,base,limit*(tf==='3m'?3:2),start);return k?merge(k,tf):null}
+const closedOnly=(k,at=Date.now())=>k?k.filter(x=>x.ct<at):null;
+
+/* ---------- fonlama geçmişi [zaman, oran] ---------- */
+let fundNext=0;
+async function fundingHist(ex,sym,from){
+  if(ex==='BINANCE'){const at=Math.max(Date.now(),fundNext);fundNext=at+700;await sleep(at-Date.now());   /* Binance fonlama sınırı: 5 dk'da 500 */
+    const out=[];let start=Math.floor(from);                      /* 1000'lik sayfalar: bugüne kadar */
+    for(let p=0;p<6;p++){const r=await bnGet(`/fapi/v1/fundingRate?symbol=${sym}&startTime=${start}&limit=1000`,1);if(!Array.isArray(r))return p?out:null;
+      r.forEach(x=>out.push([+x.fundingTime,+x.fundingRate]));if(r.length<1000)break;start=+r[r.length-1].fundingTime+1;await sleep(700)}
+    return out}
+  const out=[];for(let p=1;p<=6;p++){const r=await mxGet(`/api/v1/contract/funding_rate/history?symbol=${mxSym(sym)}&page_num=${p}&page_size=100`),L=r&&r.data&&r.data.resultList;
+    if(!Array.isArray(L))return p===1?null:out;L.forEach(x=>out.push([+x.settleTime,+x.fundingRate]));if(!L.length||+L[L.length-1].settleTime<from||p>=+r.data.totalPage)break}
+  return out.sort((a,b)=>a[0]-b[0])}
+const fundSum=(F,a,b)=>F?F.reduce((s,x)=>x[0]>a&&x[0]<=b?s+x[1]:s,0):0;
+
+/* ================= 2. SİNYAL MOTORU =================
+   Canlı tarama ve backtest AYNI fonksiyonu kullanır; 6 analistin tamamı yalnız mum verisinden hesaplanır. */
+const AN_W=[['Trend (EMA 9/21/50)',1.2],['Momentum (MACD)',1.1],['RSI',1],['Hacim baskısı',.9],['Karar ağacı',1.4],['Piyasa yönü (BTC)',.8]];
+function ema(a,n){const k=2/(n+1);let e=a[0];return a.map(x=>e=x*k+e*(1-k))}
+function rsiArr(c,n=14){let g=0,l=0;return c.map((v,i)=>{if(!i)return 50;const d=v-c[i-1],m=Math.min(i,n);g=(g*(m-1)+Math.max(d,0))/m;l=(l*(m-1)+Math.max(-d,0))/m;return l?100-100/(1+g/l):g?100:50})}
+function atrArr(k,n=14){let a=k[0].h-k[0].l;return k.map((x,i)=>{if(i){const p=k[i-1].c,tr=Math.max(x.h-x.l,Math.abs(x.h-p),Math.abs(x.l-p)),m=Math.min(i+1,n);a=(a*(m-1)+tr)/m}return a})}
+function series(k){const c=k.map(x=>x.c),e9=ema(c,9),e21=ema(c,21),e50=ema(c,50),rsi=rsiArr(c),atr=atrArr(k),e12=ema(c,12),e26=ema(c,26),
+  macd=c.map((_,i)=>e12[i]-e26[i]),sg=ema(macd,9),hist=macd.map((v,i)=>v-sg[i]),
+  press=k.map(q=>q.h>q.l?((q.c-q.l)-(q.h-q.c))/(q.h-q.l)*q.v:0);return{c,e9,e21,e50,rsi,atr,hist,press}}
+function volBias(k,s,i){let a=0,v=0;for(let j=Math.max(0,i-9);j<=i;j++){a+=s.press[j];v+=k[j].v}return v?a/v:0}
+/* karar ağacı özellikleri */
+function feats(k,s,i){const a=s.atr[i]||1e-12;return[(s.c[i]-s.c[i-5])/a,a/s.c[i]*100,volBias(k,s,i),(s.c[i]-s.e21[i])/a]}
+const gini=(u,d)=>{const n=u+d;if(!n)return 0;const a=u/n,b=d/n;return 1-a*a-b*b};
+function buildTree(data,depth,maxD=4,minL=25){const u=data.reduce((s,r)=>s+r.y,0),d=data.length-u,g=gini(u,d),leaf={leaf:1,p:(u+1)/(u+d+2)};
+  if(depth>=maxD||data.length<minL*2||g<.02)return leaf;let best=null;
+  for(let q=0;q<4;q++){const v=data.map(r=>r.x[q]).sort((a,b)=>a-b);
+    for(let j=1;j<16;j++){const t=v[Math.floor(v.length*j/16)];let lu=0,ld=0,ru=0,rd=0;for(const r of data){if(r.x[q]<=t){r.y?lu++:ld++}else{r.y?ru++:rd++}}
+      if(lu+ld<minL||ru+rd<minL)continue;const w=((lu+ld)*gini(lu,ld)+(ru+rd)*gini(ru,rd))/data.length;if(!best||w<best.w)best={f:q,t,w}}}
+  if(!best||g-best.w<.002)return leaf;
+  return{f:best.f,t:best.t,l:buildTree(data.filter(r=>r.x[best.f]<=best.t),depth+1,maxD,minL),r:buildTree(data.filter(r=>r.x[best.f]>best.t),depth+1,maxD,minL)}}
+const treeP=(n,x)=>{while(!n.leaf)n=x[n.f]<=n.t?n.l:n.r;return n.p};
+/* yalnız i. mumdan ÖNCE sonucu bilinen örneklerle eğitilir (geleceğe bakmaz) */
+function trainTree(k,s,i,from=30){const rows=[];for(let j=from;j<=i-4;j++)rows.push({x:feats(k,s,j),y:k[j+4].c>k[j].c?1:0});return rows.length<80?null:buildTree(rows,0)}
+
+/* Ağaç her 48 mumda bir, saate bağlı sabit noktalarda yeniden eğitilir (son 300 örnek):
+   canlı tarama ile backtest aynı mum için birebir aynı ağacı kullanır. */
+function treeAt(k,s,i,ms,cache){let j=i;const low=Math.max(0,i-47);while(j>low&&Math.floor(k[j].t/ms)%48)j--;
+  if(cache&&cache.has(j))return cache.get(j);const t=trainTree(k,s,j,Math.max(30,j-300));if(cache)cache.set(j,t);return t}
+
+/* BTC piyasa yönü: mum açılış zamanına göre */
+function btcMap(k){const s=series(k),mp=new Map();for(let i=30;i<k.length;i++)mp.set(k[i].t,Math.tanh((s.c[i]-s.e50[i])/(2*s.atr[i]||1)+(s.e21[i]-s.e21[i-5])/(s.atr[i]||1)));return mp}
+
+/* altı analistin oyu: yön, oy sayısı, güven (0-100), RSI (0-100) */
+function vote(k,s,i,tree,bt){const atr=s.atr[i];if(!(atr>0)||i<50)return null;const c=s.c[i],rsi=s.rsi[i];
+  const trend=Math.sign(s.e9[i]-s.e21[i])*.5+Math.sign(s.e21[i]-s.e50[i])*.5;
+  const mom=clamp(s.hist[i]/atr*4,-1,1)+clamp((c-s.c[i-5])/atr*.4,-1,1);
+  const A=[.5+.22*Math.tanh(trend*1.3),.5+.2*Math.tanh(mom),.5+.18*Math.tanh((rsi-50)/12),.5+.18*Math.tanh(3*volBias(k,s,i)),
+    tree?clamp(treeP(tree,feats(k,s,i)),.22,.78):.5,bt==null?.5:.5+.18*bt];
+  let sw=0,sp=0;for(let j=0;j<6;j++){sw+=AN_W[j][1];sp+=AN_W[j][1]*A[j]}
+  const up=sp/sw,L=up>=.5?1:-1;
+  let agree=0;for(let j=0;j<6;j++)if(L>0?A[j]>.52:A[j]<.48)agree++;
+  return{L,side:L>0?'LONG':'SHORT',agree,conf:(L>0?up:1-up)*100,rsi,atr,A}}
+
+/* TP planı: fib seviyeleri (son 100 mum) + yoğun hacim bölgeleri (son 200 mum hacim profili) */
+function tpLevels(k){const win=k.slice(-200),rg=k.slice(-100);let H=-Infinity,Lo=Infinity,hi=-Infinity,lo=Infinity;
+  for(const q of rg){if(q.h>H)H=q.h;if(q.l<Lo)Lo=q.l}for(const q of win){if(q.h>hi)hi=q.h;if(q.l<lo)lo=q.l}
+  const N=48,bs=(hi-lo)/N,v=Array(N).fill(0),nodes=[];
+  if(bs>0){for(const q of win){const a=Math.min(N-1,Math.floor((q.l-lo)/bs)),b=Math.min(N-1,Math.floor((q.h-lo)/bs)),w=q.v/(b-a+1);for(let i=a;i<=b;i++)v[i]+=w}
+    const mean=v.reduce((a,x)=>a+x,0)/N;v.map((x,i)=>[x,i]).filter(([x,i])=>x>=1.25*mean&&x>=(v[i-1]||0)&&x>=(v[i+1]||0)).sort((a,b)=>b[0]-a[0]).slice(0,8).forEach(([,i])=>nodes.push(lo+(i+.5)*bs))}
+  return{H,Lo,nodes}}
+function tpPlan(lv,entry,L,dist,atr){const{H,Lo,nodes}=lv,R=H-Lo,C=[];
+  if(R>0)[.382,.5,.618,.786,1,1.272,1.618].forEach(x=>C.push(L>0?Lo+R*x:H-R*x));
+  nodes.forEach(p=>{if(!C.some(c=>Math.abs(c-p)<=.35*atr))C.push(p)});
+  const ok=C.map(p=>(p-entry)*L).filter(d=>d>0).sort((a,b)=>a-b),tps=[];let prev=0;
+  for(const d of ok){const need=tps.length?prev+.5*dist:dist;          /* TP1 en az 1R; sonrakiler 0.5R ileride; en fazla 6R */
+    if(d>=need&&d<=6*dist){tps.push(entry+L*d);prev=d;if(tps.length===3)break}}
+  for(let n=tps.length;n<3;n++){const d=Math.max(prev+dist,(n+1)*dist);tps.push(entry+L*d);prev=d}
+  return tps}
+/* SL = ATR katı; her ATR seçeneği için [SL,TP1,TP2,TP3] */
+function plans(k,i,v,entry,mults){const lv=tpLevels(k.slice(Math.max(0,i-199),i+1)),out={};
+  for(const m of mults){const dist=m*v.atr,sl=entry-v.L*dist,tps=tpPlan(lv,entry,v.L,dist,v.atr);if(sl>0&&tps[2]>0)out[m]=[sl,...tps]}
+  return out}
+const atrSet=()=>[...new Set([...ATR_OPTS,+CFG.filt.atr])].sort((a,b)=>a-b);
+
+/* güvenlik elemeleri (oy ve güven dışında) */
+function riskVeto(ex,s,i,v,entry,atrMult){
+  if(v.L>0&&v.rsi>80||v.L<0&&v.rsi<20)return'RSI aşırı bölgede';
+  const a=s.atr.slice(Math.max(0,i-99),i+1).sort((x,y)=>x-y);if(v.atr/(a[a.length>>1]||v.atr)>2.2)return'oynaklık aşırı yüksek';
+  const fe=CFG.fee[ex];if(atrMult*v.atr/entry<3*(2*fe.tk/100))return'SL çok dar: komisyon kazancı yiyor';
+  return''}
+const passVote=v=>v&&v.agree>=CFG.filt.minVote&&v.conf>=CFG.filt.minConf;
+
+/* ================= 3. TARAMA → BACKTEST → ÖNERİ (her borsa ayrı) ================= */
+const BTCC={};                                     /* borsa|periyot|mum -> BTC yön haritası */
+async function btcFor(ex,tf,limit){const key=ex+'|'+tf+'|'+limit,c=BTCC[key];
+  if(c&&Date.now()-c.at<Math.min(TFMS[tf],9e5)&&c.slot===Math.floor(Date.now()/TFMS[tf]))return c.map;
+  const slot=Math.floor(Date.now()/TFMS[tf]),k=closedOnly(await klines(ex,'BTCUSDT',tf,limit));if(!k||k.length<60)return new Map();
+  const map=btcMap(k);BTCC[key]={map,at:Date.now(),slot};return map}
+
+/* bir koinin bir periyottaki güncel serisi (cache: aynı koin için tekrar istek yapılmaz) */
+function liveSeries(ex,sym,cache){return async tf=>{if(tf in cache)return cache[tf];
+  const k=closedOnly(await klines(ex,sym,tf,499));if(!k||k.length<60)return cache[tf]=null;
+  const s=series(k),bm=await btcFor(ex,tf,499);return cache[tf]={k,s,bm,ms:TFMS[tf],trees:new Map()}}}
+const voteAt=(S,i)=>vote(S.k,S.s,i,treeAt(S.k,S.s,i,S.ms,S.trees),S.bm.get(S.k[i].t));
+const lastIdx=(k,t)=>{let a=0,b=k.length-1,r=-1;while(a<=b){const m=a+b>>1;if(k[m].ct<=t){r=m;a=m+1}else b=m-1}return r};
+/* t anında H serisinin oyu */
+const voteT=(H,t)=>{if(!H)return null;const j=lastIdx(H.k,t);return j>=0&&t-H.k[j].ct<H.ms*1.5?(H.V?H.V[j]:voteAt(H,j)):null};
+
+/* ---------- BTC / ETH onayı (canlı tarama ve backtest AYNI fonksiyonu kullanır) ----------
+   BTC sinyali : oy+güven, üst periyot aynı yön, (açıksa) piyasa endeksi aynı yön
+   ETH sinyali : oy+güven, üst periyot aynı yön, aynı periyotta onaylı BTC sinyali aynı yön */
+function btcDir(R,t){const v=voteT(R.b,t);if(!passVote(v))return 0;
+  if(R.bH!==null){const h=voteT(R.bH,t);if(!h||h.L!==v.L)return 0}
+  if(CFG.filt.dom){const d=voteT(R.dom,t);if(!passVote(d)||d.L!==v.L)return 0}
+  return v.L}
+function ethDir(R,t){const v=voteT(R.e,t);if(!passVote(v))return 0;
+  if(R.eH!==null){const h=voteT(R.eH,t);if(!h||h.L!==v.L)return 0}
+  return btcDir(R,t)===v.L?v.L:0}
+/* üst periyot teyidinden geçmiş bir sinyale özel kurallar; dönen: {why, btcOk, ethOk} */
+function refCheck(sym,L,t,R){const btc=btcDir(R,t),eth=ethDir(R,t);
+  if(sym==='BTCUSDT')return{why:btc===L?'':CFG.filt.dom?'USDT.D/STABLE.C.D (yaklaşık) onayı yok':'BTC onayı yok',btcOk:1,ethOk:1};
+  if(sym==='ETHUSDT')return{why:eth===L?'':'aynı periyotta BTC aynı yönde değil',btcOk:1,ethOk:1};
+  return{why:'',btcOk:btc===L?1:0,ethOk:eth===L?1:0}}
+const filtOk=s=>(!CFG.filt.btcF||s.btcOk!==0)&&(!CFG.filt.ethF||s.ethOk!==0);
+const filtWhy=r=>CFG.filt.btcF&&!r.btcOk?'BTCUSDT.P filtresi: aynı periyotta BTC aynı yönde değil':CFG.filt.ethF&&!r.ethOk?'ETHUSDT.P filtresi: aynı periyotta ETH aynı yönde değil':'';
+
+/* USDT.D / STABLE.C.D yaklaşığı: seçili borsanın büyük koinlerinden sabit ağırlıklı piyasa endeksi.
+   Endeks yükseliyor = dolar payı düşüyor. TradingView değeriyle birebir değildir. */
+const DOM_W=[['BTCUSDT',65],['ETHUSDT',13],['XRPUSDT',7],['BNBUSDT',7],['SOLUSDT',5],['DOGEUSDT',1.5],['ADAUSDT',1.5]];
+async function domCandles(ex,tf,limit){const L=[];for(const[sym,w]of DOM_W){const k=closedOnly(await klines(ex,sym,tf,limit));if(k&&k.length>=60)L.push({w,m:new Map(k.map(q=>[q.t,q])),k})}
+  if(!L.length||L[0].k.length<60)return null;const out=[];let level=1000,prev=null;
+  for(const b of L[0].k){const rows=L.map(x=>[x.w,x.m.get(b.t)]).filter(x=>x[1]);const W=rows.reduce((a,x)=>a+x[0],0);
+    if(prev===null){prev=b.t;out.push({t:b.t,ct:b.ct,o:level,h:level,l:level,c:level,v:1});continue}
+    let o=0,h=0,l=0,c=0,v=0,n=0;for(const[w,q]of rows){const p=L.find(x=>x.m.get(b.t)===q).m.get(prev);if(!p)continue;o+=w*q.o/p.c;h+=w*q.h/p.c;l+=w*q.l/p.c;c+=w*q.c/p.c;v+=w*q.v*q.c;n+=w}
+    if(n){out.push({t:b.t,ct:b.ct,o:level*o/n,h:level*h/n,l:level*l/n,c:level*c/n,v});level=level*c/n}prev=b.t}
+  return out}
+/* referans serileri: borsa|periyot|mum başına bir kez, mum kapanana kadar saklanır */
+const REF={};
+function refSeries(ex,kind,tf,n,withVotes){const key=[ex,kind,tf,n,withVotes?1:0].join('|'),slot=Math.floor((Date.now()-2000)/TFMS[tf]),c=REF[key];
+  if(c&&c.slot===slot)return c.p;
+  const p=(async()=>{const k=kind==='DOM'?await domCandles(ex,tf,n):closedOnly(await klines(ex,kind,tf,n));if(!k||k.length<60)return null;
+    const s=series(k),bm=await btcFor(ex,tf,n),X={k,s,bm,ms:TFMS[tf],trees:new Map()};if(withVotes)Object.assign(X,votesFor(X));return X})();
+  REF[key]={slot,p};p.then(v=>{if(!v)delete REF[key]},()=>delete REF[key]);return p}
+async function refs(ex,tf,n,bt){const H=NEXT[tf],R={b:await refSeries(ex,'BTCUSDT',tf,n,bt),e:await refSeries(ex,'ETHUSDT',tf,n,bt),
+  bH:H?await refSeries(ex,'BTCUSDT',H,n,bt):null,eH:H?await refSeries(ex,'ETHUSDT',H,n,bt):null,dom:CFG.filt.dom?await refSeries(ex,'DOM',tf,n,bt):null};
+  if(H){R.bH=R.bH||undefined;R.eH=R.eH||undefined}return R}
+
+/* güveni yeten ama oy / teyit / filtre yüzünden geçemeyenler: işlem açılmaz, her mumda yeniden bakılır */
+function setWait(ex,sym,tf,w){const L=D[ex].wait||(D[ex].wait=[]),i=L.findIndex(x=>x.sym===sym&&x.tf===tf);if(i>=0)L.splice(i,1);
+  if(w)L.push(w);if(L.length>1500)L.splice(0,L.length-1500);saveD(ex)}
+const waitList=ex=>(D[ex].wait||[]).filter(w=>Date.now()<w.ct+TFMS[w.tf]*1.5&&CFG.scan.tfs.includes(w.tf));
+
+/* tek koin + periyot: güven ve oy ≥ min, güvenlik elemeleri, ÜST PERİYOT AYNI YÖNDE, BTC/ETH kuralları */
+async function analyzeLive(ex,sym,tf,get){const S=await get(tf);if(!S)return null;const i=S.k.length-1,t=S.k[i].ct;
+  if(Date.now()-t>TFMS[tf]*1.5)return null;                          /* güncel olmayan veri */
+  const v=voteAt(S,i);if(!v||v.conf<CFG.filt.minConf){setWait(ex,sym,tf,null);return null}
+  const no=why=>{setWait(ex,sym,tf,{ex,sym,tf,side:v.side,conf:v.conf,agree:v.agree,rsi:v.rsi,why,ct:t,t:Date.now()});return null};
+  if(v.agree<CFG.filt.minVote)return no(`oy yetersiz (${v.agree}/6)`);
+  const atr=+CFG.filt.atr,entry=S.k[i].c,veto=riskVeto(ex,S.s,i,v,entry,atr);if(veto)return no(veto);
+  let up=null;const n=NEXT[tf];
+  if(n){const H=await get(n);if(!H)return no('üst periyot verisi yok');const hv=voteT(H,t);if(!hv||hv.L!==v.L)return no(`üst periyot (${TFL[n]}) ters yönde`);up={tf:n,side:hv.side,conf:hv.conf}}
+  const c=refCheck(sym,v.L,t,await refs(ex,tf,499,false));if(c.why)return no(c.why);
+  const P=plans(S.k,i,v,entry,atrSet());if(!P[atr])return null;
+  const fw=filtWhy(c);if(fw)no(fw);else setWait(ex,sym,tf,null);      /* süzülen sinyal saklanır: listede görünmez, “Kendi ayarlarım” kullanabilir */
+  return{k:[ex,sym,tf,S.k[i].t,v.side].join('|'),ex,sym,tf,side:v.side,candle:S.k[i].t,ct:t,entry,sl:P[atr][0],tps:P[atr].slice(1),plans:P,
+    conf:v.conf,agree:v.agree,rsi:v.rsi,up,btcOk:c.btcOk,ethOk:c.ethOk,t:Date.now(),res:null,hit:0,sup:0,chk:t,m:{}}}
+
+/* yeni sinyalleri listeye kat; aynı koin+periyotun eski açık sinyali listeden gizlenir (sonucu yine izlenir) */
+function addSignals(ex,list,fromScan){const L=D[ex].signals,byK=new Map(L.map(s=>[s.k,s]));let added=[];
+  for(const s of list){if(byK.has(s.k)){if(fromScan)byK.get(s.k).sup=0;continue}
+    L.forEach(o=>{if(!o.res&&o.sym===s.sym&&o.tf===s.tf)o.sup=1});L.push(s);byK.set(s.k,s);added.push(s)}
+  if(L.length>4000)L.splice(0,L.length-4000);saveD(ex);return added}
+const allOpen=ex=>D[ex].signals.filter(s=>!s.res&&!s.sup);      /* genel BTC/ETH kutularından bağımsız */
+const openSignals=ex=>allOpen(ex).filter(filtOk);
+const modeSignals=(ex,mode)=>CFG[mode].src==='ozel'?allOpen(ex):openSignals(ex);
+
+/* ---------- görev ---------- */
+const JOB={BINANCE:{run:0},MEXC:{run:0}},NEXTRUN={BINANCE:0,MEXC:0};
+const workers=(ex,fn)=>Promise.all(Array.from({length:ex==='BINANCE'?6:3},fn));
+async function runJob(ex){const J=JOB[ex];if(J.run)return;
+  Object.assign(J,{run:1,stop:0,phase:'Koin listesi yükleniyor',i:0,n:0,cur:'',err:'',t0:Date.now()});NEXTRUN[ex]=0;uiDirty();
+  try{
+    if(!await loadUni(ex,true))throw new Error(EXN[ex]+' verisine ulaşılamadı'+(ex==='MEXC'&&!BR?' (MEXC için programı BASLAT.bat ile açın)':''));
+    D[ex].waitOld=D[ex].wait;D[ex].wait=[];
+    const found=await scanPhase(ex);
+    if(J.stop){D[ex].wait=D[ex].waitOld||[];J.err='Durduruldu: önceki tarama ve backtest sonuçları korundu.';return}
+    D[ex].scanAt=Date.now();D[ex].scanN=J.n;
+    const added=addSignals(ex,found,true);log('BİLGİ',`${EXN[ex]} taraması bitti: ${J.n} koin, ${found.filter(filtOk).length} sinyal`);
+    added.filter(filtOk).forEach(tgSignal);uiDirty();
+    await backtestPhase(ex,[...new Set(allOpen(ex).map(s=>s.sym))]);
+    if(J.stop)J.err='Backtest durduruldu: önceki backtest sonucu korundu.';
+  }catch(e){J.err=String(e&&e.message||e);log('HATA',EXN[ex]+': '+J.err)}
+  finally{J.run=0;J.phase='';const r=+CFG.scan.repeat;NEXTRUN[ex]=r&&!J.stop?Date.now()+r*6e4:0;flushD();uiDirty()}}
+function stopJob(ex){JOB[ex].stop=1;NEXTRUN[ex]=0}
+
+function scanCoins(ex){let L=UNI[ex].list.filter(u=>u.vol>=(+CFG.scan.minQM||0)*1e6);if(+CFG.scan.topN>0)L=L.slice(0,+CFG.scan.topN);return L.map(u=>u.sym)}
+async function scanPhase(ex){const J=JOB[ex],q=scanCoins(ex),tfs=TFS.filter(t=>CFG.scan.tfs.includes(t)),found=[];J.phase='1/2 Tarama';J.n=q.length;J.i=0;
+  if(!q.length)throw new Error('Taranacak koin yok (hacim filtresini kontrol edin)');let empty=0;
+  await workers(ex,async()=>{while(q.length&&!J.stop){const sym=q.shift();J.cur=pp(sym);const cache={},get=liveSeries(ex,sym,cache);
+    for(const tf of tfs){if(J.stop)break;try{const s=await analyzeLive(ex,sym,tf,get);if(s)found.push(s)}catch(e){J.err=String(e.message||e)}}
+    if(Object.values(cache).every(x=>!x))empty++;J.i++;await sleep(0)}});
+  if(!J.stop&&empty>J.n*.8)throw new Error('Mum verisi alınamadı; önceki sonuçlar korundu');
+  J.err='';return found}
+
+/* ---------- backtest ---------- */
+function votesFor(X){const{k,s,bm,ms}=X,V=new Array(k.length).fill(null),start=Math.max(120,Math.min(350,Math.floor(k.length*.35))),trees=X.trees||new Map();
+  for(let i=start;i<k.length;i++)V[i]=vote(k,s,i,treeAt(k,s,i,ms,trees),bm.get(k[i].t));
+  return{V,start}}
+/* işlem simülasyonu: giriş taker, TP limit (maker), stop taker, fonlama dahil; mum içinde önce ters uç (kötümser).
+   TP'ye de stop'a da değmeyen işlem başarıya sayılmaz. */
+function simTrade(k,i,L,entry,plan,mode,fee,F,fund){let sl=plan[0];const tps=mode==='tp1'?[plan[1]]:plan.slice(1);
+  let hits=0,rem=1,g=0,cost=fee.tk/100,j=i+1,stopped=0;const t0=k[i].ct;
+  const exit=(fr,px,rate,t)=>{g+=L*(px-entry)/entry*fr;cost+=rate/100*(px/entry)*fr+L*fr*fund(t0,t);rem-=fr};
+  const end=Math.min(k.length-1,i+300);
+  for(;j<=end&&rem>1e-9;j++){const q=k[j];
+    if(L>0?q.l<=sl:q.h>=sl){exit(rem,sl,fee.tk,q.ct);stopped=1;break}
+    while(rem>1e-9&&hits<tps.length&&(L>0?q.h>=tps[hits]:q.l<=tps[hits])){const n=hits++,last=n===tps.length-1;exit(last?rem:Math.min(rem,1/tps.length),tps[n],fee.mk,q.ct);if(mode!=='eqfix')sl=hits>=2?tps[hits-2]:entry}}
+  j=Math.min(j,end);
+  if(rem>1e-9){if(!hits&&!stopped)return{skip:1,j};exit(rem,k[j].c,fee.tk,k[j].ct)}
+  return{net:(g-cost)*100,j,hits}}
+
+/* her işlem 8 sayı: açılış dk, kapanış dk, güven, net%, TP sayısı, doğrulama dönemi mi, BTC/ETH bayrakları, oy */
+const ST_N=9,MIN_REC=20;             /* öneri için seçim döneminde en az işlem */
+async function backtestCoin(ex,sym,cells,atrs){const tfs=TFS.filter(t=>CFG.scan.tfs.includes(t)),need=TFS.filter(t=>tfs.includes(t)||tfs.some(x=>NEXT[x]===t)),S={};
+  const n=+CFG.scan.candles;
+  for(const tf of need){const k=closedOnly(await klines(ex,sym,tf,n));if(!k||k.length<130)continue;const s=series(k),bm=await btcFor(ex,tf,n),X={k,s,bm,ms:TFMS[tf],trees:new Map()};S[tf]=Object.assign(X,votesFor(X));await sleep(0)}
+  if(!Object.keys(S).length)return 0;
+  const from=Math.min(...Object.values(S).map(x=>x.k[x.start].t));
+  const F=await fundingHist(ex,sym,from),avg=F&&F.length?F.reduce((a,x)=>a+x[1],0)/F.length:0;
+  const fund=(a,b)=>{if(!F||!F.length)return 0;const first=F[0][0];return fundSum(F,a,b)+(a<first?avg*Math.floor((Math.min(b,first)-a)/288e5):0)};   /* eski dönem: ortalama oran */
+  const fee=CFG.fee[ex];
+  for(const tf of tfs){const X=S[tf];if(!X)continue;const H=NEXT[tf]?S[NEXT[tf]]:null;if(NEXT[tf]&&!H)continue;
+    const{k,s,V,start}=X,R=await refs(ex,tf,n,true),cand=[],flags={};
+    for(let i=start;i<k.length-1;i++){const v=V[i];if(!passVote(v))continue;
+      if(H){const hv=voteT(H,k[i].ct);if(!hv||hv.L!==v.L)continue}              /* üst periyot teyidi */
+      const c=refCheck(sym,v.L,k[i].ct,R);if(c.why)continue;         /* BTC / ETH kuralları */
+      flags[i]=c.btcOk+2*c.ethOk;cand.push(i)}
+    const split=k[start].t+(k[k.length-1].t-k[start].t)*.7,PL={};
+    for(const atr of atrs){const list=cand.filter(i=>!riskVeto(ex,s,i,V[i],k[i].c,atr));
+      for(const mode of TPM){const free={1:0,'-1':0};for(const i of list){const v=V[i];if(i<free[v.L])continue;
+          const P=PL[i]||(PL[i]=plans(k,i,v,k[i].c,atrs));if(!P[atr])continue;
+          const t=simTrade(k,i,v.L,k[i].c,P[atr],mode,fee,F,fund);free[v.L]=t.j+1;
+          const key=sym+'|'+tf+'|'+v.side,c=cells[key]||(cells[key]={}),vk=atr+'|'+mode;
+          (c[vk]||(c[vk]=[])).push(Math.round(k[i].ct/6e4),Math.round(k[t.j].ct/6e4),Math.round(v.conf*10)/10,t.skip?0:Math.round(t.net*1e3)/1e3,t.skip?-1:t.hits,k[i].t>=split?1:0,flags[i],v.agree,Math.round(Math.abs(P[atr][1]-k[i].c)/k[i].c*1e4)/100)}}}
+    await sleep(0)}
+  return 1}
+async function backtestPhase(ex,syms){const J=JOB[ex],atrs=atrSet(),cells={},q=syms.slice();J.phase='2/2 Backtest (tarama sinyali çıkan koinler)';J.n=q.length;J.i=0;let done=0;
+  await workers(ex,async()=>{while(q.length&&!J.stop){const sym=q.shift();J.cur=pp(sym);try{done+=await backtestCoin(ex,sym,cells,atrs)}catch(e){J.err=String(e.message||e)}J.i++}});
+  if(J.stop)return;
+  if(syms.length&&!done)throw new Error('Backtest verisi alınamadı; önceki sonuç korundu');
+  D[ex].bt={v:2,stn:ST_N,at:Date.now(),cells,atrs,coins:syms.length,candles:+CFG.scan.candles,tfs:CFG.scan.tfs.slice(),minVote:CFG.filt.minVote,minConf:CFG.filt.minConf,btcF:CFG.filt.btcF,ethF:CFG.filt.ethF,dom:CFG.filt.dom,fee:Object.assign({},CFG.fee[ex])};
+  J.phase='Öneri hesaplanıyor';await sleep(20);computeRec(ex);saveD(ex,'bt');log('BİLGİ',`${EXN[ex]} backtest bitti: ${syms.length} koin`);tgRec(ex);J.err=''}
+
+/* ---------- istatistik ve öneri ---------- */
+/* hücrelerden işlem listesi (açılış sırasına göre) */
+function tradesOf(B,vk,keys){const out=[];for(const key of keys||Object.keys(B.cells)){const a=B.cells[key]&&B.cells[key][vk];if(!a)continue;const[sym,tf,side]=key.split('|');
+    const n=B.stn||8;for(let i=0;i<a.length;i+=n)out.push({d:n>8?a[i+8]:null,sym,tf,side,t0:a[i],t1:a[i+1],conf:a[i+2],net:a[i+3],h:a[i+4],part:a[i+5],fl:a[i+6],agree:a[i+7]})}
+  return out.sort((a,b)=>a.t0-b.t0)}
+/* canlıdaki giriş sınırlarıyla oynatır: koin+yön başına tek pozisyon, en fazla açık işlem, günlük zarar sınırı.
+   list açılışa göre sıralı olmalı. o={minConf,minVote,btc,eth,tfs,sides,maxOpen,dayLoss,usdt,coins} */
+function replay(list,o){const open=[],closed=[],took=[];
+  for(const x of list){if(x.conf<o.minConf||x.agree<o.minVote||o.btc&&!(x.fl&1)||o.eth&&!(x.fl&2))continue;
+    if(o.tfs&&!o.tfs.includes(x.tf)||o.sides&&!o.sides.includes(x.side)||o.coins&&!o.coins.has(x.sym))continue;
+    for(let j=open.length-1;j>=0;j--)if(open[j].t1<=x.t0){closed.push(open[j]);open.splice(j,1)}
+    if(open.some(p=>p.sym===x.sym&&p.side===x.side))continue;
+    if(o.maxOpen&&open.length>=o.maxOpen)continue;
+    if(o.dayLoss){let lost=0;for(let j=closed.length-1;j>=0&&j>closed.length-200;j--)if(closed[j].t1>x.t0-1440)lost+=closed[j].net*o.usdt/100;if(-lost>=o.dayLoss)continue}
+    open.push(x);took.push(x)}
+  return took}
+function summ(list,part){const r={n:0,w:0,net:0,gp:0,gl:0,h1:0,h2:0,h3:0};
+  for(const x of list){if(x.h<0||part!==undefined&&x.part!==part)continue;r.n++;r.net+=x.net;if(x.net>0){r.w++;r.gp+=x.net}else r.gl-=x.net;if(x.h>=1)r.h1++;if(x.h>=2)r.h2++;if(x.h>=3)r.h3++}
+  return r}
+const wr=s=>s.n?s.w/s.n*100:0;
+const passes=(s,minN)=>s.n>=minN&&wr(s)>=CFG.filt.minWin&&s.net>0;
+const notional=mode=>(+CFG[mode||'sim'].mrg||10)*(+CFG[mode||'sim'].lev||1);
+const toUsd=(netPct,mode)=>netPct/100*notional(mode);
+const limits=m=>({tfs:CFG[m].tfs,sides:CFG[m].sides,maxOpen:+CFG[m].maxOpen,dayLoss:+CFG[m].dayLoss,usdt:notional(m)});
+
+const recOf=(ex,mode)=>D[ex].rec&&D[ex].rec[mode];
+/* sanal ve canlının periyot/yön/sınır ayarları aynıysa tek hesap yeter */
+function computeRec(ex){const B=D[ex].bt;if(!B||B.v!==2){D[ex].bt=null;D[ex].rec=null;return}
+  const sim=calcRec(B,'sim'),same=JSON.stringify(limits('sim'))===JSON.stringify(limits('live'));D[ex].rec={sim,live:same?sim:calcRec(B,'live')}}
+function calcRec(B,mode){
+  const minN=+CFG.filt.minN,trainN=Math.max(3,Math.ceil(minN*.7));
+  const confs=[...new Set([+CFG.filt.minConf,55,60,65].filter(c=>c>=CFG.filt.minConf))],votes=[4,5,6].filter(v=>v>=CFG.filt.minVote);
+  const btcs=CFG.filt.btcF?[1]:[0,1],eths=CFG.filt.ethF?[1]:[0,1],lim=limits(mode),table=[];let best=null;
+  for(const atr of B.atrs)for(const tp of TPM){const list=tradesOf(B,atr+'|'+tp);let vb=null;
+    for(const mc of confs)for(const mv of votes)for(const btc of btcs)for(const eth of eths){
+      const o=Object.assign({minConf:mc,minVote:mv,btc,eth},lim),took=replay(list,o),tr=summ(took,0);
+      if(!passes(tr,Math.max(MIN_REC,trainN)))continue;
+      if(!vb||tr.net>vb.score)vb={atr,tp,minConf:mc,minVote:mv,btc,eth,score:tr.net,took}}
+    const pass=!!vb;if(!vb){const o=Object.assign({minConf:+CFG.filt.minConf,minVote:+CFG.filt.minVote,btc:CFG.filt.btcF,eth:CFG.filt.ethF},lim);vb={atr,tp,minConf:o.minConf,minVote:o.minVote,btc:o.btc,eth:o.eth,took:replay(list,o)}}
+    vb.pass=pass;vb.train=summ(vb.took,0);vb.test=summ(vb.took,1);vb.all=summ(vb.took);table.push(vb);if(pass&&(!best||vb.score>best.score))best=vb}
+  const strip=v=>({atr:v.atr,tp:v.tp,pass:v.pass,minConf:v.minConf,minVote:v.minVote,btc:v.btc,eth:v.eth,all:v.all,test:v.test,train:v.train});
+  if(!best){return{ok:0,at:Date.now(),table:table.map(strip),coins:[],why:Object.keys(B.cells).length?'Hiçbir ayar birleşimi başarı, işlem sayısı ve kâr eşiklerinizi geçemedi. Ayarlar → İşlem / Risk bölümündeki eşikleri gözden geçirin.':'Backtestte sonuçlanan işlem yok.'}}
+  /* koin listesi: yalnız seçim dönemine bakılır (tüm periyotlar birlikte) */
+  const by={};best.took.forEach(x=>(by[x.sym]||(by[x.sym]=[])).push(x));
+  let coins=Object.keys(by).filter(c=>{const s=summ(by[c],0);return s.n>=Math.min(3,trainN)&&wr(s)>=CFG.filt.minWin&&s.net>0});
+  const pick=cs=>replay(tradesOf(B,best.atr+'|'+best.tp),Object.assign({minConf:best.minConf,minVote:best.minVote,btc:best.btc,eth:best.eth,coins:new Set(cs)},lim));
+  let sel=pick(coins);                                   /* liste çok daralırsa (az işlem) kârlı tüm koinler, o da yetmezse hepsi */
+  if(summ(sel,0).n<MIN_REC){coins=Object.keys(by).filter(c=>summ(by[c],0).net>0);sel=pick(coins)}
+  if(summ(sel,0).n<MIN_REC){coins=Object.keys(by);sel=pick(coins)}
+  return Object.assign({ok:1,at:Date.now(),coins,train:summ(sel,0),test:summ(sel,1),all:summ(sel),table:table.map(strip)},{atr:best.atr,tp:best.tp,minConf:best.minConf,minVote:best.minVote,btc:best.btc,eth:best.eth})}
+
+/* koin bazında sonuç (mod ayarlarıyla, tüm periyotlar): 'uygun' ve 'ilk 10' kaynakları */
+let coinC={};
+function coinStats(ex,mode){const B=D[ex].bt;if(!B)return{};const m=CFG[mode],vk=(+CFG.filt.atr)+'|'+m.tpMode;
+  const key=[B.at,vk,CFG.filt.minConf,CFG.filt.minVote,CFG.filt.btcF,CFG.filt.ethF,m.tfs,m.sides].join('|'),id=ex+mode;if(coinC[id]&&coinC[id].key===key)return coinC[id].v;
+  const by={};tradesOf(B,vk).forEach(x=>(by[x.sym]||(by[x.sym]=[])).push(x));const v={};
+  for(const c in by)v[c]=summ(replay(by[c],{minConf:+CFG.filt.minConf,minVote:+CFG.filt.minVote,btc:CFG.filt.btcF,eth:CFG.filt.ethF,tfs:m.tfs,sides:m.sides}));
+  coinC[id]={key,v};return v}
+const okCoins=(ex,mode)=>{const v=coinStats(ex,mode);return Object.keys(v).filter(c=>passes(v[c],+CFG.filt.minN))};
+function srcCoins(ex,mode){const m=CFG[mode];if(m.src==='onerilen'){const r=recOf(ex,mode);return r&&r.ok?r.coins:[]}
+  if(m.src==='uygun')return okCoins(ex,mode);
+  if(m.src==='top10'){const v=coinStats(ex,mode);return Object.keys(v).filter(c=>v[c].net>0).sort((a,b)=>v[b].net-v[a].net).slice(0,10)}
+  return[...new Set([...modeSignals(ex,mode),...waitList(ex)].map(s=>s.sym))]}
+/* bir koin×periyot×yön için en kazançlı TP/SL (backtest sekmesi satırı; yalnız bilgi) */
+function cellInfo(ex,sym,tf,side){const B=D[ex].bt,key=sym+'|'+tf+'|'+side;if(!B||!B.cells[key])return null;let best=null;
+  for(const vk in B.cells[key]){const s=summ(replay(tradesOf(B,vk,[key]),{minConf:+CFG.filt.minConf,minVote:+CFG.filt.minVote,btc:CFG.filt.btcF,eth:CFG.filt.ethF}));if(!s.n)continue;const[atr,tp]=vk.split('|');if(!best||s.net>best.net)best=Object.assign(s,{atr:+atr,tp})}
+  return best}
+
+/* ---------- bu sinyale bu modda girilir mi? '' = evet ---------- */
+function planFor(sig,mode){const m=CFG[mode],r=recOf(sig.ex,mode),auto=m.src==='onerilen';
+  const atr=auto&&r&&r.ok?r.atr:+CFG.filt.atr,tpMode=auto&&r&&r.ok?r.tp:m.src==='ozel'?perOf(mode,sig.tf).tp:m.tpMode,p=sig.plans[atr]||[sig.sl,...sig.tps];
+  return{atr,tpMode,sl:p[0],tps:p.slice(1)}}
+function gate(sig,mode){const m=CFG[mode],ex=sig.ex;
+  const own=m.src==='ozel';
+  if(Math.abs(sig.entry-planFor(sig,mode).sl)/sig.entry<6*CFG.fee[ex].tk/100)return'SL çok dar: komisyon kazancı yiyor';
+  if(!own&&!filtOk(sig))return filtWhy(sig);
+  if(sig.conf<CFG.filt.minConf)return'güven < %'+CFG.filt.minConf;if(sig.agree<CFG.filt.minVote)return'oy < '+CFG.filt.minVote;
+  if(own){const p=perOf(mode,sig.tf);
+    if(!p.on)return'periyot kapalı';if(!m.sides.includes(sig.side))return sig.side+' kapalı';
+    if(p.btc&&!sig.btcOk)return'BTC filtresi ('+TFL[sig.tf]+' ayarınız)';if(p.eth&&!sig.ethOk)return'ETH filtresi ('+TFL[sig.tf]+' ayarınız)';
+    const d=Math.abs(planFor(sig,mode).tps[0]-sig.entry)/sig.entry*100;
+    return d<p.tpd?`TP1 mesafesi %${f(d,2)} < %${p.tpd}`:''}
+  if(!m.tfs.includes(sig.tf))return'periyot kapalı';if(!m.sides.includes(sig.side))return sig.side+' kapalı';
+  if(m.src==='tarama')return'';
+  if(m.src==='onerilen'){const r=recOf(ex,mode);if(!r||!r.ok)return'öneri yok';if(sig.conf<r.minConf)return'güven < %'+r.minConf+' (öneri)';if(sig.agree<r.minVote)return'oy < '+r.minVote+' (öneri)';
+    if(r.btc&&sig.btcOk===0)return'BTC filtresi (öneri)';if(r.eth&&sig.ethOk===0)return'ETH filtresi (öneri)'}
+  return srcCoins(ex,mode).includes(sig.sym)?'':m.src==='onerilen'?'öneri koin listesinde yok':m.src==='top10'?'ilk 10 dışında':'koin backtest şartını geçmedi'}
+
+/* ---------- bot çalışırken: kaynak listesindeki koinleri her yeni mumda yeniden analiz et ---------- */
+const WATCH={seen:{},busy:{},last:{}};
+function watchList(ex,modes){const out=new Map(),add=(s,t)=>out.set(s+'|'+t,[s,t]);
+  for(const mode of modes){const m=CFG[mode],tfs=(m.src==='ozel'?TFS.filter(t=>perOf(mode,t).on):m.tfs).filter(t=>CFG.scan.tfs.includes(t));srcCoins(ex,mode).forEach(s=>tfs.forEach(t=>add(s,t)))}
+  return[...out.values()]}
+async function watchTick(ex,modes){if(WATCH.busy[ex]||!UNI[ex].list.length)return;WATCH.busy[ex]=1;
+  try{const by={};watchList(ex,modes).forEach(([s,t])=>{const slot=Math.floor((Date.now()-3000)/TFMS[t]),k=ex+'|'+s+'|'+t;if(WATCH.seen[k]!==slot)(by[s]||(by[s]=[])).push([t,k,slot])});
+    const q=Object.keys(by),t0=Date.now();
+    await workers(ex,async()=>{while(q.length&&Date.now()-t0<6e4){const sym=q.shift(),get=liveSeries(ex,sym,{});
+      for(const[tf,k,slot]of by[sym]){try{const s=await analyzeLive(ex,sym,tf,get);WATCH.seen[k]=slot;if(s){addSignals(ex,[s]).filter(filtOk).forEach(tgSignal)}}catch(e){}}}});
+    WATCH.last[ex]=Date.now()}finally{WATCH.busy[ex]=0}}
+
+/* ---------- sinyal sonucu: önce SL mi TP1 mi ---------- */
+function judgeTick(ex){let ch=0;for(const s of D[ex].signals){if(s.res)continue;const px=pxOf(ex,s.sym);if(px&&Date.now()-s.chk<9e4){s.chk=Date.now();const L=s.side==='LONG'?1:-1;
+      if((px-s.sl)*L<=0){s.res='SL';s.resAt=Date.now();ch=1}else if((px-s.tps[0])*L>=0){s.res='TP';s.hit=s.tps.filter(t=>(px-t)*L>=0).length;s.resAt=Date.now();ch=1}}
+    if(!s.res&&Date.now()-s.ct>300*TFMS[s.tf]){s.res='X';ch=1}}
+  if(ch){saveD(ex);uiDirty()}}
+let judging=0;
+async function catchSignals(){if(judging)return;judging=1;try{
+  for(const ex of EXS){const g={};D[ex].signals.forEach(s=>{if(!s.res&&Date.now()-s.chk>9e4)(g[s.sym]||(g[s.sym]=[])).push(s)});
+    for(const sym in g){const L=g[sym],from=Math.min(...L.map(s=>s.chk)),age=Date.now()-from,tf=['1m','5m','15m','1h','4h'].find(t=>age/TFMS[t]<900)||'1d';
+      const k=await klines(ex,sym,tf,Math.min(1000,Math.ceil(age/TFMS[tf])+2),Math.floor(from/TFMS[tf])*TFMS[tf]);if(!k)continue;
+      for(const s of L){const d=s.side==='LONG'?1:-1;for(const q of k){if(s.res||q.ct<=s.chk)continue;
+            if(d>0?q.l<=s.sl:q.h>=s.sl){s.res='SL';s.resAt=q.t}else if(d>0?q.h>=s.tps[0]:q.l<=s.tps[0]){s.res='TP';s.hit=s.tps.filter(t=>d>0?q.h>=t:q.l<=t).length;s.resAt=q.t}}
+          if(!s.res){const c=closedOnly(k);if(c.length)s.chk=Math.max(s.chk,c[c.length-1].t)}}
+      saveD(ex)}}}finally{judging=0;uiDirty()}}
+
+computeRec=function(){};   /* hesap/işlem önerisi yok */
+CFG.ex='BINANCE';let ONLY=load('sd_only',false),STATS={},busy=false,last=Date.now();
+function stats(){const B=D.BINANCE.bt;STATS={};if(!B)return;const vk=(+CFG.filt.atr)+'|eq';
+  for(const k in B.cells){if(!B.cells[k][vk])continue;const s=summ(replay(tradesOf(B,vk,[k]),{minConf:+CFG.filt.minConf,minVote:+CFG.filt.minVote,btc:CFG.filt.btcF,eth:CFG.filt.ethF}));if(s.n)STATS[k]=s}}
+function render(){const J=JOB.BINANCE,q=$('q').value.trim().toUpperCase();
+  if(J.run)$('st').textContent=`${J.phase} ${J.i||0}/${J.n||0}`;
+  for(const [dir,k] of [['LONG','L'],['SHORT','S']]){
+    const l=openSignals('BINANCE').filter(s=>{const r=STATS[s.sym+'|'+s.tf+'|'+dir];return s.side===dir&&Date.now()-s.ct<TFMS[s.tf]*3&&(!q||s.sym.includes(q))&&(!ONLY||r&&passes(r,+CFG.filt.minN))}).sort((a,b)=>b.ct-a.ct);
+    $('h'+k).textContent=`${dir} (${l.length})`;
+    $('list'+k).innerHTML=l.map(s=>{const r=STATS[s.sym+'|'+s.tf+'|'+dir];return `<div class="sig"><div><span class="sym">${esc(short(s.sym))}</span> /USDT · <b>${dir}</b> · ${TFL[s.tf]}</div><div class="mu">${dm_(s.ct)} · güven ${f(s.conf,0)} · oy ${s.agree}/6${r?` · backtest %${f(wr(r),0)} (${r.n})`:''}</div><div>Giriş <b>${fp(s.entry)}</b> · Stop <b>${fp(s.sl)}</b><br>Hedefler: ${s.tps.map(fp).join(' / ')}</div></div>`}).join('')||'<p class="mu">Şu an sinyal yok.</p>'}}
+function table(){$('bt').innerHTML=Object.entries(STATS).filter(([k,s])=>passes(s,+CFG.filt.minN)).sort((a,b)=>b[1].net-a[1].net).slice(0,400).map(([k,s])=>{const [c,t,d]=k.split('|');return `<tr><td><b>${short(c)}</b></td><td>${TFL[t]}</td><td class="${d==='LONG'?'g':'r'}">${d}</td><td>${s.n}</td><td>%${f(wr(s),0)}</td><td class="g">%${f(s.net,2)}</td></tr>`}).join('')||'<tr><td colspan="6">Filtreyi geçen sonuç yok.</td></tr>'}
+const T=[['tabS','vS'],['tabB','vB'],['tabA','vA']],show=t=>T.forEach(([b,v])=>{$(b).classList.toggle('on',b===t);$(v).classList.toggle('hidden',b!==t)});
+T.forEach(([b])=>$(b).onclick=()=>show(b));
+async function go(){busy=true;$('run').textContent='Durdur';show('tabS');let moved=0;
+  const t=setInterval(()=>{if(!moved&&JOB.BINANCE.phase.startsWith('2/2')){moved=1;show('tabB')}render()},500);
+  await runJob('BINANCE');clearInterval(t);NEXTRUN.BINANCE=0;busy=false;last=Date.now();$('run').textContent='Tarama & Backtest';
+  stats();table();render();$('st').textContent=JOB.BINANCE.err||'Tarama ve backtest bitti: '+dm_(Date.now())}
+$('run').onclick=()=>busy?stopJob('BINANCE'):go();
+$('tfs').innerHTML=TFS.map(t=>`<label><input type="checkbox" value="${t}" ${CFG.scan.tfs.includes(t)?'checked':''}> ${TFL[t]}</label>`).join('');
+$('tfs').onchange=()=>{CFG.scan.tfs=[...$('tfs').querySelectorAll('input:checked')].map(e=>e.value);saveCfg()};
+for(const [o,keys] of [[CFG.scan,['topN','minQM','candles','repeat']],[CFG.filt,['minVote','minConf','atr','minWin','minN','btcF','ethF']]])for(const k of keys){const e=$(k),c=e.type==='checkbox';c?e.checked=!!o[k]:e.value=o[k];
+  e.onchange=()=>{o[k]=c?+e.checked:+e.value;saveCfg();stats();table();render()}}
+$('onlyBt').checked=ONLY;$('onlyBt').onchange=e=>{ONLY=e.target.checked;store('sd_only',ONLY);render()};$('q').oninput=render;
+setInterval(()=>{if(!busy&&+CFG.scan.repeat&&Date.now()-last>=CFG.scan.repeat*6e4)go()},1000);
+setInterval(()=>{if(!busy)catchSignals().then(()=>{flushD();render()})},6e4);
+loadD().then(()=>{stats();table();render()});
+
+</script><style id="mobil">html{-webkit-text-size-adjust:100%}body{padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+button,select,input,summary{touch-action:manipulation}
+@media(max-width:700px){input,select,textarea{font-size:16px!important;max-width:100%}button,select,input:not([type=checkbox]):not([type=radio]){min-height:40px}
+.wrap,.scroll{overflow:auto;-webkit-overflow-scrolling:touch}main,section,.card,.two>*{min-width:0}canvas,img,iframe{max-width:100%}
+.bar,.bar1,.paBar,.row{flex-wrap:wrap}table{display:block;overflow-x:auto;max-width:100%}.sig,.sym{overflow-wrap:anywhere}}</style></body></html>
